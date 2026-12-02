@@ -55,9 +55,10 @@ internal static partial class MineralCrusher
             MachineHelper.Panel(L.T("过夜加工", "Overnight processing"), control, "control"),
             MachineHelper.Panel(L.K("production.sintering.output", "出料", "Output"), output, "output")
         };
+        GameSlotInventory shaft = null;
         if (feeder)
         {
-            var shaft = new GameSlotInventory(2, 2) { mayInventoryAddItemFunc = (item, _) => MachineService.IsStockPart(item, RodMaterial.FeedShaft) };
+            shaft = new GameSlotInventory(2, 2) { mayInventoryAddItemFunc = (item, _) => MachineService.IsStockPart(item, RodMaterial.FeedShaft) };
             var sleeve = new GameSlotInventory(2, 2) { mayInventoryAddItemFunc = (item, _) => MachineService.IsStockPart(item, RodMaterial.FeedSleeve) };
             var shaftPanel = MachineHelper.Panel(L.T("传动 · 给料轴", "Drive · Feed shaft"), shaft, "shaft").SetHidden(true);
             var sleevePanel = MachineHelper.Panel(L.T("支承 · 轴套", "Support · Sleeve"), sleeve, "sleeve").SetHidden(true);
@@ -155,9 +156,12 @@ internal static partial class MineralCrusher
             }
             if (!feeder && LowerMachinist.MineralizerUnlocked(CorpState.Current))
                 report += "\n" + Goods.NameOf(IndustrialRecipes.Billet) + " → " + Goods.NameOf(IndustrialRecipes.Alloy) + " × " + IndustrialRecipes.AlloyYield;
-            report += "\n" + L.K("workshop.crusher.offcutForecast",
+            report += "\n" + (FoundryPreview.Enabled
+                ? L.K("workshop.crusher.recoveredStock", "合金边料、拉伤轴套和用尽的裁料刃件按每种成分回粉 80%，不足整点舍去。复合刃件也可在工艺台换套留芯。",
+                    "Alloy offcuts, scored sleeves and spent cutting inserts return 80% of each component, rounded down. A composite insert can also be refaced at the workbench to keep its core.")
+                : L.K("workshop.crusher.offcutForecast",
                 "合金边料：每种成分按 80% 回粉并向下取整。无整点产出的边料不能投放。",
-                "Alloy offcuts: Recover 80% of each component, rounded down. Pieces yielding no whole points cannot be loaded.");
+                "Alloy offcuts: Recover 80% of each component, rounded down. Pieces yielding no whole points cannot be loaded."));
             ui?.OpenPanelSingleButton(report, L.K("production.canning.buildCanner.oK", "确定", "OK"), () => ui.ClosePanel());
         });
         qualitySwitch.SetCallback(() => HookGuard.Run("切换破碎质量", () =>
@@ -182,7 +186,7 @@ internal static partial class MineralCrusher
             if (!GeneralHelper.IsItemOwned(machine) || !SaveSlot.CanWrite("CorpPresence")) return;
             ModuleHelper.ComputeModuleEffect(modules, null, machine);
             ModuleHelper.ApplyBasicModuleEffect(modules, null, machine);
-            Crush(machine, input, receiver.childItem, battery, output, feeder, hard);
+            Crush(machine, input, receiver, battery, output, shaft, hard);
             Refresh();
         });
         MachineAppearance.WatchCycle(machine, () => Condition(machine, input, receiver.childItem, battery, output, hard) == MineralStop.Ready);
@@ -240,9 +244,11 @@ internal static partial class MineralCrusher
         return null;
     }
 
-    private static void Crush(GameItem machine, GameGridInventory input, GameItem box, GameSlotInventory battery,
-        GameGridInventory output, bool feeder, HardDuty hard)
+    private static void Crush(GameItem machine, GameGridInventory input, GameSlotInventory receiver, GameSlotInventory battery,
+        GameGridInventory output, GameSlotInventory shaft, HardDuty hard)
     {
+        bool feeder = shaft != null;
+        var box = receiver.childItem;
         var condition = Condition(machine, input, box, battery, output, hard);
         if (condition == MineralStop.CrusherSettled) return;
         var roller = hard?.Selected == true ? hard.Fitted : null;
@@ -253,15 +259,23 @@ internal static partial class MineralCrusher
             return;
         }
 
-        Span<int> parts = stackalloc int[PowderBox.ComponentCount];
+        var session = StoreSession.Capture();
+        var day = StoreStation.GetDayCounter();
+        var home = machine.parentInventory;
+        bool inShop = ShopInventory.Contains(machine);
+        var cell = battery.childItem;
+        var parts = new int[PowderBox.ComponentCount];
         long total = PowderBox.IsOwnedBox(box) ? PowderBox.Read(box, parts) : 0;
 
-        int baseLimit = feeder ? FeederAssembly.BatchSize : CrusherBatch.NightlyLimit(machine.GetTagReadonly("CURRENT_PROCESSING_SPEED_TAG").GetInt());
+        int BaseLimit() => feeder ? FeederAssembly.BatchSize : CrusherBatch.NightlyLimit(machine.GetTagReadonly("CURRENT_PROCESSING_SPEED_TAG").GetInt());
+        int baseLimit = BaseLimit();
         int quality = EffectiveQuality(machine);
         int normalCharge = MachineryHelper.GetMachinePowerUsage(machine);
         var oilySleeve = feeder ? SecondBatch(machine, input, box, battery, normalCharge, quality) : null;
+        var drive = shaft?.childItem;
+        var support = oilySleeve?.parentInventory;
         int limit = grinding ? Math.Min(baseLimit, roller.Capacity) : oilySleeve == null ? baseLimit : 2 * baseLimit;
-        var consumed = new List<(GameItem Item, int Count)>();
+        var consumed = new List<(GameItem Item, string Id, int OriginalCount, int Count, int[] Recovered)>();
         int count = 0;
         var counts = new int[(int)CrusherFeed.AlloyOffcut];
         var products = new List<GameItem>();
@@ -271,12 +285,14 @@ internal static partial class MineralCrusher
         {
             foreach (var item in NightFeed(input, grinding))
             {
-                var feed = CrusherBatch.Classify(item.identifier);
+                string id = item.identifier;
+                int originalCount = item.unitCount;
+                var feed = CrusherBatch.Classify(id);
                 var offcut = feed == CrusherFeed.AlloyOffcut ? OffcutParts(item) : null;
                 int maximum = grinding ? CrusherBatch.HardLiningMaximum(quality) : offcut == null ? CrusherBatch.MaximumPowder(feed, quality)
                     : PowderCount(offcut, CrusherBatch.Residue(offcut[4], quality));
                 int used = 0;
-                while (used < item.unitCount && count < limit)
+                while (used < originalCount && count < limit)
                 {
                     if (feed == CrusherFeed.AlloyBillet)
                     {
@@ -308,18 +324,52 @@ internal static partial class MineralCrusher
                     used++;
                     count++;
                 }
-                if (used > 0) consumed.Add((item, used));
-                if (used < item.unitCount || count == limit) break;
+                if (used > 0) consumed.Add((item, id, originalCount, used, offcut));
+                if (used < originalCount || count == limit) break;
             }
             bool second = oilySleeve != null && count > baseLimit;
             int usedCharge = normalCharge + (grinding ? HardDuty.ExtraCharge : second ? FeederAssembly.ExtraCharge : 0);
-            if (count == 0 || !(second || grinding ? WorkshopCycle.DrawPower(battery, usedCharge) : WorkshopCycle.DrawPower(machine, battery)))
+            bool Current()
             {
-                MineralNightReport.Save(machine, MineralNightReport.Crusher, count == 0 ? condition : MineralStop.NoPower);
+                if (!session.IsCurrent || StoreSession.CompanyProgressPaused || !SaveSlot.CanWrite("CorpPresence")
+                    || day != StoreStation.GetDayCounter() || !GeneralHelper.IsItemOwned(machine) || machine.parentInventory != home
+                    || (inShop && !ShopInventory.Contains(machine)) || battery.childItem != cell || receiver.childItem != box
+                    || BaseLimit() != baseLimit || EffectiveQuality(machine) != quality || MachineryHelper.GetMachinePowerUsage(machine) != normalCharge
+                    || hard?.Settled == true || (hard?.Selected == true) != grinding) return false;
+                if (box != null)
+                {
+                    Span<int> currentParts = stackalloc int[PowderBox.ComponentCount];
+                    if (box.parentInventory != receiver || !PowderBox.IsOwnedBox(box)) return false;
+                    PowderBox.Read(box, currentParts);
+                    if (!currentParts.SequenceEqual(parts)) return false;
+                }
+                if (grinding && (hard.Fitted != roller || roller.Item.parentInventory != hard.Slot)) return false;
+                if (second && (shaft.childItem != drive || drive?.parentInventory != shaft || oilySleeve.parentInventory != support
+                    || FeederAssembly.SleeveForSecondBatch(machine) != oilySleeve)) return false;
+                foreach (var entry in consumed)
+                {
+                    var item = entry.Item;
+                    if (item.parentInventory != input || !input.childItems.Contains(item) || item.identifier != entry.Id
+                        || item.unitCount != entry.OriginalCount || !GeneralHelper.IsItemOwned(item)) return false;
+                    if (entry.Recovered != null && (OffcutParts(item) is not { } recovered || !recovered.AsSpan().SequenceEqual(entry.Recovered))) return false;
+                }
+                if (products.Count > 0 && !LowerMachinist.MineralizerUnlocked(CorpState.Current)) return false;
+                foreach (var product in products)
+                    if (product.parentInventory != output || !output.childItems.Contains(product) || product.unitCount != 1
+                        || product.identifier != "corp_presence_" + IndustrialRecipes.Alloy || !GeneralHelper.IsItemOwned(product)) return false;
+                return true;
+            }
+            if (count == 0 || !WorkshopCycle.DrawForCurrentStock(battery, usedCharge, Current, machine))
+            {
+                if (session.IsCurrent && day == StoreStation.GetDayCounter() && !StoreSession.CompanyProgressPaused)
+                {
+                    if (count > 0) condition = Current() ? MineralStop.NoPower : MineralStop.StockChanged;
+                    MineralNightReport.Save(machine, MineralNightReport.Crusher, condition);
+                }
                 return;
             }
 
-            foreach (var (item, used) in consumed) item.unitCount -= used;
+            foreach (var entry in consumed) entry.Item.unitCount -= entry.Count;
             if (second) SleeveOiling.Consume(oilySleeve);
             if (grinding) hard.Finish(roller, count);
             bool powderChanged = Array.Exists(produced, value => value != 0);
@@ -330,9 +380,10 @@ internal static partial class MineralCrusher
             }
             committed = true;
             if (feeder) CenFeederTrial.Record(machine, count);
-            foreach (var (item, _) in consumed)
+            foreach (var entry in consumed)
                 HookGuard.Run("破碎进料刷新", () =>
                 {
+                    var item = entry.Item;
                     if (item.unitCount == 0) item.Destroy();
                     else item.SetUnitCount(item.unitCount);
                 });

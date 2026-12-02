@@ -95,12 +95,24 @@ internal sealed class MachinerySlider
 internal sealed class MachineryTabs
 {
     internal readonly List<MachineryStack> Panels = new();
-    internal event Action<int> onChanged { add {} remove {} }
-    internal void AddTab(string label,MachineryStack content)=>Panels.Add(content);
+    internal event Action<int> onChanged;
+    internal int selected { get; private set; } = -1;
+    internal void AddTab(string label, MachineryStack content)
+    {
+        Panels.Add(content);
+        if (selected < 0) Select(0);
+    }
+    internal void SelectTab(int tab) => Select(tab, notify: true);
+    internal void Select(int index, bool notify = false)
+    {
+        if (index < 0 || index >= Panels.Count || index == selected) return;
+        selected = index;
+        if (notify) onChanged?.Invoke(index);
+    }
 }
 internal static class SieveNativeBoundary
 {
-    internal static void ValidateShapeState(this GameItem item){}
+    internal static void ValidateShapeState(this GameItem item) => item.SyncModifiedState();
     internal static bool UncheckedAccept(this GameSlotInventory slot,GameItem item)
     { slot.childItems.Add(item); item.parentInventory=slot; return true; }
 }

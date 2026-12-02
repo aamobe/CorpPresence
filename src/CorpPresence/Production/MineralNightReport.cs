@@ -5,7 +5,7 @@ namespace CorpPresence;
 internal enum MineralStop
 {
     Ready, NoFeed, NoBox, NoPower, Full, NoRecovery, Insufficient, Carry, Locked, SieveParts, SieveSettled,
-    CrusherTeeth, CrusherLining, CrusherSettled
+    CrusherTeeth, CrusherLining, CrusherSettled, StockChanged
 }
 
 internal static class MineralNightReport
@@ -35,6 +35,7 @@ internal static class MineralNightReport
         MineralStop.CrusherTeeth => L.K("workshop.crusher.needRoller", "硬料档需装上齿面完好的组合齿辊", "Hard duty needs a roller with its toothed face intact"),
         MineralStop.CrusherLining => L.K("workshop.crusher.needLining", "放入旧炉衬供硬料档加工", "Load spent linings for hard duty"),
         MineralStop.CrusherSettled => L.K("workshop.crusher.hardSettled", "本夜硬料已结算", "Hard duty already settled this night"),
+        MineralStop.StockChanged => L.K("workshop.machine.stockChanged", "加工中物料或设备已变动，请核对槽位后重试。", "Stock or equipment changed during the cycle. Check the slots and retry."),
         _ => L.K("workshop.machine.ready", "可加工", "Ready")
     };
 

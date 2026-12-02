@@ -46,7 +46,8 @@ internal static class CartelShizuka
 }
 internal static class LowerMachinist
 {
-    internal static bool StarterUnlocked(CorpState s) => true;
+    internal static bool Starter = true;
+    internal static bool StarterUnlocked(CorpState s) => Starter;
     internal static bool SecondVisit = true;
     internal static bool MineralizerUnlocked(CorpState s) => SecondVisit;
 }

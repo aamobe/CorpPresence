@@ -15,7 +15,11 @@ internal static class CenStarterKit
     {
         var root = CorpState.Current;
         var state = root?.Workshop;
+#if LOWER_FOUNDRY_PREVIEW
+        var kit = choice == WorkshopState.FoundryKit ? CenSupplies.FoundryKit : null;
+#else
         var kit = CenSupplies.Kit(choice);
+#endif
         bool Current() => session.IsCurrent && !StoreSession.CompanyProgressPaused && SaveSlot.CanWrite("CorpPresence")
             && ReferenceEquals(CorpState.Current, root) && LowerMachinist.StarterUnlocked(root);
         if (kit == null || state == null || !Current() ||
@@ -23,13 +27,17 @@ internal static class CenStarterKit
             return Unavailable();
 
         int count = kit.Contents.Length + 1;
+#if LOWER_FOUNDRY_PREVIEW
+        if (count != WorkshopState.FoundryKitItems) return Unavailable();
+#endif
         if (state.CenKit == null)
         {
             state.CenKit = choice;
             state.CenKitRemaining = count;
         }
         state.CenKitRemaining -= WorkshopCounter.DeliverCrate(count, state.CenKitRemaining,
-            i => i == kit.Contents.Length ? CenSupplies.MakeBattery() : CatalogEntry.MakeDefault(kit.Contents[i]), Current);
+            i => i == kit.Contents.Length || kit.Contents[i] == CenSupplies.BatteryOrder
+                ? CenSupplies.MakeBattery() : CatalogEntry.MakeDefault(kit.Contents[i]), Current);
         return state.CenKitRemaining == 0 ? Claimed() : Pending(state);
     }
 

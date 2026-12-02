@@ -45,25 +45,32 @@ internal static partial class CompanyWindow
     {
         const float row = 36f;
         float y = r.y;
-        GUI.Label(new Rect(r.x, y, r.width, row), L.K("workshop.sales.products", "成品小单 · 每营业日任选一份", "Finished goods · one order per business day"), _theme.Body);
-        if (LowerMachinist.MineralizerUnlocked(CorpState.Current) && Ui.Button(new Rect(r.xMax - 310, y, 310, 32),
-            L.K("workshop.overhaul.repairSale", "机修日单 · 2 触片换 76 元", "Repair desk daily · 2 contacts for 76"),_theme.BtnStyle))
-            _saleQuote = new WorkshopSaleQuote(WorkshopSaleOffer.RepairContacts);
-        y += row;
-        for (int i = 0; i < 3; i++) SaleOfferButton(r.x + i * r.width / 3f, y, r.width / 3f - 4f, WorkshopSaleOffer.All[i]);
-        y += row + 8f;
-        GUI.Label(new Rect(r.x, y, r.width, row), L.K("workshop.sales.powders", "散料收购 · 二访后每天另选一份，单盒纯度 ≥81%，≥99% 加价 25%", "Loose powder · one more order daily after the second visit. One box at ≥81%, +25% at ≥99%."), _theme.Body);
+        if (!FoundryPreview.Enabled)
+        {
+            GUI.Label(new Rect(r.x, y, r.width, row), L.K("workshop.sales.products", "成品小单 · 每营业日任选一份", "Finished goods · one order per business day"), _theme.Body);
+            if (WorkshopSaleQuote.Unlocked(WorkshopSaleOffer.RepairContacts, CorpState.Current) && Ui.Button(new Rect(r.xMax - 310, y, 310, 32),
+                L.K("workshop.overhaul.repairSale", "机修日单 · 2 触片换 76 元", "Repair desk daily · 2 contacts for 76"),_theme.BtnStyle))
+                _saleQuote = new WorkshopSaleQuote(WorkshopSaleOffer.RepairContacts);
+            y += row;
+            for (int i = 0; i < 3; i++) SaleOfferButton(r.x + i * r.width / 3f, y, r.width / 3f - 4f, WorkshopSaleOffer.All[i]);
+            y += row + 8f;
+        }
+        GUI.Label(new Rect(r.x, y, r.width, row), FoundryPreview.Enabled
+            ? L.T("散粉收购 · 每营业日选一份，单盒纯度 ≥81%，≥99% 加价 25%", "Loose powder · one order per day. One box at ≥81%, +25% at ≥99%.")
+            : L.K("workshop.sales.powders", "散料收购 · 二访后每天另选一份，单盒纯度 ≥81%，≥99% 加价 25%", "Loose powder · one more order daily after the second visit. One box at ≥81%, +25% at ≥99%."), _theme.Body);
         y += row;
         bool enabled = GUI.enabled;
-        GUI.enabled = enabled && LowerMachinist.MineralizerUnlocked(CorpState.Current);
         for (int i = 3; i < WorkshopSaleOffer.All.Length; i++)
+        {
+            GUI.enabled = enabled && WorkshopSaleQuote.Unlocked(WorkshopSaleOffer.All[i], CorpState.Current);
             SaleOfferButton(r.x + (i - 3) * r.width / 5f, y, r.width / 5f - 4f, WorkshopSaleOffer.All[i]);
+        }
         GUI.enabled = enabled;
         y += row + 8f;
         var sales = CorpState.Current?.Workshop?.Sales;
-        DrawSaleReceipt(r, ref y, sales?.Product);
+        if (!FoundryPreview.Enabled) DrawSaleReceipt(r, ref y, sales?.Product);
         DrawSaleReceipt(r, ref y, sales?.Powder);
-        DrawSaleReceipt(r, ref y, sales?.Contacts);
+        if (!FoundryPreview.Enabled) DrawSaleReceipt(r, ref y, sales?.Contacts);
         DrawSaleQuote(r, y);
     }
 

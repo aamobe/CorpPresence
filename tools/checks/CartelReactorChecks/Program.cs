@@ -1,6 +1,17 @@
 using System;
 using CorpPresence;
 
+if (FoundryPreview.Enabled)
+{
+    LowerFoundryChecks.Run();
+    LowerFoundryChecks.VerifyMarket();
+    LowerFoundryChecks.VerifyMeridianReferral();
+#if LOWER_FOUNDRY_PREVIEW
+    LowerFoundryChecks.VerifyUpperWorkshop();
+#endif
+    return;
+}
+
 static void Check(bool passed) { if (!passed) throw new Exception("Batch state assertion failed"); }
 Check(CartelBatch.Advance(0) == 0);
 Check(CartelBatch.Advance(1) == 2);
@@ -102,3 +113,4 @@ IndustrialChecks.Run();
 RotationJourneyChecks.Run(preparedAlcohol);
 OverhaulSnapshotChecks.Run();
 SieveGoalChecks.Run();
+LowerFoundryChecks.Run();

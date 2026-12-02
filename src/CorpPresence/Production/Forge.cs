@@ -181,6 +181,8 @@ internal static partial class Forge
 		HusbandryHelper.InitBladeItem(item);
 	}
 
+	internal static void InitWorkshopHandTool(GameItem item) => InitBlade(item);
+
 	private static void InitDagger(GameItem item)
 	{
 		InitBlade(item);
@@ -278,13 +280,27 @@ internal static partial class Forge
 		GameGridInventory input = new GameGridInventory(6, 4);
 		GameGridInventory output = new GameGridInventory(6, 4);
 		GameSlotInventory gameSlotInventory = new GameSlotInventory();
-		PixelWindow contentWindow = MachineHelper.CreateMachineryWindow(true, MachineHelper.PowerPanel(battery), MachineHelper.Panel(L.K("production.forge.buildFurnace.modules", "模组", "Modules"), modules, "module"), MachineHelper.Panel(L.K("production.forge.buildFurnace.ingots", "金属锭", "Ingots"), input, "input"), MachineHelper.Panel(L.K("production.forge.buildFurnace.billets", "钢胚", "Billets"), output, "output"), MachineHelper.NotePanel(gameSlotInventory));
+		bool coverOpen = false;
+		var coil = new GameSlotInventory(2, 2)
+		{
+			mayInventoryAddItemFunc = (item, _) => coverOpen && MachineService.Handbook && MachineService.IsStockPart(item, RodMaterial.IndustrialCoil),
+			mayInventoryRemoveItemFunc = (_, _) => coverOpen,
+			maxSlotRemoveItemFunc = (_, _, _) => coverOpen ? 1 : 0
+		};
+		var closeCover = new MachineryButton(L.T("合上检修盖", "Close cover"));
+		var coilPanel = MachineHelper.Panel(Goods.NameOf(RodMaterial.IndustrialCoil), MachineryStack.Vertical(coil, closeCover), "service_coil").SetHidden(true);
+		var nightCharge = new MachineryText(uppercase: false);
+		PixelWindow contentWindow = MachineHelper.CreateMachineryWindow(true, MachineHelper.PowerPanel(battery),
+			MachineHelper.Panel(L.K("production.forge.buildFurnace.modules", "模组", "Modules"), modules, "module"),
+			MachineHelper.Panel(L.K("production.forge.buildFurnace.ingots", "金属锭", "Ingots"), input, "input"),
+			MachineHelper.Panel(L.K("production.forge.buildFurnace.billets", "钢胚", "Billets"), output, "output"),
+			MachineHelper.NotePanel(gameSlotInventory), coilPanel, MachineHelper.Panel(null, nightCharge, "night_charge"));
 		MachineHelper.SetupManualSlot(gameSlotInventory);
 		GameItem machine = Empty().SetContentWindow(contentWindow);
 		machine.EnableTag("CONTAINER_TAG");
 		machine.EnableTag("STANDARD_MACHINE_TAG");
 		MachineHelper.SetupBatterySlot(battery, machine);
-		MachineryHelper.InitMachinery(machine, 15);
+		MachineryHelper.InitMachinery(machine, FurnacePower);
 		machine.ModifyTag("BASE_PROCESSING_SPEED_TAG", (TagState s) =>
 		{
 			s.Enable().SetInt(200);
@@ -293,22 +309,38 @@ internal static partial class Forge
 		{
 			s.Enable().SetInt(200);
 		});
-		MachineHelper.SetupModuleBay(modules, machine);
+		void RefreshQuote() => nightCharge.SetText(L.F("workshop.meridian.forgeNightCharge", "本夜耗电 {0}", "Charge tonight: {0}", FurnaceCharge(machine, coil)));
+		MachineService.Register(machine, () => machine.identifier == FurnaceId && MachineService.Handbook, open =>
+		{
+			coverOpen = open;
+			coilPanel.SetHidden(!open);
+		});
+		closeCover.SetCallback(() => MachineService.Close(machine));
+		contentWindow.openCallback += () => { MachineService.OpenWindow(machine); RefreshQuote(); };
+		contentWindow.closeCallback += () => MachineService.Close(machine);
+		coil.onSlotAddItemEndFunc += (_, _, _) => RefreshQuote();
+		coil.onSlotRemoveItemEndFunc += (_, _, _) => RefreshQuote();
+		MachineHelper.SetupModuleBay(modules, machine, RefreshQuote);
+		RefreshQuote();
 		input.mayInventoryAddItemFunc = (GameItem item, GameInventory _) => GeneralHelper.IsItemOwned(item) && IsGoodIngot(item);
 		output.mayInventoryAddItemFunc = (GameItem _, GameInventory _) => false;
 		MachineUpgrade.Attach(machine, 2, input, output);
 		machine.onCycleEndSlotItemFunc = (GameItem _, GameInventory _, SlotMarker _) =>
 		{
-			FinishFurnaceNight(machine, battery, modules, input, output);
+			FinishFurnaceNight(machine, battery, modules, input, output, coil);
+			RefreshQuote();
 		};
 		MachineAppearance.WatchCycle(machine, output, () =>
-			input.childItems.Any(IsGoodIngot) && MachineAppearance.CanPowerCycle(machine, battery, CarryTag)
+			input.childItems.Any(IsGoodIngot) && MachineAppearance.CanPowerCycle(machine, battery, CarryTag, charge: FurnaceCharge(machine, coil))
 				? "corp_presence_forged_billet" : null);
 		return machine;
 	}
 
 	private static GameItem BuildAnvil()
 	{
+#if LOWER_FOUNDRY_PREVIEW
+		return LowerFoundryWindows.Anvil();
+#else
 		GameSlotInventory battery = new GameSlotInventory();
 		GameGridInventory input = new GameGridInventory(6, 3);
 		GameSlotInventory water = new GameSlotInventory();
@@ -335,9 +367,29 @@ internal static partial class Forge
 		}
 		var alloy = new GameSlotInventory();
 		alloy.mayInventoryAddItemFunc = (item, _) => GeneralHelper.IsItemOwned(item) && item.identifier == MeridianIndustrial.AlloyId;
+		bool coverOpen = false;
+		var fixture = new GameSlotInventory(2, 2)
+		{
+			mayInventoryAddItemFunc = (item, _) => coverOpen && MachineService.Handbook && MachineService.IsPrecisionSupport(item),
+			mayInventoryRemoveItemFunc = (_, _) => coverOpen,
+			maxSlotRemoveItemFunc = (_, _, _) => coverOpen ? 1 : 0
+		};
+		var closeCover = new MachineryButton(L.T("合上检修盖", "Close cover"));
+		var fixturePanel = MachineHelper.Panel(L.K("workshop.bench.fixture", "精密夹具", "Precision fixture"),
+			MachineryStack.Vertical(fixture, closeCover), "service_fixture").SetHidden(true);
+		var frameWater = new MachineryText(uppercase: false);
 		var frameButton = new MachineryButton(L.K("workshop.meridian.strike", "锻工业框架", "Forge industrial frame"));
 		MachineryButton machineryButton = new MachineryButton(L.K("production.forge.buildAnvil.forge", "锻造", "Forge"));
-		PixelWindow pixelWindow = MachineHelper.CreateMachineryWindow(true, MachineHelper.PowerPanel(battery), MachineHelper.Panel(L.K("production.forge.buildAnvil.billets", "钢胚", "Billets"), input, "input"), MachineHelper.Panel(L.K("production.forge.buildAnvil.quenchTank", "水箱", "Quench tank"), water, "input"), MachineHelper.Panel(L.K("production.forge.buildAnvil.style", "款式", "Style"), MachineryStack.Vertical(radios[0], radios[1], radios[2], machineryButton, frameButton), "control"), MachineHelper.Panel(L.K("production.forge.buildAnvil.output", "成品", "Output"), output, "output"), MachineHelper.NotePanel(gameSlotInventory), MachineHelper.Panel(L.K("workshop.meridian.alloy", "合金粉", "Alloy powder"), alloy, "alloy"));
+		PixelWindow pixelWindow = MachineHelper.CreateMachineryWindow(true,
+			MachineHelper.PowerPanel(battery),
+			MachineHelper.Panel(L.K("production.forge.buildAnvil.billets", "钢胚", "Billets"), input, "input"),
+			MachineHelper.Panel(L.K("production.forge.buildAnvil.quenchTank", "水箱", "Quench tank"), water, "input"),
+			MachineHelper.Panel(L.K("production.forge.buildAnvil.style", "款式", "Style"),
+				MachineryStack.Vertical(radios[0], radios[1], radios[2], machineryButton, frameButton, frameWater), "control"),
+			MachineHelper.Panel(L.K("production.forge.buildAnvil.output", "成品", "Output"), output, "output"),
+			MachineHelper.NotePanel(gameSlotInventory),
+			MachineHelper.Panel(L.K("workshop.meridian.alloy", "合金粉", "Alloy powder"), alloy, "alloy"),
+			fixturePanel);
 		MachineHelper.SetupManualSlot(gameSlotInventory);
 		machine = Empty().SetContentWindow(pixelWindow);
 		machine.EnableTag("CONTAINER_TAG");
@@ -347,6 +399,17 @@ internal static partial class Forge
 		water.mayInventoryAddItemFunc = (GameItem item, GameInventory _) => GeneralHelper.IsItemOwned(item) && item.IsTag("LIQUID_CONTAINER_TAG") && !item.IsTag("WINE_CONTAINER_TAG");
 		water.SetBackgroundFadeSprite("Items/water_container4", "xl");
 		output.mayInventoryAddItemFunc = (GameItem _, GameInventory _) => false;
+		void RefreshFrameQuote() => frameWater.SetText(L.F("workshop.meridian.frameWaterQuote", "框架用水 {0} 毫升", "Water per frame: {0} ml", FrameWaterMl(fixture)));
+		MachineService.Register(machine, () => machine.identifier == AnvilId && MachineService.Handbook, open =>
+		{
+			coverOpen = open;
+			fixturePanel.SetHidden(!open);
+		});
+		closeCover.SetCallback(() => MachineService.Close(machine));
+		pixelWindow.closeCallback += () => MachineService.Close(machine);
+		fixture.onSlotAddItemEndFunc += (_, _, _) => RefreshFrameQuote();
+		fixture.onSlotRemoveItemEndFunc += (_, _, _) => RefreshFrameQuote();
+		RefreshFrameQuote();
 		Action sync = () =>
 		{
 			radios[Math.Max(0, Math.Min(Blades.Length - 1, machine.GetTagReadonly("CORP_FORGE_BLADE_INT").GetInt()))].SetOn(on: true);
@@ -356,9 +419,10 @@ internal static partial class Forge
 			sync();
 		}));
 		pixelWindow.openCallback = (Action)Delegate.Combine(pixelWindow.openCallback, sync);
+		pixelWindow.openCallback += () => { MachineService.OpenWindow(machine); RefreshFrameQuote(); };
 		frameButton.SetCallback(() => WorkshopCycle.Run(machine, () =>
 		{
-			string error = StrikeFrame(input, alloy, water, battery, output);
+			string error = StrikeFrame(input, alloy, water, battery, output, fixture);
 			if (error != null) Tell(error);
 		}));
 		machineryButton.SetCallback(() =>
@@ -366,6 +430,7 @@ internal static partial class Forge
 			Strike(machine, battery, input, water, output);
 		});
 		return machine;
+#endif
 	}
 
 	private static ItemFeatureList.EquipmentCondition ConditionOf(int grade)

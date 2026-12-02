@@ -218,6 +218,7 @@ internal static partial class CompanyWindow
 			}
 			_theme = theme;
 			_module = 0;
+			if (c is MeridianCo && MeridianIndustrial.Referred(CorpState.Current)) RefreshFeederSpecStock();
 			Orders.Reset();
 			Swap.Reset(); Refurbishment.Reset(); Brands.Reset(); Catalog.Reset();
 			Brand.ScanOwned();

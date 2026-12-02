@@ -93,11 +93,18 @@ internal static class IndustrialGoods
             "用致密板带精整。装入烧结站，近配时最多保留 5 点多取的矿粉在原盒。",
             "Finished from densified strip. Fit in the sinter to retain up to five points of near-fit casting surplus in the source boxes.", art: "dense-trial-die"),
         [RodMaterial.ClassifierSupport] = Formed("精密筛支承", "Precision Screen Support", 72, "steel_sheet", 2,
-            "回火板带经校直制成。与细筛同时装入分级机，硅质占比达到 70% 的粉料即可细筛。",
-            "Trued from tempered strip. Fit beside a fine screen in the classifier to process powder with at least 70% silica.", art: "classifier-support"),
+            "回火板带经校直制成。配合分级机的细筛可加工硅质占比达 70% 的粉料。也可装进工艺台，提高轧板和拉线的成材率。",
+            "Trued from tempered strip. Fit beside a fine screen in the classifier to process powder with at least 70% silica, or fit in the workbench to improve rolling and drawing yields.", art: "classifier-support"),
         [RodMaterial.GrowthGuide] = Formed("矿化耐蚀导流件", "Mineralizer Flow Guide", 74, "steel_sheet", 2,
             "低孔隙的致密板带精整而成。装入矿化机后，每个普通矿石培养夜少用 6 mL 水。",
             "Finished from low-porosity densified strip. Fit in a mineralizer to use 6 mL less water per active common ore night.", art: "mineral-growth-guide"),
+#if LOWER_FOUNDRY_PREVIEW
+        [RodMaterial.UtilityKnife] = Formed("工坊手用刀", "Workshop Utility Knife", 110, "skinning_knife", 2,
+            "处理牲畜的工坊用刀，保留棒料材料档案。", "A workshop butchering tool with the original rod's material record.",
+            use: Forge.InitWorkshopHandTool),
+        [RodMaterial.CuttingInsert] = Formed("定长裁料刃件", "Sizing Insert", 76, "steel_sheet", 1,
+            "用螺丝刀装进新版综合工艺台。可做三段精裁，耐疲劳料能加工更多批次。", "Fit in the preview workbench with a screwdriver. Makes three measured cuts; fatigue-rated stock lasts longer."),
+#endif
         [SleeveOiling.Lubricant] = Formed("机修润滑料", "Mechanical Lubricant", 8, "med_bottle_orange", 1,
             "阿岑供应的单份润滑料。工艺台每次浸油消耗一份。", "Single portion supplied by Cen. Oiling one sleeve uses one portion.", art: "mechanical-lubricant"),
         [Billet] = Material("耐磨合金坯", "Wear Alloy Billet", 25, "wear-alloy-billet",
@@ -142,6 +149,14 @@ internal static class IndustrialGoods
     {
         foreach (string key in new[] { Unit, OldShell, CleanShell, Pad })
             Definitions[key].Setup = item => item.mayStackItemFunc = null;
+#if LOWER_FOUNDRY_PREVIEW
+        foreach (string key in new[] { Frame, Contact })
+            Definitions[key].Setup = item => item.mayStackItemFunc = null;
+        Definitions[Frame].Desc = "用合格合金板带成形，保留承力检测样和实物成分。";
+        Definitions[Frame].DescEn = "Formed from qualifying rolled strip, with a load-bearing assay and its material record.";
+        Definitions[Contact].Desc = "用合格粗线坯压制，保留导电检测样和实物成分。";
+        Definitions[Contact].DescEn = "Pressed from qualifying wire stock, with a conductivity assay and its material record.";
+#endif
     }
 
     private static Goods.Def Rod(string name, string english, int value, string description, string englishDescription) =>
@@ -151,12 +166,12 @@ internal static class IndustrialGoods
             Shell = () => ItemDirectory.CreateEmptyItem(), Setup = item => item.mayStackItemFunc = null };
 
     private static Goods.Def Formed(string name, string english, int value, string fallback, int width,
-        string description, string englishDescription, string art = null) =>
+        string description, string englishDescription, string art = null, System.Action<GameItem> use = null) =>
         new() { Name = name, NameEn = english, Value = value, Company = "mineral", Fallback = fallback, Art = art,
             ArtSource = art == null ? Goods.ArtKind.NativeSprite : Goods.ArtKind.Embedded,
             W = width, H = 1, Shape = new string('#', width), Types = new[] { "MATERIAL" },
             Desc = description, DescEn = englishDescription, Shell = () => ItemDirectory.CreateEmptyItem(),
-            Setup = item => item.mayStackItemFunc = null };
+            Setup = item => { use?.Invoke(item); item.mayStackItemFunc = null; } };
 
     private static Goods.Def Material(string name, string english, int value, string art, string description, string englishDescription) =>
         new() { Name = name, NameEn = english, Value = value, Company = "mineral", Art = art, Fallback = "scrap_metal",

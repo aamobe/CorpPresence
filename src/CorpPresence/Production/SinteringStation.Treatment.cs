@@ -28,7 +28,7 @@ internal static partial class SinteringStation
         refresh = () =>
         {
             if (owner() == null) return;
-            if (!LowerMachinist.MineralizerUnlocked(CorpState.Current))
+            if (!RodsUnlocked)
             {
                 detail.SetText(L.T("阿岑二访设备成交后开放组织处理", "Purchase Cen's equipment on the second visit to unlock treatment"));
                 return;

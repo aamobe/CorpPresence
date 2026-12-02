@@ -20,6 +20,9 @@ internal static partial class SinteringStation
     private const int BoxSlots = 3;
     private const int Power = 12;
 
+    internal static bool RodsUnlocked => FoundryPreview.Enabled
+        ? LowerMachinist.StarterUnlocked(CorpState.Current) : LowerMachinist.MineralizerUnlocked(CorpState.Current);
+
     internal static readonly Goods.Def Definition = new()
     {
         Name = "综合烧结工作站", NameEn = "Sintering Workstation", Value = 320,
@@ -34,8 +37,9 @@ internal static partial class SinteringStation
         recipe.Id switch
         {
             IndustrialRecipes.Billet or IndustrialRecipes.Blank
-                or SinteringRecipes.StandardRod or SinteringRecipes.WearRod or SinteringRecipes.ConductiveRod or SinteringRecipes.TrialRod
+                or SinteringRecipes.StandardRod or SinteringRecipes.WearRod or SinteringRecipes.ConductiveRod
                 => LowerMachinist.MineralizerUnlocked(CorpState.Current),
+            SinteringRecipes.TrialRod => RodsUnlocked,
             "hearth_tile" => LowerMachinist.StarterUnlocked(CorpState.Current),
             _ => true
         };
@@ -55,7 +59,7 @@ internal static partial class SinteringStation
         var coilPanel = MachineHelper.Panel(Goods.NameOf(RodMaterial.IndustrialCoil), coil, "service_coil").SetHidden(true);
         var diePanel = MachineHelper.Panel(Goods.NameOf(RodMaterial.CastingDie), die, "service_die").SetHidden(true);
         var solid = new GameSlotInventory(3, 3) { mayInventoryAddItemFunc = (item, _) =>
-            LowerMachinist.MineralizerUnlocked(CorpState.Current) && GeneralHelper.IsItemOwned(item)
+            RodsUnlocked && GeneralHelper.IsItemOwned(item)
                 && (Goods.IdOf(item) == ClassifierGoods.Coarse && item.unitCount > 0
                     || item.unitCount == 1 && (RodMaterial.IsRod(item.identifier) || RodMaterial.IsShortRod(item.identifier))) };
         GameItem machine = null;
@@ -100,7 +104,14 @@ internal static partial class SinteringStation
         machine.ModifyTag("BASE_PROCESSING_SPEED_TAG", tag => tag.Enable().SetInt(BatchWork));
         machine.ModifyTag("CURRENT_PROCESSING_SPEED_TAG", tag => tag.Enable().SetInt(BatchWork));
 
-        int RecipeIndex() => SinteringRecipes.IndexOf(machine.GetTagReadonly(RecipeTag).GetString());
+        bool PlatesLearned() => WaterStationRepair.EngineeringCleared(CorpState.Current);
+        int RecipeIndex()
+        {
+            string selected = machine.GetTagReadonly(RecipeTag).GetString();
+            if (FoundryPreview.Enabled && (selected != CraftingStation.SiliconPlate || !PlatesLearned()))
+                selected = SinteringRecipes.TrialRod;
+            return SinteringRecipes.IndexOf(selected);
+        }
         bool Writable() => GeneralHelper.IsItemOwned(machine) && SaveSlot.CanWrite("CorpPresence");
         int Charge() => MachineService.CoilCharge(machine, coil.childItem);
         CastingSetup Setup() => new(Charge(), MachineService.Handbook && machine.GetTagReadonly(TrimTag).GetBool(),
@@ -117,6 +128,10 @@ internal static partial class SinteringStation
         void Refresh()
         {
             var recipe = SinteringRecipes.All[RecipeIndex()];
+            if (FoundryPreview.Enabled)
+                select.SetText(!PlatesLearned() ? L.T("在「试配」页选配比", "Set the blend in the trial tab")
+                    : recipe.Id == SinteringRecipes.TrialRod ? L.T("切到硅板", "Switch to silicon plate")
+                    : L.T("切到棒料试配", "Switch to trial alloy"));
             string quantity = recipe.OutputCount > 1 ? $" × {recipe.OutputCount}" : "";
             recipeName.SetText(RecipeName(recipe) + quantity);
             var setup = Setup();
@@ -168,6 +183,13 @@ internal static partial class SinteringStation
         select.SetCallback(() => HookGuard.Run("切换烧结配方", () =>
         {
             if (!Writable()) return;
+            if (FoundryPreview.Enabled)
+            {
+                if (PlatesLearned() && !RodTreatmentJob.HasQueue(machine))
+                    SetRecipe(SinteringRecipes.All[RecipeIndex()].Id == SinteringRecipes.TrialRod
+                        ? CraftingStation.SiliconPlate : SinteringRecipes.TrialRod);
+                return;
+            }
             int index = (RecipeIndex() + 1) % SinteringRecipes.All.Count;
             while (!Unlocked(SinteringRecipes.All[index])) index = (index + 1) % SinteringRecipes.All.Count;
             SetRecipe(SinteringRecipes.All[index].Id);
@@ -177,7 +199,7 @@ internal static partial class SinteringStation
         {
             var selected = SinteringRecipes.All[RecipeIndex()];
             var setup = Setup();
-            if (!SaveManager.IsDecoding && Writable() && !RodTreatmentJob.HasQueue(machine) && selected.Id != SinteringRecipes.TrialRod
+            if (!FoundryPreview.Enabled && !SaveManager.IsDecoding && Writable() && !RodTreatmentJob.HasQueue(machine) && selected.Id != SinteringRecipes.TrialRod
                 && Plan(inputs, solid, machine, selected, setup) == null)
             {
                 foreach (var recipe in SinteringRecipes.All)
@@ -202,7 +224,18 @@ internal static partial class SinteringStation
         {
             var selected = SinteringRecipes.All[RecipeIndex()];
             return !RodTreatmentJob.HasQueue(machine) && Unlocked(selected) ? selected : null;
-        }, output, () =>
+        }, () =>
+        {
+            var recipe = SinteringRecipes.All[RecipeIndex()];
+            var setup = Setup();
+            if (!FoundryPreview.Enabled || !PlatesLearned() || recipe.Id != SinteringRecipes.TrialRod
+                || RodTreatmentJob.HasQueue(machine) || !Writable() || !Unlocked(recipe)
+                || !machine.GetTagReadonly(MachineryHelper.IS_MACHINERY_POWERED).GetBool()
+                || !WorkshopCycle.CanDrawPower(machine, battery, setup.Charge)
+                || !MachineAppearance.CanFit(output, recipe.Product, recipe.OutputCount, separateUnit: true)
+                || Plan(inputs, solid, machine, recipe, setup) != null) return null;
+            return TrialAlloy.Read(machine);
+        }, output, delivered =>
         {
             if (!Writable()) return;
             ModuleHelper.ComputeModuleEffect(modules, null, machine);
@@ -226,7 +259,7 @@ internal static partial class SinteringStation
             var consumed = new int[PowderBox.ComponentCount];
             var lost = new int[PowderBox.ComponentCount];
             while (made < work / BatchWork && Process(inputs, solid, output, battery, machine, recipe, setup,
-                consumed, lost, drawPower: made == 0))
+                consumed, lost, delivered, drawPower: made == 0))
                 made++;
             if (made > 0)
             {
@@ -315,7 +348,7 @@ internal static partial class SinteringStation
     }
 
     private static bool Process(GameSlotInventory[] inputs, GameSlotInventory solid, GameGridInventory output, GameSlotInventory battery,
-        GameItem machine, SinteringRecipes.Recipe recipe, CastingSetup setup, int[] consumed, int[] lost, bool drawPower)
+        GameItem machine, SinteringRecipes.Recipe recipe, CastingSetup setup, int[] consumed, int[] lost, List<GameItem> delivered, bool drawPower)
     {
         var sources = Array.ConvertAll(inputs, input => input.childItem);
         var before = ReadBoxes(inputs);
@@ -347,14 +380,22 @@ internal static partial class SinteringStation
                 material?.Write(product);
             }
             if (!ProductionOutput.TryAddSeparateBatch(output, products)) return false;
-            if (!session.IsCurrent || (drawPower && battery.childItem != cell)
-                || (recipe.Solid != null && (solid.childItem != solidFeed || solidFeed.unitCount < 1
-                    || !GeneralHelper.IsItemOwned(solidFeed)))) return false;
-            var current = ReadBoxes(inputs);
-            if (current == null) return false;
-            for (int i = 0; i < inputs.Length; i++)
-                if (plan.Used[i] && (inputs[i].childItem != sources[i] || !current[i].SequenceEqual(before[i]))) return false;
-            if (drawPower && !WorkshopCycle.DrawPower(machine, battery, setup.Charge)) return false;
+            bool Current()
+            {
+                if (!session.IsCurrent || (drawPower && battery.childItem != cell)
+                    || (recipe.Solid != null && (solid.childItem != solidFeed || solidFeed.unitCount < 1
+                        || !GeneralHelper.IsItemOwned(solidFeed)))) return false;
+                foreach (var item in products)
+                    if (item.identifier != recipe.Product || item.unitCount != 1 || item.parentInventory != output
+                        || !output.childItems.Contains(item) || !GeneralHelper.IsItemOwned(item) || StorePlacement.Destroyed(item)) return false;
+                var current = ReadBoxes(inputs);
+                if (current == null) return false;
+                for (int i = 0; i < inputs.Length; i++)
+                    if (plan.Used[i] && (inputs[i].childItem != sources[i] || !current[i].SequenceEqual(before[i]))) return false;
+                return true;
+            }
+            bool ready = drawPower ? WorkshopCycle.DrawForCurrentStock(battery, setup.Charge, Current, machine) : Current();
+            if (!ready) return false;
             if (recipe.Solid != null) solidFeed.unitCount--;
             for (int i = 0; i < inputs.Length; i++)
             {
@@ -365,6 +406,7 @@ internal static partial class SinteringStation
             if (plan.Cast != null)
                 for (int part = 0; part < lost.Length; part++) lost[part] += plan.Spent[part] - plan.Cast[part];
             committed = true;
+            delivered?.AddRange(products);
             if (recipe.Solid != null) HookGuard.Run("烧结固体料刷新", () =>
             {
                 if (solidFeed.unitCount == 0) solidFeed.Destroy();
@@ -376,7 +418,8 @@ internal static partial class SinteringStation
         }
         finally
         {
-            if (!committed) ProductionOutput.DiscardBatch(products);
+            if (!committed)
+                foreach (var item in products) HookGuard.Run("撤回未结算的烧结成品", () => IndustrialWorkbench.Discard(item));
         }
     }
 

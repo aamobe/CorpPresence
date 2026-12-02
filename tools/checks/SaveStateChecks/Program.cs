@@ -164,6 +164,58 @@ if (state.Workshop.PhaseSite != null) throw new Exception("Old stores must not i
 state.Workshop.PhaseSite = new PhaseSiteState { SurveyDay = 20, Route = PhaseRoute.Whole, DispatchDay = 21, StationId = 99, PowerSpent = 24 };
 CorpState.Save();
 string phaseSave = PlayerStore.Instance.modData["CorpPresence"];
+void CheckLiftSave(PhaseRoute route, int? setting, int paid, bool valid, bool omitSetting = false)
+{
+    var document = Newtonsoft.Json.Linq.JObject.Parse(phaseSave);
+    var site = new Newtonsoft.Json.Linq.JObject { ["SurveyDay"] = 20, ["Route"] = (int)route, ["PowerSpent"] = paid };
+    if (route != PhaseRoute.None) site["DispatchDay"] = 21;
+    if (route is PhaseRoute.Parts or PhaseRoute.Whole) site["StationId"] = 99;
+    if (route == PhaseRoute.Crew) site["CrewPaid"] = PhaseSiteState.CrewFee;
+    if (!omitSetting) site["LiftSetting"] = setting;
+    document["Workshop"]["PhaseSite"] = site;
+    string original = document.ToString();
+    PlayerStore.Instance.modData["CorpPresence"] = original;
+    CorpState.Current = null;
+    CorpState.Get();
+    bool writable = SaveSlot.CanWrite("CorpPresence");
+    CorpState.Save();
+    string saved = PlayerStore.Instance.modData["CorpPresence"];
+    string sample = $"{route}, lift {setting}, draw {paid}, omitted {omitSetting}";
+    if (writable != valid || (!valid && saved != original))
+        throw new Exception($"Phase lift receipt validity or write protection failed ({sample}); expected writable {valid}, got {writable}");
+    if (!valid) return;
+    var receipt = Newtonsoft.Json.Linq.JObject.Parse(saved)["Workshop"]["PhaseSite"];
+    if ((int?)receipt["LiftSetting"] != setting || (int?)receipt["PowerSpent"] != paid || (int?)receipt["Route"] != (int)route)
+        throw new Exception($"Phase lift receipt changed through serialization ({sample})");
+    CorpState.Current = null;
+    if (CorpState.Get().Workshop.PhaseSite?.PowerSpent != paid || !SaveSlot.CanWrite("CorpPresence"))
+        throw new Exception($"Phase lift receipt could not be reopened ({sample})");
+}
+foreach (var route in new[] { PhaseRoute.Parts, PhaseRoute.Whole })
+{
+    foreach (int setting in new[] { 16, 24, 32 })
+    {
+        bool capacity = route == PhaseRoute.Parts || setting >= 24;
+        CheckLiftSave(route, null, setting, capacity, omitSetting: true);
+        CheckLiftSave(route, null, setting, capacity);
+        CheckLiftSave(route, null, setting - 3, false, omitSetting: true);
+        CheckLiftSave(route, null, setting - 3, false);
+        CheckLiftSave(route, setting, setting, capacity);
+        CheckLiftSave(route, setting, setting - 3, capacity);
+        CheckLiftSave(route, setting, setting - 1, false);
+    }
+    CheckLiftSave(route, 32, 21, false);
+    CheckLiftSave(route, 24, 32, false);
+    CheckLiftSave(route, 19, 16, false);
+}
+foreach (var route in new[] { PhaseRoute.None, PhaseRoute.Crew })
+{
+    CheckLiftSave(route, null, 0, true, omitSetting: true);
+    CheckLiftSave(route, null, 0, true);
+    foreach (int setting in new[] { 16, 24, 32 }) CheckLiftSave(route, setting, 0, false);
+}
+Console.WriteLine("PASS serialized phase lift settings: own routes kept setting and exact debit, legacy receipts kept full power, crew/survey and mismatched receipts protected.");
+PlayerStore.Instance.modData["CorpPresence"] = phaseSave;
 CorpState.Current = null;
 state = CorpState.Get();
 if (state.Workshop.PhaseSite is not { Route: PhaseRoute.Whole, DueDay: 23, StationId: 99, PowerSpent: 24, CargoId: null })

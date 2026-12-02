@@ -35,9 +35,6 @@ internal static class PowderClassifier
     private static ClassifierBatch.Recipe FrozenRecipe(GameItem machine, string id) => ClassifierBatch.WithService(
         ClassifierBatch.Restore(id), machine.GetTagReadonly(EcoTag).GetBool(), machine.GetTagReadonly(PrecisionTag).GetBool());
 
-    private static bool IsSupport(GameItem item) => MachineService.IsStockPart(item, RodMaterial.ClassifierSupport)
-        && (RodCondition.Read(item).Traits & RodTrait.DimensionStable) != 0;
-
     private static GameItem Build()
     {
         var power = new GameSlotInventory();
@@ -49,7 +46,7 @@ internal static class PowderClassifier
         var pad = new GameSlotInventory(1, 1) { mayInventoryAddItemFunc = (i, _) => i?.unitCount == 1 && Own(i, IndustrialGoods.Pad) };
         var coil = new GameSlotInventory(2, 2) { mayInventoryAddItemFunc = (i, _) => MachineService.Handbook
             && MachineService.IsStockPart(i, RodMaterial.IndustrialCoil) };
-        var support = new GameSlotInventory(2, 2) { mayInventoryAddItemFunc = (i, _) => MachineService.Handbook && IsSupport(i) };
+        var support = new GameSlotInventory(2, 2) { mayInventoryAddItemFunc = (i, _) => MachineService.Handbook && MachineService.IsPrecisionSupport(i) };
         var coilPanel = MachineHelper.Panel(Goods.NameOf(RodMaterial.IndustrialCoil), coil, "service_coil").SetHidden(true);
         var supportPanel = MachineHelper.Panel(Goods.NameOf(RodMaterial.ClassifierSupport), support, "service_support").SetHidden(true);
         var status = new MachineryText(uppercase: false);
@@ -85,7 +82,7 @@ internal static class PowderClassifier
         ClassifierBatch.Recipe Frozen() => FrozenRecipe(machine, OwesFeed() ? Batch().Substring(7) : Batch());
         GameItem Precipitate() => feed.childItems.Find(i => Own(i, CartelReactor.Crystal));
         bool HasPad() => pad.childItem?.unitCount == 1 && Own(pad.childItem, IndustrialGoods.Pad);
-        bool HasSupport() => MachineService.Handbook && IsSupport(support.childItem);
+        bool HasSupport() => MachineService.Handbook && MachineService.IsPrecisionSupport(support.childItem);
         ClassifierBatch.Recipe Selected() => ClassifierBatch.WithService(
             ClassifierBatch.Plan(Mode(), Goods.IdOf(tool.childItem), ClassifierGoods.Charges(tool.childItem), HasPad()),
             MachineService.HasLowLossCoil(coil.childItem), HasSupport());

@@ -6,6 +6,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../../src/CorpPresence/Characters/Character.cs;../../../src/CorpPresence/Characters/Choice.cs;../../../src/CorpPresence/Characters/Visit.cs;../../../src/CorpPresence/Characters/LowerMachinist.cs;../../../src/CorpPresence/Characters/CartelShizuka.cs;../../../src/CorpPresence/Characters/Engine.Scheduling.cs" />
-    <Compile Include="../../../src/CorpPresence/Production/CrusherBatch.cs;../../../src/CorpPresence/Production/PowderClassification.cs;../../../src/CorpPresence/Production/PowderSieveRules.cs" />
+    <Compile Include="../../../src/CorpPresence/Production/CrusherBatch.cs;../../../src/CorpPresence/Production/PowderClassification.cs;../../../src/CorpPresence/Production/PowderSieveRules.cs;../../../src/CorpPresence/Production/FoundryPreview.cs" />
   </ItemGroup>
 <ItemGroup><Compile Include="../../../src/CorpPresence/Production/IndustrialRecipes.cs" /></ItemGroup></Project>

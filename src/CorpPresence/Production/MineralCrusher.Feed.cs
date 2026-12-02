@@ -16,6 +16,10 @@ internal static partial class MineralCrusher
     {
         if (item.unitCount != 1 || RodMaterial.Read(item) is not { } stock
             || stock.PowderPoints > PowderColor.Capacity) return null;
+#if LOWER_FOUNDRY_PREVIEW
+        if (item.identifier == "corp_presence_" + RodMaterial.FeedSleeve && !RodCondition.IsScoredSleeve(item)) return null;
+        if (item.identifier == "corp_presence_" + RodMaterial.CuttingInsert && !LowerFoundry.ExhaustedInsert(item)) return null;
+#endif
         // The material ledger stores half points. Recover 80% of each component
         // as whole powder points, rounding down rather than creating another component.
         int Recover(int halfPoints) => halfPoints * 2 / 5;

@@ -167,6 +167,7 @@ internal static class MaintenanceDiagnostics
                     counters.Add(new MaintenanceCounter("workshop.phase.route", (int)recovery.Route));
                     counters.Add(new MaintenanceCounter("workshop.phase.crew_paid", recovery.CrewPaid));
                     counters.Add(new MaintenanceCounter("workshop.phase.power", recovery.PowerSpent));
+                    if (recovery.LiftSetting is int lift) counters.Add(new MaintenanceCounter("workshop.phase.lift", lift));
                     counters.Add(new MaintenanceCounter("workshop.phase.cargo_received", recovery.CargoId.HasValue ? 1 : 0));
                 }
                 if (workshop.JointWaterWork is { } work)

@@ -23,15 +23,15 @@ internal sealed record RodJacket(RodMaterial Material, RodMaterial Assay, RodPro
     internal const string AssayTag = "CORP_ROD_JACKET_ASSAY";
     internal const string ProcessTag = "CORP_ROD_JACKET_PROCESS";
 
-    internal static bool HasTags(GameItem item) => !string.IsNullOrEmpty(item.GetTagReadonly(MassTag).GetString())
-        || !string.IsNullOrEmpty(item.GetTagReadonly(AssayTag).GetString())
-        || !string.IsNullOrEmpty(item.GetTagReadonly(ProcessTag).GetString());
+    internal static bool HasTags(GameItem item) => item.GetTagReadonly(MassTag)?.IsEnabled() == true
+        || item.GetTagReadonly(AssayTag)?.IsEnabled() == true
+        || item.GetTagReadonly(ProcessTag)?.IsEnabled() == true;
 
     internal static RodJacket Read(GameItem item)
     {
         var mass = RodMaterial.ReadTag(item, MassTag);
         var assay = RodMaterial.ReadTag(item, AssayTag);
-        var process = RodCondition.Decode(item.GetTagReadonly(ProcessTag).GetString());
+        var process = RodCondition.ReadProcess(item, ProcessTag);
         return mass == null || assay == null || process == RodProcess.Unknown ? null : new(mass, assay, process);
     }
 
@@ -41,6 +41,8 @@ internal sealed record RodJacket(RodMaterial Material, RodMaterial Assay, RodPro
         Assay.Write(item, AssayTag);
         if (Process != RodProcess.Cast)
             item.ModifyTag(ProcessTag, tag => tag.Enable().SetString(RodCondition.Code(Process)), skipValidate: true);
+        else if (item.GetTagReadonly(ProcessTag)?.IsEnabled() == true)
+            item.DisableTag(ProcessTag, skipValidate: true);
     }
 
     internal static void Wear(GameItem item, RodCondition stock, int halfPoints)
@@ -79,7 +81,7 @@ internal sealed record RodCondition(RodMaterial Material, RodProcess Process, Ro
     internal RodMaterial CoreMaterial => Jacket == null ? Material : Material.TakeAway(Jacket.Material);
 
     internal static bool IsScoredSleeve(GameItem item) => item?.identifier == "corp_presence_" + RodMaterial.FeedSleeve
-        && item.GetTagReadonly(ScoredSleeveTag).GetInt() == 1;
+        && item.GetTagReadonly(ScoredSleeveTag) is { } tag && tag.IsEnabled() && tag.GetInt() == 1;
 
     internal static bool CanTrue(RodCondition stock) => stock is { Process: RodProcess.Temper, Jacket: null,
         Core: { Load: >= 60, Porosity: <= 3, Brittleness: <= 3 } };
@@ -139,6 +141,9 @@ internal sealed record RodCondition(RodMaterial Material, RodProcess Process, Ro
         _ => throw new ArgumentOutOfRangeException(nameof(process))
     };
 
+    internal static RodProcess ReadProcess(GameItem item, string key) =>
+        item.GetTagReadonly(key) is { } tag && tag.IsEnabled() ? Decode(tag.GetString()) : RodProcess.Cast;
+
     internal static RodCondition Read(GameItem item)
     {
         var material = RodMaterial.Read(item);
@@ -146,13 +151,14 @@ internal sealed record RodCondition(RodMaterial Material, RodProcess Process, Ro
         bool cladRod = item.identifier == "corp_presence_" + RodMaterial.CladRod;
         var assay = cladRod || RodMaterial.IsFormedStock(item.identifier) ? RodMaterial.ReadAssay(item) : material;
         if (assay == null) return null;
-        var process = Decode(item.GetTagReadonly(ProcessTag).GetString());
+        var process = ReadProcess(item, ProcessTag);
         RodCondition condition;
         if (cladRod || RodJacket.HasTags(item))
         {
             if (!cladRod && !RodMaterial.IsShortRod(item.identifier)
                 && item.identifier is not ("corp_presence_" + RodMaterial.FeedShaft or "corp_presence_" + RodMaterial.WetContact
-                    or "corp_presence_" + RodMaterial.ToothRoller))
+                    or "corp_presence_" + RodMaterial.ToothRoller or "corp_presence_" + RodMaterial.UtilityKnife
+                    or "corp_presence_" + RodMaterial.CuttingInsert))
                 return null;
             var jacket = RodJacket.Read(item);
             var core = jacket == null ? null : material.TakeAway(jacket.Material);
@@ -160,7 +166,8 @@ internal sealed record RodCondition(RodMaterial Material, RodProcess Process, Ro
             condition = WithJacket(Evaluate(core, process, assay), jacket);
         }
         else condition = Evaluate(material, process, assay);
-        if (IsTruedPart(item) && CanTrue(condition) && item.GetTagReadonly(TruedTag).GetInt() == 1)
+        if (IsTruedPart(item) && CanTrue(condition) && item.GetTagReadonly(TruedTag) is { } trued
+            && trued.IsEnabled() && trued.GetInt() == 1)
             condition = condition with { Trued = true };
         return condition != null && IsScoredSleeve(item) ? condition with { Scored = true } : condition;
     }

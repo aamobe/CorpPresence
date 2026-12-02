@@ -13,6 +13,30 @@ internal static partial class CompanyWindow
 	{
 		Theme theme = _theme;
 		CompanyState state = State;
+		var root = CorpState.Current;
+		if (MeridianIndustrial.Referred(root))
+		{
+			GUI.Label(new Rect(24f, 14f, _rect.width - 110f, 34f), L.T("子午线工坊", "Meridian workshop"), theme.Title);
+			if (!LowerFoundry.UpperUnlocked(root))
+			{
+				DrawFeederSpec(new Rect(24f, 70f, _rect.width - 48f, _rect.height - 94f));
+				return;
+			}
+			float half = (_rect.width - 56f) / 2;
+			if (Ui.Button(new Rect(24f, DragBar + 4f, half, 34f), L.T("检修规格单", "Service specification"),
+				_forgeDesk == 3 ? theme.NavStyle : theme.NavOnStyle)) _forgeDesk = 2;
+			if (Ui.Button(new Rect(32f + half, DragBar + 4f, half, 34f), L.T("水站工程", "Water station engineering"),
+				_forgeDesk == 3 ? theme.NavOnStyle : theme.NavStyle) && _forgeDesk != 3)
+			{
+				_forgeDesk = 3;
+				ResetPumpRepairSelection();
+			}
+			float top = DragBar + 50f;
+			var area = new Rect(24f, top, _rect.width - 48f, _rect.height - top - 24f);
+			if (_forgeDesk == 3) DrawPumpRepair(area);
+			else DrawFeederSpec(area);
+			return;
+		}
 		float width = _rect.width;
 		float height = _rect.height;
 		Rect r = new Rect(20f, 8f, 560f, 90f);
@@ -259,11 +283,16 @@ internal static partial class CompanyWindow
 		var offer = WorkshopSaleOffer.MeridianFeederSpec;
 		if (!WorkshopSaleQuote.Unlocked(offer, CorpState.Current))
 		{
-			GUI.Label(r, L.T("先完成阿岑的两批试机，并解锁罗森的工业锻造。", "Complete Cen’s two feeder batches and unlock Rosen’s industrial forging."), _theme.Wrap);
+			GUI.Label(r, FoundryPreview.Enabled
+				? L.T("完成阿岑的两批试机并归还空机身，取得工坊转介。", "Finish Cen’s two trial batches and return the empty feeder for the workshop referral.")
+				: L.T("先完成阿岑的两批试机，并解锁罗森的工业锻造。", "Complete Cen’s two feeder batches and unlock Rosen’s industrial forging."), _theme.Wrap);
 			return;
 		}
-		GUI.Label(new Rect(r.x, r.y, r.width, 64), L.T("交给料轴 1 件 · 承力 ≥50，耐磨 ≥40，脆裂 ≤10。工钱 68 元，结清后开放旧机检修图册。",
-			"Deliver one feed shaft. Load ≥50, wear resistance ≥40, brittleness ≤10. Pays 68 credits and unlocks the service handbook."), _theme.Wrap);
+		GUI.Label(new Rect(r.x, r.y, r.width, 64), FoundryPreview.Enabled
+			? L.T("交 1 件至少 18 点的给料轴 · 承力 ≥50、耐磨 ≥40、脆裂 ≤10。结清 68 元后取得检修图册。",
+				"Deliver one feed shaft of at least 18 points. Load ≥50, wear ≥40, brittleness ≤10. Payment of 68 credits issues the service handbook.")
+			: L.T("交给料轴 1 件 · 承力 ≥50，耐磨 ≥40，脆裂 ≤10。工钱 68 元，结清后开放旧机检修图册。",
+				"Deliver one feed shaft. Load ≥50, wear resistance ≥40, brittleness ≤10. Pays 68 credits and unlocks the service handbook."), _theme.Wrap);
 		float y = r.y + 68;
 		if (trial.Spec is { Received: 1 } receipt)
 		{

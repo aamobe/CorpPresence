@@ -14,6 +14,9 @@ internal sealed class WorkshopSaleStock
     internal readonly int Removable;
     internal readonly int[] Parts;
     internal readonly RodCondition Rod;
+#if LOWER_FOUNDRY_PREVIEW
+    private readonly FoundryLayup.Kind _layup;
+#endif
 
     internal WorkshopSaleStock(GameItem item, bool powder, bool rod = false)
     {
@@ -23,6 +26,9 @@ internal sealed class WorkshopSaleStock
         Removable = Math.Min(Units, item.MaxNumRemove());
         if (powder) Parts = ReadParts(item);
         if (rod) Rod = RodCondition.Read(item);
+#if LOWER_FOUNDRY_PREVIEW
+        if (rod) _layup = FoundryLayup.Read(item);
+#endif
     }
 
     internal static int[] ReadParts(GameItem item)
@@ -57,6 +63,9 @@ internal sealed class WorkshopSaleStock
         && WorkshopSaleQuote.Eligible(Item, offer)
         && Item.MaxNumRemove() >= units
         && (!offer.IsPowder || Parts.SequenceEqual(ReadParts(Item)))
+#if LOWER_FOUNDRY_PREVIEW
+        && (!offer.IsInsert || _layup == FoundryLayup.Read(Item))
+#endif
         && (!offer.IsAlloy || Rod == RodCondition.Read(Item));
 }
 
@@ -129,10 +138,24 @@ internal sealed class WorkshopSaleQuote
 
     internal static bool Unlocked(WorkshopSaleOffer offer, CorpState root) => offer.Book switch
     {
+#if LOWER_FOUNDRY_PREVIEW
+        WorkshopSaleBook.Product => false,
+        WorkshopSaleBook.Powder => LowerMachinist.StarterUnlocked(root),
+        WorkshopSaleBook.Rods when offer.IsInsert => LowerFoundry.UpperUnlocked(root)
+            && (offer == WorkshopSaleOffer.StandardInsert || WaterStationRepair.EngineeringCleared(root)),
+        WorkshopSaleBook.Rods => LowerMachinist.StarterUnlocked(root) && LowerFoundry.MiddleUnlocked(root?.Workshop),
+        WorkshopSaleBook.Contacts => LowerMachinist.MineralizerUnlocked(root),
+#else
+        WorkshopSaleBook.Rods when offer.IsInsert => false,
         WorkshopSaleBook.Product => LowerMachinist.StarterUnlocked(root),
         WorkshopSaleBook.Powder or WorkshopSaleBook.Contacts or WorkshopSaleBook.Rods => LowerMachinist.MineralizerUnlocked(root),
+#endif
+#if LOWER_FOUNDRY_PREVIEW
+        WorkshopSaleBook.MeridianFeeder => MeridianIndustrial.Referred(root),
+#else
         WorkshopSaleBook.MeridianFeeder => root?.Workshop?.FeederTrial is { Passed: true } trial && trial.Valid()
             && MeridianIndustrial.Eligible(root),
+#endif
         _ => CartelShizuka.Introduced(root) && (offer.Id switch
         {
             "cartel_precipitate" => CartelShizuka.BlueprintDelivered(root),
@@ -162,13 +185,27 @@ internal sealed class WorkshopSaleQuote
         && (offer.IsPowder ? PowderBox.IsOwnedBox(item) : GeneralHelper.IsItemOwned(item)
             && (offer.IsAlloy ? item.unitCount == 1
                 && (offer.ItemId == null ? RodMaterial.IsRod(item.identifier) : item.identifier == offer.ItemId)
-                && RodQualifies(offer, RodCondition.Read(item))
+                && AlloyEligible(offer, item)
                 : item.identifier == offer.ItemId))
         && ShopInventory.Contains(item) && item.MayRemove();
+
+    private static bool AlloyEligible(WorkshopSaleOffer offer, GameItem item)
+    {
+        var rod = RodCondition.Read(item);
+#if LOWER_FOUNDRY_PREVIEW
+        if (offer.IsInsert)
+            return rod != null && (offer == WorkshopSaleOffer.StandardInsert ? rod.Jacket == null : LowerFoundry.RatedBatches(rod) == 16)
+                && LowerFoundry.Remaining(item) == LowerFoundry.RatedBatches(rod);
+#endif
+        return RodQualifies(offer, rod);
+    }
 
     internal static bool RodQualifies(WorkshopSaleOffer offer, RodCondition rod)
     {
         if (rod == null || rod.Scored) return false;
+#if LOWER_FOUNDRY_PREVIEW
+        if (offer == WorkshopSaleOffer.MeridianFeederSpec && rod.Material.PowderPoints < 18) return false;
+#endif
         if (offer.ItemId != null)
         {
             return offer.Id switch

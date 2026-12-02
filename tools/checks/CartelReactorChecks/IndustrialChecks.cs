@@ -81,6 +81,9 @@ internal static class IndustrialChecks
         SieveReturnJourney(handbook);
         SinterRetrofitJourney(handbook);
         ClassifierRetrofitJourney(handbook);
+        WorkbenchRetrofitJourney(handbook);
+        ForgeChecks.FurnaceRetrofit(handbook);
+        ForgeChecks.AnvilRetrofit(handbook);
         MineralizerRetrofitJourney(handbook);
         var rodStation = SinteringStation.Definition.Shell();
         var rodCell = Cell(rodStation, 12);
@@ -1250,6 +1253,7 @@ internal static class IndustrialChecks
         Check(WaterStationRepair.Submit(bid, built) == SaleStatus.TrialSettled && wallet.GetCash() == before + bid,
             "Loan and new installation share one entitlement");
         HardCrusherJourney(counter);
+        CoreCalibrationCoilChecks.Run();
         CoreJourney(bench, counter);
         root.Workshop.CoreIntake = null;
         root.Workshop.PumpRepair = null;
@@ -1366,6 +1370,7 @@ internal static class IndustrialChecks
 
     private static void PhaseJourney(GameItem bench, GameInventory counter, GameItem core, GameItem kit)
     {
+        PhaseServiceCoilChecks.Run();
         var inputs = (GameSlotInventory[])bench.contentWindow.childElement.GetPanel("input").Content;
         var steel = new RodMaterial(64, 18, 8, 8, 2);
         var wire = new RodMaterial(64, 7, 7, 20, 2);
@@ -1728,6 +1733,98 @@ internal static class IndustrialChecks
             machine.identifier = "corp_presence_" + MineralGrowthStation.Key;
             return counter.Put(machine);
         }
+    }
+
+    private static void WorkbenchRetrofitJourney(FeederTrialState handbook)
+    {
+        const string selection = "CORP_CRAFT_MILL_RECIPE";
+        var root = CorpState.Current;
+        var previous = root.Workshop.FeederTrial;
+        var counter = EmporiumEntry.Instance.frontInvinvElement;
+        var bench = CraftingStation.Definition.Shell();
+        bench.identifier = "corp_presence_" + CraftingStation.Key;
+        counter.Put(bench);
+        var tool = counter.Put(new GameItem("screwdriver"));
+        root.Workshop.FeederTrial = null;
+        Check(!MachineService.TryOpen(tool, bench), "The standard workbench requires the old-machine handbook");
+        root.Workshop.FeederTrial = handbook;
+        Check(MachineService.TryOpen(tool, bench), "The handbook opens the original workbench with the screwdriver");
+
+        var panel = bench.contentWindow.childElement.GetPanel("service_fixture");
+        var controls = (object[])panel.Content;
+        var fixtureSlot = controls.OfType<GameSlotInventory>().Single();
+        var support = counter.Put(Goods.Make(RodMaterial.ClassifierSupport));
+        var material = new RodMaterial(68, 8, 15, 8, 1);
+        var supportStock = RodCondition.Evaluate(material, RodProcess.Temper);
+        supportStock.WriteFormed(support);
+        Check(!panel.Hidden && !GraphUtils.CanAccept(fixtureSlot, support), "A support without verified dimensional stability does not fit");
+        (supportStock with { Trued = true }).WriteFormed(support);
+        Check(GraphUtils.CanAccept(fixtureSlot, support), "The cover accepts one genuine trued support");
+        Move(support, fixtureSlot);
+        controls.OfType<MachineryButton>().Single().Click();
+        Check(panel.Hidden && support.parentInventory == fixtureSlot, "Closing the cover keeps the original part mounted");
+        Check(fixtureSlot.mayInventoryRemoveItemFunc?.Invoke(support, fixtureSlot) == false
+            && fixtureSlot.maxSlotRemoveItemFunc?.Invoke(support, fixtureSlot, null) == 0,
+            "A closed cover prevents native quick unloading of the fixture");
+
+        Select(bench, selection, RodMaterial.Strip);
+        var input = ((GameSlotInventory[])bench.contentWindow.childElement.GetPanel("input").Content)[0];
+        var output = bench.Slot("output");
+        var stock = input.Put(Goods.Make(SinteringRecipes.TrialRod));
+        material.Write(stock);
+        GraphUtils.AfterAccept = (inventory, _) => { if (inventory == output && support.parentInventory == fixtureSlot) Move(support, counter); };
+        try { Button(bench, 1).Click(); }
+        finally { GraphUtils.AfterAccept = null; }
+        Check(input.childItem == stock && output.childItems.Count == 0,
+            "A fixture moved during staging rolls back the output and preserves the feed");
+        Check(!GraphUtils.CanAccept(fixtureSlot, support), "Native automatic placement cannot fit a support into a closed cover");
+
+        Button(bench, 1).Click();
+        Check(RodCondition.Read(One(bench, RodMaterial.Strip)).Material.PowderPoints == 40
+            && RodCondition.Read(One(bench, RodMaterial.Offcut)).Material.PowderPoints == 10, "The bare workbench rolls at 80 percent");
+        foreach (var item in output.childItems.ToArray()) item.Destroy();
+
+        Check(MachineService.TryOpen(tool, bench), "The service cover can be reopened to fit another part");
+        Move(support, fixtureSlot);
+        stock = input.Put(Goods.Make(SinteringRecipes.TrialRod));
+        material.Write(stock);
+        Button(bench, 1).Click();
+        var strip = RodCondition.Read(One(bench, RodMaterial.Strip)).Material;
+        var offcut = RodCondition.Read(One(bench, RodMaterial.Offcut)).Material;
+        Check(strip.PowderPoints == 42.5m && strip.Add(offcut) == material && support.parentInventory == fixtureSlot,
+            "The fitted bench rolls at 85 percent, conserves all five fractions and keeps its fixture");
+        foreach (var item in output.childItems.ToArray()) item.Destroy();
+
+        var conductor = new RodMaterial(64, 7, 7, 20, 2);
+        Select(bench, selection, RodMaterial.WireBlank);
+        foreach (bool fitted in new[] { false, true })
+        {
+            Move(support, fitted ? fixtureSlot : counter);
+            stock = input.Put(Goods.Make(SinteringRecipes.TrialRod));
+            RodCondition.Evaluate(conductor, RodProcess.Cast).WriteFormed(stock);
+            Button(bench, 1).Click();
+            var wire = RodCondition.Read(One(bench, RodMaterial.WireBlank)).Material;
+            offcut = RodCondition.Read(One(bench, RodMaterial.Offcut)).Material;
+            Check(stock.unitCount == 0 && wire.PowderPoints == (fitted ? 47.5m : 45m)
+                && wire.Add(offcut) == conductor,
+                "Wire blank yield is " + (fitted ? "95" : "90") + " percent and conserves all five fractions");
+            foreach (var item in output.childItems.ToArray()) item.Destroy();
+        }
+
+        Select(bench, selection, RodMaterial.ShortRod);
+        stock = input.Put(Goods.Make(SinteringRecipes.TrialRod));
+        conductor.Write(stock);
+        Button(bench, 1).Click();
+        var segments = output.childItems.Select(item => RodCondition.Read(item).Material).ToArray();
+        Check(stock.unitCount == 0 && output.childItems.All(item => Goods.IdOf(item) == RodMaterial.ShortRod)
+            && segments.Length == 2 && segments.All(segment => segment.PowderPoints == 25m)
+            && segments[0].Add(segments[1]) == conductor && support.parentInventory == fixtureSlot,
+            "The fitted fixture leaves non-target short rods at the original 50 percent split with all five fractions conserved");
+        Console.WriteLine("PASS workbench retrofit: wire yield 90 to 95 percent, five-component conservation and short rods unchanged by fixture.");
+        bench.Destroy();
+        tool.Destroy();
+        support.Destroy();
+        root.Workshop.FeederTrial = previous;
     }
 
     private static void ClassifierRetrofitJourney(FeederTrialState handbook)

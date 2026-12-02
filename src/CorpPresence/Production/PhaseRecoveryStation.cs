@@ -7,8 +7,14 @@ namespace CorpPresence;
 internal static class PhaseRecoveryStation
 {
     internal const string Key = "phase_recovery_station", Winch = "phase_heavy_winch", Drive = "phase_conductor";
+    internal const int ShellCorrosion = 45;
     private const string WholeTag = "CORP_PHASE_WHOLE", PeakTag = "CORP_PHASE_LIFT";
-    private sealed record Bays(GameSlotInventory Power, GameSlotInventory Pump, GameSlotInventory Kit);
+    private const string AssemblyMaterialTag = "CORP_PHASE_ASSEMBLY_MATERIAL";
+    private sealed record Bays(GameSlotInventory Power, GameSlotInventory Pump, GameSlotInventory Kit, GameSlotInventory Coil);
+    internal sealed record LiftSetup(bool Whole, int Setting, GameItem Coil)
+    {
+        internal int Draw(int setting) => setting <= 0 ? 0 : MachineService.CoilCharge(setting, Coil);
+    }
     private static readonly ConditionalWeakTable<GameItem, Bays> Stations = new();
 
     internal static readonly Dictionary<string, Goods.Def> Definitions = new()
@@ -33,12 +39,27 @@ internal static class PhaseRecoveryStation
     internal static bool Qualifies(string recipe, string key, GameItem item) => (recipe, key) switch
     {
         (Key, MeridianCoreIntake.PhaseCore) => CoreCalibration.IsVerified(item, IndustrialCoreKind.Phase),
+        (Key, Winch or Drive) when FoundryPreview.Enabled => AssemblyMaterial(item) != null,
         (Key, RodMaterial.PressureShell) => MachineService.IsStockPart(item, key)
-            && IndustrialPump.PressureStock(RodCondition.Read(item)) && RodCondition.Read(item).Surface.Corrosion >= 45,
+            && IndustrialPump.PressureStock(RodCondition.Read(item), ShellCorrosion),
+        (Winch, IndustrialGoods.Frame) when FoundryPreview.Enabled => IndustrialPump.AcceptBodyPart(key, item),
         (Winch, RodMaterial.FeedShaft) => MachineService.IsStockPart(item, key) && (RodCondition.Read(item).Traits & RodTrait.Fatigue) != 0,
         (Drive, RodMaterial.AxialLead) => MachineService.IsStockPart(item, key) && (RodCondition.Read(item).Traits & RodTrait.AxialConductor) != 0,
         (Drive, RodMaterial.IndustrialCoil) => MachineService.IsStockPart(item, key),
         _ => true
+    };
+
+    internal static RodMaterial AssemblyMaterial(GameItem item) => Goods.IdOf(item) is Winch or Drive or Key
+        && item.GetTagReadonly(AssemblyMaterialTag)?.IsEnabled() == true
+        && RodMaterial.ReadTag(item, AssemblyMaterialTag) is { PowderPoints: > 0 and <= PowderColor.Capacity } mass ? mass : null;
+
+    internal static void WriteAssemblyMaterial(GameItem item, RodMaterial material) => material.Write(item, AssemblyMaterialTag);
+
+    internal static RodMaterial[] TraceInputs(string recipe, GameItem[] items) => recipe switch
+    {
+        Winch or Drive => Array.ConvertAll(items, RodMaterial.Read),
+        Key => new[] { AssemblyMaterial(items[0]), AssemblyMaterial(items[1]), RodMaterial.Read(items[2]) },
+        _ => null
     };
 
     internal static bool Available(GameItem item) => item?.identifier == "corp_presence_" + Key && item.unitCount == 1
@@ -47,6 +68,15 @@ internal static class PhaseRecoveryStation
 
     internal static bool HasPowerBay(GameItem item, GameSlotInventory bay) => Available(item)
         && Stations.TryGetValue(item, out var actual) && ReferenceEquals(actual.Power, bay);
+
+    internal static LiftSetup ReadLift(GameItem station)
+    {
+        if (station == null || !Stations.TryGetValue(station, out var bays)) return null;
+        var slot = bays.Coil;
+        var coil = slot.childItem;
+        return new LiftSetup(station.GetTagReadonly(WholeTag).GetBool(), station.GetTagReadonly(PeakTag).GetInt(),
+            coil != null && coil.parentInventory == slot ? coil : null);
+    }
 
     internal static (GameItem Pump, GameItem Kit) ServiceStock(GameItem station) => station != null
         && Stations.TryGetValue(station, out var bays) ? (bays.Pump.childItem, bays.Kit.childItem) : default;
@@ -62,6 +92,16 @@ internal static class PhaseRecoveryStation
             item?.identifier == "corp_presence_" + IndustrialPump.Key && GeneralHelper.IsItemOwned(item)
             && !string.IsNullOrEmpty(item.GetTagReadonly(PhaseSite.RecoveredTag).GetString()) };
         var kit = new GameSlotInventory(2, 2) { mayInventoryAddItemFunc = (item, _) => JointWaterWork.IsKit(item) };
+        bool coverOpen = false;
+        var coilSlot = new GameSlotInventory(2, 2)
+        {
+            mayInventoryAddItemFunc = (item, _) => coverOpen && MachineService.Handbook && MachineService.IsStockPart(item, RodMaterial.IndustrialCoil),
+            mayInventoryRemoveItemFunc = (_, _) => coverOpen,
+            maxSlotRemoveItemFunc = (_, _, _) => coverOpen ? 1 : 0
+        };
+        var close = new MachineryButton(L.K("workshop.pump.close", "合上检修盖", "Close cover"));
+        var coilPanel = MachineHelper.Panel(Goods.NameOf(RodMaterial.IndustrialCoil),
+            MachineryStack.Vertical(coilSlot, close), "service_coil").SetHidden(true);
         var status = new MachineryText(uppercase: false);
         var mode = new MachineryButton();
         var peak = new MachineryButton();
@@ -72,14 +112,20 @@ internal static class PhaseRecoveryStation
             MachineHelper.Panel(L.K("workshop.phase.control", "运输井回收", "Shaft recovery"),
                 MachineryStack.Vertical(status, mode, peak, launch, service), "control"),
             MachineHelper.Panel(L.K("workshop.joint.pump", "复工泵", "Service pump"), pump, "service_pump"),
-            MachineHelper.Panel(Goods.NameOf(JointWaterWork.Kit), kit, "service_kit")).SetColumns(2));
+            MachineHelper.Panel(Goods.NameOf(JointWaterWork.Kit), kit, "service_kit"), coilPanel).SetColumns(2));
         var machine = ItemDirectory.CreateEmptyItem().SetContentWindow(window);
         machine.EnableTag("CONTAINER_TAG");
         pump.mayInventoryRemoveItemFunc = (item, _) => !JointWaterWork.Holds(machine, item);
         kit.mayInventoryRemoveItemFunc = (item, _) => !JointWaterWork.Holds(machine, item);
         MachineHelper.SetupBatterySlot(battery, machine);
         MachineryHelper.InitMachinery(machine, PhaseSiteState.WholePower);
-        Stations.Add(machine, new Bays(battery, pump, kit));
+        Stations.Add(machine, new Bays(battery, pump, kit, coilSlot));
+        MachineService.Register(machine, () => Goods.IdOf(machine) == Key && MachineService.Handbook, open =>
+        {
+            coverOpen = open;
+            coilPanel.SetHidden(!open);
+        });
+        close.SetCallback(() => MachineService.Close(machine));
         PhaseResult? result = null;
         SaleStatus? serviceResult = null;
         mode.SetCallback(() => Configure(() =>
@@ -99,7 +145,11 @@ internal static class PhaseRecoveryStation
             Refresh();
         });
         machine.onCycleEndSlotItemFunc = (_, _, _) => HookGuard.Run("水站联合复工", () => JointWaterWork.RunNight(machine));
-        window.openCallback += () => { result = null; serviceResult = null; Refresh(); };
+        coilSlot.onSlotAddItemEndFunc += (_, _, _) => Refresh();
+        coilSlot.onSlotRemoveItemEndFunc += (_, _, _) => Refresh();
+        coilSlot.onSlotChangeAmountItemFunc += (_, _, _) => Refresh();
+        window.openCallback += () => { MachineService.OpenWindow(machine); result = null; serviceResult = null; Refresh(); };
+        window.closeCallback += () => MachineService.Close(machine);
         return machine;
 
         bool Whole() => machine.GetTagReadonly(WholeTag).GetBool();
@@ -118,7 +168,10 @@ internal static class PhaseRecoveryStation
             mode.SetText(Whole()
                 ? L.K("workshop.phase.whole", "整机回运", "Recover intact")
                 : L.K("workshop.phase.parts", "分装回运", "Recover as parts"));
-            peak.SetText(L.F("workshop.phase.peak", "起吊校准 {0}", "Lift calibration {0}", Peak()));
+            var lift = ReadLift(machine);
+            peak.SetText(lift.Setting == 0
+                ? L.F("workshop.phase.peak", "起吊校准 {0}", "Lift calibration {0}", 0)
+                : L.F("workshop.phase.liftDraw", "起吊档 {0} · 实耗 {1} 电", "Lift setting {0} · Draw {1} charge", lift.Setting, lift.Draw(lift.Setting)));
             var site = CorpState.Current?.Workshop?.PhaseSite;
             var work = CorpState.Current?.Workshop?.JointWaterWork;
             status.SetText(serviceResult.HasValue ? JointWaterWork.SignMessage(serviceResult.Value)
@@ -126,7 +179,9 @@ internal static class PhaseRecoveryStation
                 : result.HasValue ? Message(result.Value)
                 : site?.CargoId.HasValue == true ? Message(PhaseResult.Used)
                 : site?.DueDay is int due ? L.F("workshop.phase.arrival", "回柜日 {0}", "Counter arrival on day {0}", due)
-                : L.K("workshop.phase.setup", "在工程调度勘察布标，腾出回货位。分装 16 电，整机 24 电。", "Survey from the engineering desk and clear a return space. Parts need 16 charge. Intact recovery needs 24.")
+                : (MachineService.Handbook
+                    ? L.K("workshop.phase.setupLoad", "先在工程调度勘察布标，留出回货位。分装需起吊档 16，整机需 24。", "Survey at the engineering desk and clear a return space. Parts need lift setting 16 and intact cargo needs 24.")
+                    : L.K("workshop.phase.setup", "在工程调度勘察布标，腾出回货位。分装 16 电，整机 24 电。", "Survey from the engineering desk and clear a return space. Parts need 16 charge. Intact recovery needs 24."))
                     + "\n" + RouteCommitment());
         }
     }

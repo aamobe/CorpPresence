@@ -77,20 +77,31 @@ internal static class PhaseSite
                 return PhaseResult.StationMissing;
             var status = BeforeDeparture(root, session, state, day, route);
             if (status != PhaseResult.Ready) return status;
-            int minimum = route == PhaseRoute.Whole ? PhaseSiteState.WholePower : PhaseSiteState.SplitPower;
-            if (peak < minimum || peak is not (16 or 24 or 32)) return PhaseResult.Load;
-            if (!WorkshopCycle.CanDrawPower(power, peak)) return PhaseResult.Power;
-            if (!ReturnFits(route)) return PhaseResult.Space;
-            if (!Same(root, session, state) || !PhaseRecoveryStation.HasPowerBay(station, power)) return PhaseResult.Changed;
+            if (!PhaseSiteState.AllowsLift(route, peak)) return PhaseResult.Load;
+            var lift = PhaseRecoveryStation.ReadLift(station);
+            var cell = power.childItem;
+            int charge = lift.Draw(peak);
+            if (!WorkshopCycle.CanDrawPower(power, charge)) return PhaseResult.Power;
+            if (!WorkshopCounter.HasRoom) return PhaseResult.Space;
             int id = station.GetUniqueID();
-            if (id <= 0 || !WorkshopCycle.DrawForCurrentStock(power, peak, () =>
-                Same(root, session, state) && station.uniqueId == id && PhaseRecoveryStation.HasPowerBay(station, power)))
-                return PhaseResult.Changed;
-            state.Route = route;
-            state.DispatchDay = day;
-            state.StationId = id;
-            state.PowerSpent = peak;
-            return PhaseResult.Ready;
+            var cargo = CargoShell(route);
+            try
+            {
+                if (cargo == null || !WorkshopCounter.CanFit(cargo)) return PhaseResult.Space;
+                bool CanDispatch() => WorkshopCounter.HasRoom && WorkshopCounter.CanFit(cargo)
+                    && Same(root, session, state) && day == StoreStation.GetDayCounter()
+                    && BeforeDeparture(root, session, state, day, route) == PhaseResult.Ready
+                    && station.uniqueId == id && PhaseRecoveryStation.HasPowerBay(station, power)
+                    && power.childItem == cell && PhaseRecoveryStation.ReadLift(station) == lift && lift.Draw(peak) == charge;
+                if (id <= 0 || !WorkshopCycle.DrawForCurrentStock(power, charge, CanDispatch)) return PhaseResult.Changed;
+                state.Route = route;
+                state.DispatchDay = day;
+                state.StationId = id;
+                state.LiftSetting = peak;
+                state.PowerSpent = charge;
+                return PhaseResult.Ready;
+            }
+            finally { CompanyVisitors.DiscardUnshipped(cargo); }
         }
         finally { CompanyTransaction.Exit(); }
     }

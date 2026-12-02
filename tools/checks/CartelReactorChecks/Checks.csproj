@@ -2,6 +2,7 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(LocalFoundryPreview)' == 'true'"><DefineConstants>$(DefineConstants);LOWER_FOUNDRY_PREVIEW</DefineConstants></PropertyGroup>
   <ItemGroup>
     <Compile Include="../../../src/CorpPresence/Production/CartelBatch.cs;../../../src/CorpPresence/Production/CartelReactor.cs;../../../src/CorpPresence/Production/MineralGrowthStation.cs;../../../src/CorpPresence/Production/MineralGrowthBatch.cs;../../../src/CorpPresence/Production/PowderClassification.cs;../../../src/CorpPresence/Production/ProductionOutput.cs;../../../src/CorpPresence/Production/WorkshopCycle.cs" />
     <Compile Include="../../../src/CorpPresence/Items/DefinitionSet.cs" />
@@ -33,4 +34,5 @@
   <ItemGroup><Compile Include="../../../src/CorpPresence/Production/FoldedFactory.cs" /></ItemGroup>
   <ItemGroup><Compile Include="../../../src/CorpPresence/Companies/PhaseSite.cs;../../../src/CorpPresence/Production/PhaseRecoveryStation.cs" /></ItemGroup>
   <ItemGroup><Compile Include="../../../src/CorpPresence/Companies/JointWaterWork.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="../../../src/CorpPresence/Production/LowerFoundry.cs;../../../src/CorpPresence/Production/LowerFoundryWindows.cs;../../../src/CorpPresence/Production/FoundryPreview.cs;../../../src/CorpPresence/Production/InsertRefacing.cs;../../../src/CorpPresence/Production/FoundryLayup.cs" /></ItemGroup>
 </Project>

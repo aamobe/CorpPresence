@@ -15,6 +15,7 @@ internal sealed record RodMaterial(int Metal, int Silica, int Rare, int Conducti
     internal const string WetContact = "wet_pump_contact", ToothRoller = "crusher_tooth_roller";
     internal const string CastingDie = "dense_trial_die", ClassifierSupport = "classifier_support";
     internal const string GrowthGuide = "mineral_growth_guide";
+    internal const string UtilityKnife = "workshop_utility_knife", CuttingInsert = "workshop_cutting_insert";
     internal const string ShortRod = "short_alloy_rod", Strip = "rolled_alloy_strip", WireBlank = "drawn_wire_blank",
         PorousBlank = "porous_sleeve_blank", Offcut = IndustrialRecipes.Offcut;
     internal const string FeedShaft = "feed_shaft", FeedSleeve = "feed_sleeve", IndustrialCoil = "industrial_coil",
@@ -47,7 +48,11 @@ internal sealed record RodMaterial(int Metal, int Silica, int Rare, int Conducti
         or "corp_presence_" + FeedShaft or "corp_presence_" + FeedSleeve or "corp_presence_" + IndustrialCoil
         or "corp_presence_" + AxialLead or "corp_presence_" + ReturnGuide or "corp_presence_" + FilterBasket
         or "corp_presence_" + PressureShell or "corp_presence_" + WetContact or "corp_presence_" + ToothRoller
-        or "corp_presence_" + CastingDie or "corp_presence_" + ClassifierSupport or "corp_presence_" + GrowthGuide;
+        or "corp_presence_" + CastingDie or "corp_presence_" + ClassifierSupport or "corp_presence_" + GrowthGuide
+#if LOWER_FOUNDRY_PREVIEW
+        or "corp_presence_" + IndustrialGoods.Frame or "corp_presence_" + IndustrialGoods.Contact
+#endif
+        or "corp_presence_" + UtilityKnife or "corp_presence_" + CuttingInsert;
 
     // The following masses describe the original untagged production, even if a later recipe changes.
     private static RodMaterial Legacy(string identifier) => identifier switch
@@ -74,7 +79,10 @@ internal sealed record RodMaterial(int Metal, int Silica, int Rare, int Conducti
     internal static RodMaterial Read(GameItem item)
     {
         if (!IsRod(item?.identifier) && !IsFormedStock(item?.identifier)) return null;
-        string raw = item.GetTagReadonly(Tag).GetString();
+#if LOWER_FOUNDRY_PREVIEW
+        if (FoundryLayup.StoredKind(item) == FoundryLayup.Kind.Unknown) return null;
+#endif
+        string raw = EnabledString(item, Tag);
         if (string.IsNullOrEmpty(raw)) return Legacy(item.identifier);
         return Parse(raw);
     }
@@ -83,7 +91,10 @@ internal sealed record RodMaterial(int Metal, int Silica, int Rare, int Conducti
         ReadTag(item, AssayTag);
 
     internal static RodMaterial ReadTag(GameItem item, string key) =>
-        Parse(item.GetTagReadonly(key).GetString());
+        Parse(EnabledString(item, key));
+
+    private static string EnabledString(GameItem item, string key) =>
+        item?.GetTagReadonly(key) is { } tag && tag.IsEnabled() ? tag.GetString() : null;
 
     internal int[] Parts() => new[] { Metal, Silica, Rare, Conductive, Residue };
 

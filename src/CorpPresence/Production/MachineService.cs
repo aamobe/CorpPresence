@@ -19,14 +19,24 @@ internal static class MachineService
         item?.identifier == "corp_presence_" + part && item.unitCount == 1
         && GeneralHelper.IsItemOwned(item) && !StorePlacement.Destroyed(item) && RodCondition.Read(item) != null;
 
+    internal static bool IsPrecisionSupport(GameItem item) => IsStockPart(item, RodMaterial.ClassifierSupport)
+        && (RodCondition.Read(item).Traits & RodTrait.DimensionStable) != 0;
+
+    internal static GameSlotInventory PrecisionFixture(Func<bool> coverOpen) => new(2, 2)
+    {
+        mayInventoryAddItemFunc = (item, _) => coverOpen() && Handbook && IsPrecisionSupport(item),
+        mayInventoryRemoveItemFunc = (_, _) => coverOpen(),
+        maxSlotRemoveItemFunc = (_, _, _) => coverOpen() ? 1 : 0
+    };
+
     internal static bool HasLowLossCoil(GameItem coil) => Handbook && IsStockPart(coil, RodMaterial.IndustrialCoil)
         && (RodCondition.Read(coil).Traits & RodTrait.LowLoss) != 0;
 
-    internal static int CoilCharge(GameItem machine, GameItem coil)
-    {
-        int charge = MachineryHelper.GetMachinePowerUsage(machine);
-        return HasLowLossCoil(coil) ? Math.Max(1, charge - 3) : charge;
-    }
+    internal static int CoilCharge(GameItem machine, GameItem coil) =>
+        CoilCharge(MachineryHelper.GetMachinePowerUsage(machine), coil);
+
+    internal static int CoilCharge(int charge, GameItem coil) =>
+        HasLowLossCoil(coil) ? Math.Max(1, charge - 3) : charge;
 
     internal static void Register(GameItem machine, Func<bool> unlocked, Action<bool> setOpen) =>
         Covers.Add(machine, new Cover { Unlocked = unlocked, SetOpen = setOpen });

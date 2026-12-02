@@ -6,7 +6,11 @@ namespace CorpPresence
         internal int Number;
         internal long Long;
         internal string Text;
-        internal TestTag Enable() => this;
+        private bool enabled;
+        internal bool IsEnabled() => enabled;
+        internal TestTag Enable() { enabled = true; return this; }
+        internal void Disable() => enabled = false;
+        internal TestTag Clone() => (TestTag)MemberwiseClone();
         internal TestTag SetInt(int n) { Number = n; return this; }
         internal TestTag SetString(string s) { Text = s; return this; }
         internal TestTag SetBool(bool value) => SetInt(value ? 1 : 0);
@@ -22,7 +26,13 @@ namespace CorpPresence
         internal string identifier;
         internal int uniqueId { get; set; }
         internal (int minX, int minY) modifiedShape { get; set; }
-        internal void DisableTag(string key, bool skipValidate = false) => Tags.Remove(key);
+        internal void DisableTag(string key, bool skipValidate = false)
+        {
+            if (modifiedTags == null) { Tags.Remove(key); return; }
+            if (!Tags.TryGetValue(key, out var tag) || !tag.IsEnabled()) return;
+            tag.Disable();
+            if (!skipValidate) SnapshotTags();
+        }
         internal int unitCount = 1;
         internal GameInventory parentInventory;
         internal PixelWindow contentWindow;
@@ -34,6 +44,10 @@ namespace CorpPresence
         internal bool Owned = true;
         internal int[] Parts = new int[5];
         internal Dictionary<string, TestTag> Tags = new();
+        private Dictionary<string, TestTag> modifiedTags;
+        // Opt in on a single machine to model native state writes and modifiedState reads.
+        internal void SnapshotTags() => modifiedTags = Tags.ToDictionary(pair => pair.Key, pair => pair.Value.Clone());
+        internal void SyncModifiedState() { if (modifiedTags != null) SnapshotTags(); }
         internal Func<GameItem, GameItem, bool> mayStackItemFunc;
         internal Func<GameItem, GameItem, bool> mayThisTargetItemFunc, canThisTargetItemFunc;
         internal Action<GameItem, GameItem> onThisTargetItemFunc;
@@ -45,9 +59,14 @@ namespace CorpPresence
         internal GameItem SetContentWindow(PixelWindow w) { contentWindow = w; return this; }
         internal void EnableTag(string key) => ModifyTag(key, t => t.SetInt(1));
         internal bool IsTag(string key) => GetTagReadonly(key).GetBool();
-        internal TestTag GetTagReadonly(string key) => Tags.GetValueOrDefault(key) ?? new();
+        internal TestTag GetTagReadonly(string key) => modifiedTags == null
+            ? Tags.GetValueOrDefault(key) ?? new() : modifiedTags.GetValueOrDefault(key)?.Clone() ?? new();
         internal void ModifyTag(string key, Action<TestTag> update, bool skipValidate=false)
-        { if (!Tags.TryGetValue(key, out var tag)) Tags.Add(key, tag = new()); update(tag); }
+        {
+            if (!Tags.TryGetValue(key, out var tag)) Tags.Add(key, tag = new());
+            update(tag);
+            if (modifiedTags != null && !skipValidate) SnapshotTags();
+        }
         internal bool FailCountRedraw;
         internal void SetUnitCount(int n) { unitCount=n; if(FailCountRedraw)throw new InvalidOperationException("count redraw"); }
         internal Action BeforeDestroy, AfterDestroy;
@@ -70,6 +89,7 @@ namespace CorpPresence
         internal GameItem ParentItem;
         internal Func<GameItem, GameInventory, bool> mayInventoryAddItemFunc;
         internal Func<GameItem, GameInventory, bool> mayInventoryRemoveItemFunc;
+        internal Func<GameItem, GameInventory, SlotMarker, int> maxSlotRemoveItemFunc;
         internal Action<GameItem, GameInventory, SlotMarker> onSlotRemoveItemFunc;
         internal Action<GameItem, GameInventory, SlotMarker> onSlotAddItemEndFunc, onSlotRemoveItemEndFunc, onSlotChangeAmountItemFunc;
         internal List<GameItem> childItems = new();
@@ -119,6 +139,7 @@ namespace CorpPresence
     internal class MachineryPanelRow
     {
         private readonly Panel[] _panels;
+        internal string[] PanelKeys => _panels.Select(panel => panel.Key).ToArray();
         internal MachineryPanelRow(params Panel[] panels){_panels=panels;}
         internal MachineryPanelRow SetColumns(int n)=>this;
         internal MachineryPanelRow SetDisplayOrder(params int[] order)=>this;
@@ -143,7 +164,11 @@ namespace CorpPresence
         internal static bool CanPower(GameItem machine,GameSlotInventory slot)=>slot.childItem!=null && slot.childItem.Charge>=MachineryHelper.GetMachinePowerUsage(machine);
         internal static bool ThrowAfterDraw;
         internal static bool TryDrawCyclePower(GameItem machine,GameSlotInventory slot)
-        { if(!CanPower(machine,slot))return false;slot.childItem.Charge-=MachineryHelper.GetMachinePowerUsage(machine);if(ThrowAfterDraw)throw new Exception("injected battery redraw");return true;}
+        {
+            if (!CanPower(machine, slot) || !PowerHelper.DrawPowerSource(slot.childItem, MachineryHelper.GetMachinePowerUsage(machine))) return false;
+            if (ThrowAfterDraw) throw new Exception("injected battery redraw");
+            return true;
+        }
         internal static void OnMachineActioned(GameItem item,GameInventory modules){}
     }
     internal static class MachineryHelper
@@ -250,5 +275,13 @@ namespace CorpPresence
     internal static class ModLog {internal static void Warn(string msg)=>Console.WriteLine(msg);}
     internal static class MaintenanceDiagnostics { internal static void Record(string area,string what,string flag,Exception error){} }
     internal static class SaveSlot {internal static PlayerStore CurrentStore {get;}=new();internal static bool CanWrite(string key)=>true;}
-    internal class StoreSession {internal static bool CompanyProgressPaused {get;set;} internal static StoreSession Capture()=>new();internal bool IsCurrent=>true;}
+    internal sealed class StoreSession
+    {
+        private static int revision;
+        private readonly int captured = revision;
+        internal static bool CompanyProgressPaused { get; set; }
+        internal static StoreSession Capture() => new();
+        internal static void Invalidate() => revision++;
+        internal bool IsCurrent => captured == revision;
+    }
 }

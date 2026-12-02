@@ -28,10 +28,14 @@ internal static class MeridianCoreIntake
             Shell = () => ItemDirectory.CreateEmptyItem(), Setup = item => item.mayStackItemFunc = null
         };
 
+    internal static bool HasOrigin(CorpState root, GameItem item) =>
+        !string.IsNullOrEmpty(root?.RunId) && item?.GetTagReadonly(OriginTag) is { } origin
+        && origin.IsEnabled() && origin.GetString() == root.RunId;
+
     internal static bool IsIssued(CorpState root, GameItem item, IndustrialCoreKind kind) =>
         item?.identifier == "corp_presence_" + Feed(kind) && item.unitCount == 1 && item.uniqueId > 0
         && GeneralHelper.IsItemOwned(item) && !StorePlacement.Destroyed(item) && root?.Workshop?.CoreIntake?.Id(kind) == item.uniqueId
-        && !string.IsNullOrEmpty(root.RunId) && item.GetTagReadonly(OriginTag).GetString() == root.RunId;
+        && HasOrigin(root, item);
 
     internal static SaleStatus Claim(IndustrialCoreKind kind)
     {

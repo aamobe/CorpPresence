@@ -44,6 +44,12 @@ partial class Program
     static void Main()
     {
         CheckRodSales();
+        foreach (var insertOrder in new[] { WorkshopSaleOffer.StandardInsert, WorkshopSaleOffer.PrecisionInsert })
+        {
+            var receipt = new WorkshopSaleReceipt { Day = 1, CompletedDay = 1, Offer = insertOrder.Id, Amount = insertOrder.Price, Received = 1, Paid = insertOrder.Price };
+            Check(receipt.ValidFor(WorkshopSaleBook.Rods) && !WorkshopSaleQuote.Unlocked(insertOrder, CorpState.Current),
+                "The standard build reads foundry insert receipts and keeps preview orders closed");
+        }
         foreach (var attachment in new[] { "source", "other", "dangling graph edge" })
         {
             Reset();

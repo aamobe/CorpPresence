@@ -4,9 +4,13 @@ namespace CorpPresence;
 
 internal sealed class WorkshopState
 {
+    internal const string FoundryKit = "foundry_preview";
+    internal const int FoundryKitItems = 7;
     public int Version { get; set; } = 1;
     public string CenKit { get; set; }
     public int CenKitRemaining { get; set; }
+    public int? FoundryShaftSampleId { get; set; }
+    internal bool FoundryStarterDelivered => CenKit == FoundryKit && CenKitRemaining == 0;
     public WorkshopSaleState Sales { get; set; } = new();
 
     public List<RotationContract> Rotations { get; set; } = new();
@@ -22,9 +26,15 @@ internal sealed class WorkshopState
     public PhaseSiteState PhaseSite { get; set; }
     public JointWaterWorkState JointWaterWork { get; set; }
 
+    internal int? FoundryServiceDay => FoundryStarterDelivered && FoundryShaftSampleId is > 0
+        && FeederTrial is { Handbook: true, Returned: true } trial && trial.Valid() ? trial.Spec.CompletedDay : null;
+
+    private int? WaterStationPrerequisiteDay => CenKit == FoundryKit ? FoundryServiceDay
+        : FeederTrial?.Handbook == true ? FirstOverhaul?.CompletedDay : null;
+
     internal bool Valid() => Version == 1 && Sales?.Valid() == true && (Commission == null || Commission.Valid())
         && (FeederTrial == null || FeederTrial.Valid())
-        && (PumpRepair == null || PumpRepair.Valid() && FirstOverhaul?.CompletedDay <= PumpRepair.IssuedDay && FeederTrial?.Handbook == true)
+        && (PumpRepair == null || PumpRepair.Valid() && WaterStationPrerequisiteDay <= PumpRepair.IssuedDay)
         && (CoreIntake == null || CoreIntake.Valid() && PumpRepair?.CompletedDay.HasValue == true)
         && (PhaseSite == null || PhaseSite.Valid() && PumpRepair?.CompletedDay <= PhaseSite.SurveyDay)
         && (JointWaterWork == null || JointWaterWork.Valid()
@@ -34,8 +44,15 @@ internal sealed class WorkshopState
         && RotationContract.ValidHistory(Rotations, FirstOverhaul?.CompletedDay)
         && ShizukaKitRemaining is >= 0 and <= 5
         && (GelOrder == null || GelOrder.ValidForFirstGel()) && (CartelDaily == null || CartelDaily.ValidForCartelDaily()) &&
-        (CenKit == null ? CenKitRemaining == 0 :
-            CenKit is "glass" or "metal" or "salvage" && CenKitRemaining is >= 0 and <= 4);
+        ValidCenKit() && (FoundryShaftSampleId == null || FoundryShaftSampleId > 0 && FoundryStarterDelivered);
+
+    private bool ValidCenKit() => CenKit switch
+    {
+        null => CenKitRemaining == 0,
+        "glass" or "metal" or "salvage" => CenKitRemaining is >= 0 and <= 4,
+        FoundryKit => CenKitRemaining is >= 0 and <= FoundryKitItems,
+        _ => false
+    };
 }
 
 internal sealed class JointWaterWorkState
@@ -82,6 +99,7 @@ internal sealed class PhaseSiteState
     public bool InFlight { get; set; }
     public int? DispatchDay { get; set; }
     public int? StationId { get; set; }
+    public int? LiftSetting { get; set; }
     public int PowerSpent { get; set; }
     public int? CargoId { get; set; }
     internal int? DueDay => DispatchDay + (Route == PhaseRoute.Whole ? 2 : 1);
@@ -93,15 +111,22 @@ internal sealed class PhaseSiteState
         if (DispatchDay is int depart && (depart <= SurveyDay || depart > int.MaxValue - 2)) return false;
         return Route switch
         {
-            PhaseRoute.None => CrewPaid == 0 && !InFlight && !DispatchDay.HasValue && !StationId.HasValue && PowerSpent == 0,
-            PhaseRoute.Crew => !StationId.HasValue && PowerSpent == 0 && CrewPaid is >= 0 and <= CrewFee
+            PhaseRoute.None => CrewPaid == 0 && !InFlight && !DispatchDay.HasValue && !StationId.HasValue && LiftSetting == null && PowerSpent == 0,
+            PhaseRoute.Crew => !StationId.HasValue && LiftSetting == null && PowerSpent == 0 && CrewPaid is >= 0 and <= CrewFee
                 && (DispatchDay.HasValue ? CrewPaid == CrewFee && !InFlight : CrewPaid < CrewFee && (CrewPaid > 0 || InFlight)),
             PhaseRoute.Parts or PhaseRoute.Whole => !InFlight && CrewPaid == 0 && DispatchDay.HasValue && StationId is > 0
-                && (Route == PhaseRoute.Whole ? PowerSpent is WholePower or 32 : PowerSpent is SplitPower or WholePower or 32)
-                && CargoId != StationId,
+                && AllowsLift(Route, LiftSetting ?? PowerSpent)
+                && (LiftSetting == null || PowerSpent == LiftSetting || PowerSpent == LiftSetting - 3) && CargoId != StationId,
             _ => false
         };
     }
+
+    internal static bool AllowsLift(PhaseRoute route, int setting) => route switch
+    {
+        PhaseRoute.Parts => setting is SplitPower or WholePower or 32,
+        PhaseRoute.Whole => setting is WholePower or 32,
+        _ => false
+    };
 }
 
 internal enum IndustrialCoreKind { Timing, Phase }

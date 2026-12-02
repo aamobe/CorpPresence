@@ -8,7 +8,8 @@ internal static class WaterStationRepair
 {
     internal const string LoanTag = "CORP_WATER_PUMP_REPAIR_RUN";
 
-    internal static bool Unlocked(CorpState root) => root?.Workshop?.FirstOverhaul?.CompletedDay is int completed
+    internal static bool Unlocked(CorpState root) => FoundryPreview.Enabled ? LowerFoundry.UpperUnlocked(root)
+        : root?.Workshop?.FirstOverhaul?.CompletedDay is int completed
         && completed <= StoreStation.GetDayCounter() && root.Workshop.FeederTrial?.Handbook == true
         && MeridianIndustrial.Eligible(root);
 
@@ -17,6 +18,7 @@ internal static class WaterStationRepair
 
     internal static bool EligibleBuiltPump(GameItem item) => item?.identifier == "corp_presence_" + IndustrialPump.Key
         && item.unitCount == 1 && string.IsNullOrEmpty(item.GetTagReadonly(LoanTag).GetString())
+        && (!FoundryPreview.Enabled || IndustrialPump.BodyMaterial(item) != null)
         && GeneralHelper.IsItemOwned(item) && !StorePlacement.Destroyed(item) && ShopInventory.Contains(item);
 
     private static bool Current(CorpState root, StoreSession session) => session.IsCurrent

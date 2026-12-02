@@ -10,9 +10,11 @@ internal static partial class CompanyWindow
     private static long _cenPowder;
     private static readonly List<LowerMachinist.StockLine> CenStock = new();
     private static Vector2 _cenStockScroll;
+#if !LOWER_FOUNDRY_PREVIEW
     private static bool _showCenStock;
+#endif
     private static readonly long[] CenBins = new long[6];
-    private static bool ShowCenFeederButton => LowerMachinist.MineralizerUnlocked(CorpState.Current);
+    private static bool ShowCenFeederButton => CenFeederTrial.Available(CorpState.Current);
     private static Rect CenFeederButton
     {
         get
@@ -24,7 +26,9 @@ internal static partial class CompanyWindow
 
     private static void OpenCen()
     {
+#if !LOWER_FOUNDRY_PREVIEW
         _showCenStock = false;
+#endif
         _cenStockScroll = Vector2.zero;
         RefreshCenStock();
     }
@@ -74,6 +78,19 @@ internal static partial class CompanyWindow
             return;
         }
         var state = CorpState.Current.Workshop;
+#if LOWER_FOUNDRY_PREVIEW
+        var kit = CenSupplies.FoundryKit;
+        string delivery = state.CenKit == null ? L.T("免费开工筐 · 2 件废金属、1 个玻璃瓶、螺丝刀和 3 枚电池",
+            "Free starter crate · 2 scrap, 1 bottle, screwdriver and 3 cells")
+            : state.CenKitRemaining == 0 ? CenStarterKit.Claimed() : CenStarterKit.Pending(state);
+        GUI.Label(new Rect(r.x, r.y, r.width, 38), delivery, _theme.Wrap);
+        if ((state.CenKit == null || state.CenKitRemaining > 0)
+            && Ui.Button(new Rect(r.x, r.y + 44, r.width, 36), kit.Name(), _theme.BtnStyle))
+            Toast(CenStarterKit.Claim(kit.Id, _workshopSession));
+        GUI.Label(new Rect(r.x, r.y + 91, r.width, 84),
+            L.T("把废金属和玻璃分开破碎，各留在一个粉盒里。两盒放入烧结站，按试配页的起始配比烧一夜。",
+                "Crush scrap and glass separately, keeping each in its own box. Load both into the sinter and run the starting blend overnight."), _theme.Wrap);
+#else
         string note = state.CenKit == null ? L.K("workshop.chart.starter", "任选一筐 · 免费 · 附 24 电电池", "Pick one free basket · includes a 24-charge cell") :
             state.CenKitRemaining == 0 ? CenStarterKit.Claimed() : CenStarterKit.Pending(state);
         GUI.Label(new Rect(r.x, r.y, r.width, 37), note, _theme.Wrap);
@@ -127,6 +144,7 @@ internal static partial class CompanyWindow
             WorkshopMetric(new Rect(left, top, width - 6, 52), PowderLabel(i), CenBins[i].ToString());
             WorkshopBar(new Rect(left + 6, top + 45, width - 18, 5), CenBins[i], _cenPowder, PowderInk(i));
         }
+#endif
     }
 
     private static void DrawFeederTrial(Rect r)
@@ -154,12 +172,20 @@ internal static partial class CompanyWindow
                     "Remove your shaft, sleeve, modules and battery, then clear feed, powder box and output before returning the loan."), _theme.Wrap);
             y += 53;
             if (Ui.Button(new Rect(r.x, y, r.width, 34), L.T("归还空机身", "Return empty feeder"), _theme.BtnStyle))
-                Toast(FeederTrialMessage(CenFeederTrial.Return(CenFeederTrial.FindLoan())));
+            {
+                var returned = CenFeederTrial.Return(CenFeederTrial.FindLoan());
+                Toast(FeederTrialMessage(returned));
+                if (returned == FeederTrialResult.Done && MeridianIndustrial.Referred(CorpState.Current) && Companies.Find("meridian") is { } contact)
+                    Phone.Activate(contact);
+            }
             y += 40;
         }
         GUI.Label(new Rect(r.x, y, r.width, 64), trial.Handbook
             ? L.T("已取得子午线旧机检修图册。", "Meridian's service handbook has been issued.")
-            : L.T("完成试机。去子午线“锻造 → 检修规格单”交一根符合规格的给料轴。", "Trial complete. Submit one qualifying feed shaft at Meridian’s Forging → Service specification desk."), _theme.Wrap);
+            : FoundryPreview.Enabled
+                ? (trial.Returned ? L.T("阿岑已转介。致电子午线（63743），在检修规格单交一根合格给料轴。",
+                    "Cen has referred you. Call Meridian (63743) to submit a qualifying shaft at the service desk.") : "")
+                : L.T("完成试机。去子午线“锻造 → 检修规格单”交一根符合规格的给料轴。", "Trial complete. Submit one qualifying feed shaft at Meridian’s Forging → Service specification desk."), _theme.Wrap);
     }
 
     private static string FeederTrialMessage(FeederTrialResult result) => result switch

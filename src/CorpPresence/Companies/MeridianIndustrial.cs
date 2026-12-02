@@ -9,6 +9,9 @@ internal static class MeridianIndustrial
     internal const string OrderKind = MeridianCommissionReceipt.OrderKind;
     internal const string AlloyId = "corp_presence_" + IndustrialGoods.Alloy;
 
+    internal static bool Referred(CorpState root) => FoundryPreview.Enabled && CenFeederTrial.Available(root)
+        && root.Workshop.FeederTrial is { Passed: true, Returned: true } trial && trial.Valid();
+
     internal static bool Eligible(CorpState root) => root != null && LowerMachinist.MineralizerUnlocked(root) &&
         (root.Companies.TryGetValue("meridian", out var company) && company.ForgeOwned
          || root.Characters.TryGetValue("rosen", out var rosen) && rosen.SideDone.Contains(5));

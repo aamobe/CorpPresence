@@ -27,6 +27,9 @@ internal static class CrusherBatch
         "corp_presence_" + IndustrialRecipes.SpentContact => CrusherFeed.SpentContact,
         "corp_presence_" + IndustrialRecipes.Billet => CrusherFeed.AlloyBillet,
         "corp_presence_" + IndustrialRecipes.Offcut => CrusherFeed.AlloyOffcut,
+#if LOWER_FOUNDRY_PREVIEW
+        "corp_presence_" + RodMaterial.FeedSleeve or "corp_presence_" + RodMaterial.CuttingInsert => CrusherFeed.AlloyOffcut,
+#endif
         "junk" => CrusherFeed.Junk,
         "scrap_metal" => CrusherFeed.Scrap,
         "empty_beer_bottle" or "glass_shard" => CrusherFeed.Glass,

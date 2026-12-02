@@ -14,6 +14,7 @@ internal static partial class CompanyWindow
 
     private static void ResetPumpRepairSelection()
     {
+        _pumpRepairScroll = Vector2.zero;
         _pumpRepairBuilt = false;
         _pumpRepairQuote = null;
         _pumpCandidates.Clear();
@@ -100,7 +101,10 @@ internal static partial class CompanyWindow
             }
             return;
         }
-        GUI.Label(new Rect(0, 193, w, 53), L.K("workshop.pumpRepair.tooling", "验收前把电池和两个试液容器取回，再合上检修盖。", "Before inspection, remove the battery and both test vessels, then close the cover."), _theme.Wrap);
+        GUI.Label(new Rect(0, 193, w, 53), FoundryPreview.Enabled
+            ? L.T("阿岑供应试水桶、接液桶、电池和润滑料。试完取回电池与容器，合盖交验。",
+                "Cen supplies the test and receiver jugs, batteries and oil. Remove vessels and battery and close the cover before inspection.")
+            : L.K("workshop.pumpRepair.tooling", "验收前把电池和两个试液容器取回，再合上检修盖。", "Before inspection, remove the battery and both test vessels, then close the cover."), _theme.Wrap);
         if (_pumpRepairQuote is int quote)
         {
             if (Ui.Button(new Rect(0, 251, w, 38), L.F("workshop.pumpRepair.confirm", "交回原泵 · 结款 {0}₵", "Return the original pump · Receive {0}₵", quote), _theme.BtnStyle))
@@ -203,7 +207,7 @@ internal static partial class CompanyWindow
             GUI.Label(new Rect(0, top + 36, w, 52), PhaseRecoveryStation.Message(PhaseResult.Surveying), _theme.Wrap);
             return;
         }
-        GUI.Label(new Rect(0, top + 36, w, 90), L.K("workshop.phase.siteOptions", "布标完成。班组拆运次日送来原绕组与旧炉衬。相位站可用 16 电分装，或用 24 电走两日整机回运。", "Beacon placed. Crew dismantling delivers the winding and lining next day. A phase station can split for 16 charge or recover the intact pump for 24 over two days.")
+        GUI.Label(new Rect(0, top + 36, w, 90), L.K("workshop.phase.siteOptions", "布标完成。班组次日运回绕组与旧炉衬。自有相位站分装需起吊档 16，整机回运需 24，运程两日。", "Beacon placed. The crew brings back the winding and lining the next day. Your station needs lift setting 16 for parts or 24 for intact recovery in two days.")
             + "\n" + PhaseRecoveryStation.RouteCommitment(), _theme.Wrap);
         if (Ui.Button(new Rect(0, top + 132, w, 37), L.F("workshop.phase.bookCrew", "委托班组拆运 · 待付 {0}₵", "Book crew dismantling · {0}₵ due", PhaseSiteState.CrewFee - state.CrewPaid), _theme.BtnStyle))
             Toast(PhaseRecoveryStation.Message(PhaseSite.BookCrew()));

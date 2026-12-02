@@ -52,7 +52,14 @@ internal sealed class GameItem
     {
         private string _text;
         private int _integer;
-        internal ItemTag Enable() => this;
+        private bool _enabled;
+        internal bool IsEnabled() => _enabled;
+        internal ItemTag Enable()
+        {
+            _enabled = true;
+            return this;
+        }
+        internal void Disable() => _enabled = false;
         internal void SetString(string text) => _text = text;
         internal string GetString() => _text;
         internal void SetInt(int value) => _integer = value;
@@ -61,7 +68,10 @@ internal sealed class GameItem
 
     private readonly Dictionary<string, ItemTag> _tags = new();
     internal ItemTag GetTagReadonly(string key) => _tags.GetValueOrDefault(key) ?? new();
-    internal void DisableTag(string key, bool skipValidate = false) => _tags.Remove(key);
+    internal void DisableTag(string key, bool skipValidate = false)
+    {
+        if (_tags.TryGetValue(key, out var tag)) tag.Disable();
+    }
     internal void ModifyTag(string key, Action<ItemTag> update, bool skipValidate = false)
     {
         if (!_tags.TryGetValue(key, out var tag)) _tags[key] = tag = new();

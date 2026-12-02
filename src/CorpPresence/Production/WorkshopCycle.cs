@@ -20,7 +20,7 @@ internal static class WorkshopCycle
         DrawPower(slot, charge, () => PowerHelper.DrawPowerSource(slot.childItem, charge));
 
     // Native battery validation can change mounted inventory after the debit.
-    internal static bool DrawForCurrentStock(GameSlotInventory slot, int cost, Func<bool> stockIsCurrent)
+    internal static bool DrawForCurrentStock(GameSlotInventory slot, int cost, Func<bool> stockIsCurrent, GameItem machine = null)
     {
         var session = StoreSession.Capture();
         var cell = slot.childItem;
@@ -29,7 +29,7 @@ internal static class WorkshopCycle
         int before = cell.GetTagReadonly(energy).GetInt();
         bool refundable = cell.IsTag("power_source_item") && !CurrentConverterHelper.IsCurrentConverter(cell)
             && !HypertechBatteryHelper.IsHypertechBattery(cell);
-        if (!DrawPower(slot, cost)) return false;
+        if (!(machine == null ? DrawPower(slot, cost) : DrawPower(machine, slot, cost))) return false;
         if (session.IsCurrent && slot.childItem == cell && stockIsCurrent()) return true;
         if (refundable && session.IsCurrent && cost > 0 && before >= cost
             && cell.GetTagReadonly(energy).GetInt() == before - cost

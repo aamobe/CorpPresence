@@ -151,6 +151,10 @@ internal static class ItemIdentity
 		Good("custom_machete", "ammo_box"),
 		Good("forge_furnace", "ammo_box"),
 		Good("forge_anvil", "ammo_box"),
+#if LOWER_FOUNDRY_PREVIEW
+		Good(RodMaterial.UtilityKnife, null),
+		Good(RodMaterial.CuttingInsert, null),
+#endif
 		Good("silverblood", "ammo_box"),
 		Good("blood_drawer", "ammo_box"),
 		Good("silver_blood", "ammo_box"),

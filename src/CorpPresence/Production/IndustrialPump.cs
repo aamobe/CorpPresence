@@ -39,6 +39,7 @@ internal static class IndustrialPump
     private const int BaseCharge = 12;
     private const int TestVolume = 40_000;
     private const int BaseParts = 4, ShellIndex = 4, ContactIndex = 5;
+    private const string BodyMaterialTag = "CORP_PUMP_BODY_MATERIAL";
 
     internal static readonly Goods.Def Definition = new()
     {
@@ -47,7 +48,22 @@ internal static class IndustrialPump
         W = 3, H = 3, Value = 130, Types = new[] { "MACHINE" }, Shell = Build
     };
 
-    internal static bool Learned() => MachineService.Handbook && MeridianIndustrial.Eligible(CorpState.Current);
+    internal static bool Learned() => FoundryPreview.Enabled ? LowerFoundry.UpperUnlocked(CorpState.Current)
+        : MachineService.Handbook && MeridianIndustrial.Eligible(CorpState.Current);
+
+    internal static RodMaterial BodyMaterial(GameItem item) => item?.identifier == "corp_presence_" + Key
+        && RodMaterial.ReadTag(item, BodyMaterialTag) is { PowderPoints: >= 36 and <= 72 } mass ? mass : null;
+
+    internal static void WriteBodyMaterial(GameItem pump, RodMaterial material) => material.Write(pump, BodyMaterialTag);
+
+    internal static bool AcceptBodyPart(string key, GameItem item) => item?.unitCount == 1 && Goods.IdOf(item) == key && (key switch
+    {
+        IndustrialGoods.Frame => RodCondition.Read(item) is { Material.PowderPoints: >= 28 and <= 48, Core.Load: >= 55,
+            Surface: { Wear: >= 40, Brittleness: <= 10 }, Jacket: null },
+        IndustrialGoods.Contact => RodCondition.Read(item) is { Material.PowderPoints: >= 8 and <= 24, Core.Conductivity: >= 60,
+            Surface.Brittleness: <= 2, Jacket: null },
+        _ => false
+    });
 
     internal static bool ReadyForCollection(GameItem item) => Pumps.TryGetValue(item, out var pump) && !pump.Open
         && pump.Battery.childItem == null && pump.Source.childItem == null && pump.Receiver.childItem == null;
@@ -133,8 +149,10 @@ internal static class IndustrialPump
         };
     }
 
-    internal static bool PressureStock(RodCondition stock) =>
-        stock?.Core.Load >= 50 && stock.Surface.Corrosion >= 35 && stock.Surface.Porosity <= 3;
+    internal const int ShellLoad = 50, ShellCorrosion = 35, ShellPorosity = 3;
+
+    internal static bool PressureStock(RodCondition stock, int minCorrosion = ShellCorrosion) =>
+        stock?.Core.Load >= ShellLoad && stock.Surface.Corrosion >= minCorrosion && stock.Surface.Porosity <= ShellPorosity;
 
     private static string Encode(GameItem[] parts, Rating rating)
     {
@@ -310,6 +328,8 @@ internal static class IndustrialPump
         {
             string summary = string.Join("\n", Line(Test.Flow, L.K("workshop.pump.flowShort", "流量", "Flow")),
                 Line(Test.Restart, L.K("workshop.pump.restartShort", "起停", "Restarts")), Line(Test.Pressure, L.K("workshop.pump.pressureShort", "加压", "Pressure")));
+            if (BodyMaterial(machine) is { } body)
+                summary = L.T($"泵体用料 {body.PowderPoints:0.#} 点", $"Pump body: {body.PowderPoints:0.#} material points") + "\n" + summary;
             if (pump.Parts[ContactIndex].childItem is { } item)
             {
                 summary += "\n" + Line(Test.WetContact, L.K("workshop.pump.wetShort", "高杂质", "High grit"));

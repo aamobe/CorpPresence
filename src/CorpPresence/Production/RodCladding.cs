@@ -12,7 +12,8 @@ internal static class RodCladding
         GameItem Wrap, RodCondition CoreStock, RodCondition WrapStock, RodCondition Rod, RodCondition Offcut);
 
     internal static bool IsRecipe(string key) => key is Thin or Thick or Recoat || CrusherToothRoller.IsRecipe(key);
-    internal static bool Learned => MachineService.Handbook && LowerMachinist.MineralizerUnlocked(CorpState.Current);
+    internal static bool Learned => FoundryPreview.Enabled ? WaterStationRepair.EngineeringCleared(CorpState.Current)
+        : MachineService.Handbook && LowerMachinist.MineralizerUnlocked(CorpState.Current);
 
     private static string Product(string key) => key switch
     {

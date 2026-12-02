@@ -44,6 +44,9 @@ internal sealed class WorkshopSaleOffer
         new("meridian_feeder_spec", "corp_presence_feed_shaft", -1, 1, 68, WorkshopSaleBook.MeridianFeeder);
     internal const int FrequentStartRodQuote = 54;
     internal static readonly WorkshopSaleOffer[] RodOrders = { BatchRod, FatigueRod, HardRod, ConductorRod };
+    internal static readonly WorkshopSaleOffer StandardInsert = new("part_sizing_insert", "corp_presence_workshop_cutting_insert", -1, 1, 76, WorkshopSaleBook.Rods);
+    internal static readonly WorkshopSaleOffer PrecisionInsert = new("part_precision_insert", "corp_presence_workshop_cutting_insert", -1, 1, 116, WorkshopSaleBook.Rods);
+    internal bool IsInsert => this == StandardInsert || this == PrecisionInsert;
     internal static readonly WorkshopSaleOffer[] PartOrders =
     {
         new("part_feed_shaft", "corp_presence_feed_shaft", -1, 1, 68, WorkshopSaleBook.Rods),
@@ -51,7 +54,8 @@ internal sealed class WorkshopSaleOffer
         new("part_industrial_coil", "corp_presence_industrial_coil", -1, 1, 72, WorkshopSaleBook.Rods),
         new("part_axial_lead", "corp_presence_axial_lead", -1, 1, 52, WorkshopSaleBook.Rods),
         new("part_return_guide", "corp_presence_sieve_return_guide", -1, 1, 56, WorkshopSaleBook.Rods),
-        new("part_filter_basket", "corp_presence_pump_filter_basket", -1, 1, 64, WorkshopSaleBook.Rods)
+        new("part_filter_basket", "corp_presence_pump_filter_basket", -1, 1, 64, WorkshopSaleBook.Rods),
+        StandardInsert, PrecisionInsert
     };
     internal static readonly WorkshopSaleOffer FirstGel =
         new("first_gel", "corp_presence_sleep_moss_gel", -1, 1, 55, WorkshopSaleBook.FirstGel);

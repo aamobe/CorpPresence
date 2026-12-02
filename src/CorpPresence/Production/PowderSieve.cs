@@ -48,7 +48,10 @@ internal static partial class PowderSieve
     private static bool IsGuide(GameItem item) => MachineService.IsStockPart(item, RodMaterial.ReturnGuide)
         && AlloyForms.QualifiesReturnGuide(RodCondition.Read(item));
 
-    internal static bool TailingsQueued(GameItem machine) => machine.GetTagReadonly(ReturnTag).GetBool();
+    private static bool ReturnParts(GameItem screen, GameItem guide) => MachineService.Handbook && IsScreen(screen) && IsGuide(guide);
+
+    internal static bool TailingsQueued(GameItem machine) => machine.GetTagReadonly(ReturnTag) is { } state
+        && state.IsEnabled() && state.GetBool();
 
     private static bool ReturnedThisNight(GameItem machine) =>
         machine.GetTagReadonly(ReturnNightTag).GetLong() is > 0 and var settled && settled == (long)StoreStation.GetDayCounter() + 1;
@@ -111,7 +114,7 @@ internal static partial class PowderSieve
                 guidePanel.SetHidden(!visible);
             });
         closeCover.SetCallback(() => MachineService.Close(machine));
-        bool ReturnFitted() => MachineService.Handbook && IsScreen(screen.childItem) && IsGuide(guide.childItem);
+        bool ReturnFitted() => ReturnParts(screen.childItem, guide.childItem);
         queueReturn.SetCallback(() =>
         {
             if (!Ready(machine)) return;
@@ -221,7 +224,7 @@ internal static partial class PowderSieve
             if (!Ready(machine)) return;
             ModuleHelper.ComputeModuleEffect(modules, null, machine);
             ModuleHelper.ApplyBasicModuleEffect(modules, null, machine);
-            RunNight(machine, battery, input.childItem, MachineService.CoilCharge(machine, coil.childItem), ReturnFitted());
+            RunNight(machine, battery, input, coil, screen, guide);
             Refresh();
         }, Refresh);
         MachineAppearance.WatchCycle(machine, () => PlanNight(machine, battery, input.childItem,
@@ -276,20 +279,64 @@ internal static partial class PowderSieve
         return MineralStop.Ready;
     }
 
-    private static void RunNight(GameItem machine, GameSlotInventory battery, GameItem box, int charge, bool returnFitted)
+    private static void RunNight(GameItem machine, GameSlotInventory battery, GameSlotInventory input,
+        GameSlotInventory coil, GameSlotInventory screen, GameSlotInventory guide)
     {
-        var condition = PlanNight(machine, battery, box, charge, returnFitted, out var night);
+        var box = input.childItem;
+        var winding = coil.childItem;
+        var mesh = screen.childItem;
+        var chute = guide.childItem;
+        int charge = MachineService.CoilCharge(machine, winding);
+        var condition = PlanNight(machine, battery, box, charge, ReturnParts(mesh, chute), out var night);
         if (condition == MineralStop.SieveSettled) return;
         bool returning = TailingsQueued(machine);
-        if (condition == MineralStop.Ready && !WorkshopCycle.DrawPower(battery, charge)) condition = MineralStop.NoPower;
         if (condition != MineralStop.Ready)
         {
             MineralNightReport.Save(machine, MineralNightReport.Sieve, condition, recipe: returning ? TailingsRecord : "");
             return;
         }
+        var session = StoreSession.Capture();
+        int day = StoreStation.GetDayCounter();
+        var home = machine.parentInventory;
+        bool inShop = ShopInventory.Contains(machine);
+        var cell = battery.childItem;
+        int speed = Throughput(machine), recovery = Recovery(machine);
+        var binsBefore = Array.ConvertAll(Bins, tag => Read(machine, tag));
+        var tailsBefore = ReadBin(machine, Bins.Length);
+        bool Current()
+        {
+            if (!session.IsCurrent || StoreSession.CompanyProgressPaused || !Ready(machine)
+                || day != StoreStation.GetDayCounter() || machine.parentInventory != home || (inShop && !ShopInventory.Contains(machine))
+                || StorePlacement.Destroyed(machine) || battery.childItem != cell || coil.childItem != winding
+                || (winding != null && winding.parentInventory != coil) || MachineService.CoilCharge(machine, winding) != charge
+                || speed != Throughput(machine) || recovery != Recovery(machine)
+                || returning != TailingsQueued(machine) || ReturnedThisNight(machine)) return false;
+            Span<int> currentFeed = stackalloc int[PowderBox.ComponentCount];
+            if (returning)
+            {
+                if (screen.childItem != mesh || guide.childItem != chute || mesh.parentInventory != screen
+                    || chute.parentInventory != guide || !ReturnParts(mesh, chute)) return false;
+            }
+            else
+            {
+                if (input.childItem != box || box.parentInventory != input || !PowderBox.IsOwnedBox(box)) return false;
+                PowderBox.Read(box, currentFeed);
+            }
+            for (int i = 0; i < Bins.Length; i++)
+                if (Read(machine, Bins[i]) != binsBefore[i] || Read(machine, Tailings[i]) != tailsBefore[i]
+                    || (!returning && currentFeed[i] != night.Feed[i] + night.Remaining[i])) return false;
+            return true;
+        }
+        if (!WorkshopCycle.DrawForCurrentStock(battery, charge, Current))
+        {
+            if (session.IsCurrent && !StoreSession.CompanyProgressPaused && Ready(machine))
+                MineralNightReport.Save(machine, MineralNightReport.Sieve, Current() ? MineralStop.NoPower : MineralStop.StockChanged,
+                    recipe: returning ? TailingsRecord : "");
+            return;
+        }
         for (int i = 0; i < night.Sorted.Length; i++)
         {
-            Write(machine, Bins[i], Read(machine, Bins[i]) + night.Sorted[i]);
+            Write(machine, Bins[i], binsBefore[i] + night.Sorted[i]);
             Write(machine, Tailings[i], night.Tailings[i]);
         }
         if (returning)
@@ -349,5 +396,25 @@ internal static partial class PowderSieve
         PowderBox.Changed(machine);
         HookGuard.Run("刷新折叠粉料盒", () => PowderBox.RefreshComposition(target, targetParts));
         return amount;
+    }
+
+    internal static int StageFactoryBlend(GameItem machine, GameSlotInventory destination, int[] blend, int reserve)
+    {
+        if (!Ready(machine) || !TrialAlloy.Valid(blend) || reserve < 0 || destination.childItem is not { } box
+            || box.parentInventory != destination || box.unitCount != 1 || !PowderBox.IsOwnedBox(box)
+            || PowderBox.Read(box, new int[PowderBox.ComponentCount]) != 0) return 0;
+        var stock = new int[Bins.Length];
+        for (int i = 0; i < stock.Length; i++)
+        {
+            stock[i] = Read(machine, Bins[i]);
+            if (blend[i] > 0 && stock[i] - reserve < blend[i]) return 0;
+        }
+        // Change both ledgers before any native presentation callbacks run.
+        PowderBox.CommitComposition(box, blend);
+        for (int i = 0; i < stock.Length; i++)
+            if (blend[i] > 0) Write(machine, Bins[i], stock[i] - blend[i]);
+        HookGuard.Run("刷新折叠试配粉仓", () => PowderBox.Changed(machine));
+        HookGuard.Run("刷新折叠试配粉盒", () => PowderBox.RefreshComposition(box, blend));
+        return TrialAlloy.BatchPoints;
     }
 }

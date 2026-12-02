@@ -9,6 +9,10 @@ internal static class CenFeederTrial
 {
     private const string LoanTag = "CORP_FEEDER_LOAN_RUN";
 
+    internal static bool Available(CorpState root) => FoundryPreview.Enabled
+        ? LowerMachinist.StarterUnlocked(root) && LowerFoundry.MiddleUnlocked(root?.Workshop)
+        : LowerMachinist.MineralizerUnlocked(root);
+
     internal static FeederTrialResult Claim()
     {
         if (!CompanyTransaction.TryEnter(SaveSlot.CurrentStore)) return FeederTrialResult.Unavailable;
@@ -100,5 +104,5 @@ internal static class CenFeederTrial
     private static bool Current(CorpState root, StoreSession session) =>
         root?.Workshop != null && !string.IsNullOrWhiteSpace(root.RunId)
         && session.IsCurrent && ReferenceEquals(CorpState.Current, root) && !StoreSession.CompanyProgressPaused
-        && SaveSlot.CanWrite("CorpPresence") && LowerMachinist.MineralizerUnlocked(root);
+        && SaveSlot.CanWrite("CorpPresence") && Available(root);
 }

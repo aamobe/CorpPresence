@@ -35,9 +35,11 @@ internal static partial class CompanyWindow
 
     private static void DrawRodInspection(Rect r)
     {
-        if (!LowerMachinist.MineralizerUnlocked(CorpState.Current))
+        if (!WorkshopSaleQuote.Unlocked(WorkshopSaleOffer.BatchRod, CorpState.Current))
         {
-            GUI.Label(new Rect(r.x, r.y, r.width, 45), L.T("阿岑二访成交后开放验货", "Inspection opens after Cen's second sale"), _theme.Wrap);
+            GUI.Label(new Rect(r.x, r.y, r.width, 45), FoundryPreview.Enabled
+                ? L.T("在工艺台验收样轴后开放棒料与零件验货", "Qualify a sample shaft at the workbench to open alloy inspection")
+                : L.T("阿岑二访成交后开放验货", "Inspection opens after Cen's second sale"), _theme.Wrap);
             return;
         }
         if (Ui.Button(new Rect(r.x, r.y, 150, 32), L.K("workshop.sales.refresh", "刷新库存", "Refresh stock"), _theme.BtnStyle))
@@ -81,7 +83,26 @@ internal static partial class CompanyWindow
         bool splitReadings = layered || condition.Core != condition.Surface;
         const float summaryStart = 76;
         float layerHeight = layered ? 88 : 0;
+        string layupLabel = null;
+#if LOWER_FOUNDRY_PREVIEW
+        var layup = FoundryLayup.Read(_inspectionRod);
+        if (layup == FoundryLayup.Kind.Unknown)
+        {
+            GUI.Label(area, L.T("这件工装的结构档案无法读取。", "The tool's construction record cannot be read."), _theme.Wrap);
+            return;
+        }
+        if (FoundryLayup.Layers(_inspectionRod) is { } layerMasses)
+        {
+            layupLabel = LowerFoundryWindows.StructureName(layup) + " · "
+                + string.Join(" / ", layerMasses.Select(layer => layer.PowderPoints.ToString("0.#"))) + L.T(" 点", " points");
+            layerHeight += 32;
+        }
+#endif
         float quoteTop = (splitReadings ? 335 : 290) + layerHeight;
+        bool inspectInsert = FoundryPreview.Enabled && _inspectionRod.identifier == "corp_presence_" + LowerFoundry.Insert;
+        bool precisionLocked = inspectInsert && !WorkshopSaleQuote.Unlocked(WorkshopSaleOffer.PrecisionInsert, CorpState.Current);
+        float insertHeight = inspectInsert ? (precisionLocked ? 60 : 32) : 0;
+        quoteTop += insertHeight;
         var offers = RodMaterial.IsRod(_inspectionRod.identifier) ? WorkshopSaleOffer.RodOrders
             : WorkshopSaleOffer.PartOrders.Where(order => order.ItemId == _inspectionRod.identifier).ToArray();
         Rect scroll = new(0, 0, area.width - 20, quoteTop + (offers.Length > 0 ? offers.Length * 38 + 76 : 0));
@@ -95,7 +116,9 @@ internal static partial class CompanyWindow
                 condition.CoreMaterial.PowderPoints, SinteringStation.RodProcessName(condition.Process), Mix(condition.CoreMaterial))
                 + "\n" + L.F("workshop.clad.inspectJacket", "外套 {0:0.#} 点 · {1}\n{2}", "Jacket {0:0.#} points · {1}\n{2}",
                     jacket.Material.PowderPoints, SinteringStation.RodProcessName(jacket.Process), Mix(jacket.Material));
-            GUI.Label(new Rect(0, summaryStart, scroll.width, layerHeight), layers, _theme.Wrap);
+            GUI.Label(new Rect(0, summaryStart, scroll.width, 88), layers, _theme.Wrap);
+            if (layupLabel != null)
+                GUI.Label(new Rect(0, summaryStart + 88, scroll.width, 32), layupLabel, _theme.Wrap);
         }
         string readings = SinteringStation.ExplainRod(condition);
         if (_inspectionRod.identifier == "corp_presence_" + RodMaterial.FeedSleeve)
@@ -110,18 +133,27 @@ internal static partial class CompanyWindow
             GUI.Label(new Rect(0, 285 + layerHeight, scroll.width, 42), L.T("芯部标签 · ", "Core labels · ") + InspectionLabels(condition.Labels(condition.Core)), _theme.Wrap);
         }
         else GUI.Label(new Rect(0, 242, scroll.width, 42), L.T("材料标签 · ", "Material labels · ") + InspectionLabels(condition.Labels(condition.Core)), _theme.Wrap);
-        if (offers.Length > 0) DrawRodOffers(scroll.width, quoteTop, condition, offers);
+        if (inspectInsert)
+        {
+            int left = LowerFoundry.Remaining(_inspectionRod), rated = LowerFoundry.RatedBatches(condition);
+            GUI.Label(new Rect(0, quoteTop - insertHeight, scroll.width, 32),
+                L.T($"裁料寿命 {left}/{rated} 批 · 满额可交货", $"Insert life {left}/{rated} batches · full life required for delivery"), _theme.Wrap);
+            if (precisionLocked)
+                GUI.Label(new Rect(0, quoteTop - 30, scroll.width, 30), L.T("取得检修图册开放单材单，水站工程结清开放精密单。",
+                    "The service handbook opens standard orders. Settle the water station job to open precision orders."), _theme.Wrap);
+        }
+        if (offers.Length > 0) DrawRodOffers(scroll.width, quoteTop, offers);
         GUI.EndScrollView();
 
         static string Mix(RodMaterial material) => string.Join(" / ", material.Parts().Select(n => (n / 2m).ToString("0.#")));
     }
 
-    private static void DrawRodOffers(float width, float top, RodCondition condition, WorkshopSaleOffer[] offers)
+    private static void DrawRodOffers(float width, float top, WorkshopSaleOffer[] offers)
     {
         foreach (var offer in offers)
         {
             string label = RodOfferName(offer);
-            bool eligible = WorkshopSaleQuote.RodQualifies(offer, condition);
+            bool eligible = WorkshopSaleQuote.Unlocked(offer, CorpState.Current) && WorkshopSaleQuote.Eligible(_inspectionRod, offer);
             bool wasEnabled = GUI.enabled;
             GUI.enabled = wasEnabled && eligible;
             if (Ui.Button(new Rect(0, top, width, 34), label, _theme.BtnStyle))
@@ -149,7 +181,9 @@ internal static partial class CompanyWindow
     }
 
     private static string RodOfferName(WorkshopSaleOffer offer) =>
-        offer.ItemId != null ? Goods.NameOf(offer.ItemId.Substring("corp_presence_".Length)) + " · " + (offer.Id switch
+        offer == WorkshopSaleOffer.StandardInsert ? L.T($"单材刃件 · 满寿命 · {offer.Price}₵", $"Single-material insert · full life · {offer.Price}₵")
+        : offer == WorkshopSaleOffer.PrecisionInsert ? L.T($"精密刃件 · 耐疲劳厚套 · 16/16 批 · {offer.Price}₵", $"Precision insert · fatigue core, thick jacket · 16/16 · {offer.Price}₵")
+        : offer.ItemId != null ? Goods.NameOf(offer.ItemId.Substring("corp_presence_".Length)) + " · " + (offer.Id switch
         {
             "part_feed_shaft" => L.T("耐疲劳、承力 ≥50", "Fatigue resistant, load ≥50"),
             "part_industrial_coil" => L.T("低损、脆裂 ≤2", "Low-loss, brittleness ≤2"),

@@ -12,6 +12,7 @@ internal static class CenSupplies
     internal const string LubricantOrder = "@mechanical_lubricant";
     internal const string FeederOrder = "@cen_feeder";
     internal const string ScrewdriverOrder = "screwdriver";
+    internal const string FilledTestJug = "@cen_test_water", EmptyTestJug = "@cen_test_receiver";
     internal static readonly CatalogEntry[] All =
     {
         Supply("glass", 30, "workshop.cen.glass", "玻璃筐 · 3 个空啤酒瓶", "Glass basket · 3 empty beer bottles", Glass, Glass, Glass),
@@ -23,16 +24,58 @@ internal static class CenSupplies
         Supply(Classifier, 220, "workshop.cen.classifier", "分级机（含通量筛）", "Powder classifier with throughput screen"),
         Supply(LubricantOrder, 8, "workshop.industrial.lubricant.name", "机修润滑料", "Mechanical Lubricant"),
         Supply(FeederOrder, 220, "workshop.industrial.cenFeeder.name", "阿岑的旧给料机", "Cen's Old Feeder"),
-        Supply(ScrewdriverOrder, 25, "workshop.industrial.screwdriver.name", "螺丝刀", "Screwdriver")
+        Supply(ScrewdriverOrder, 25, "workshop.industrial.screwdriver.name", "螺丝刀", "Screwdriver"),
+#if LOWER_FOUNDRY_PREVIEW
+        Supply(FilledTestJug, 14, null, "试水桶（已装清水）", "Test jug (clean water)"),
+        Supply(EmptyTestJug, 10, null, "空接液桶", "Empty receiving jug")
+#endif
     };
 
     private static CatalogEntry Supply(string id, int price, string key, string zh, string en, params string[] contents) =>
         new() { Id = id, MinTier = 0, FixedBaseValue = price, FixedListValue = price, IgnoreOrderRate = true, NoQuantityQuota = true,
             LabelKey = key, Label = zh, LabelEn = en, Contents = contents.Length == 0 ? null : contents,
-            Factory = id == BatteryOrder ? _ => MakeBattery() : null };
+            Factory = id switch
+            {
+                BatteryOrder => _ => MakeBattery(),
+#if LOWER_FOUNDRY_PREVIEW
+                FilledTestJug => _ => MakeTestJug(full: true),
+                EmptyTestJug => _ => MakeTestJug(full: false),
+#endif
+                _ => null
+            } };
+
+#if LOWER_FOUNDRY_PREVIEW
+    private static GameItem MakeTestJug(bool full)
+    {
+        var jug = ItemRegistry.Create("water_jug");
+        if (jug == null) return null;
+        bool ready = false;
+        try
+        {
+            GeneralHelper.SetItemOwned(jug);
+            if (!AlcoholPreparationStation.IsWaterContainer(jug)) return null;
+            if (full) WaterHelper.FillWithPureWater(jug);
+            var parts = WaterHelper.GetLiquidParts(jug);
+            if (!full) AlcoholPreparationStation.WriteParts(jug, parts, new int[parts.Length]);
+            int water = Liquid.Liquids.FindIndex(liquid => liquid.identifier == "water");
+            ready = full ? water >= 0 && parts[water] >= 160_000 : WaterHelper.GetFreeCapacity(jug) >= 160_000;
+            return ready ? jug : null;
+        }
+        finally { if (!ready) jug.Destroy(); }
+    }
+#endif
 
     internal static CatalogEntry Kit(string choice) =>
         choice is "glass" or "metal" or "salvage" ? Array.Find(All, e => e.Id == choice) : null;
+
+#if LOWER_FOUNDRY_PREVIEW
+    internal static readonly CatalogEntry FoundryKit = new()
+    {
+        Id = WorkshopState.FoundryKit,
+        Label = "锻造开工筐", LabelEn = "Foundry Starter Crate",
+        Contents = new[] { Scrap, Scrap, Glass, ScrewdriverOrder, BatteryOrder, BatteryOrder }
+    };
+#endif
 
     internal static GameItem MakeBattery()
     {

@@ -13,23 +13,33 @@ internal sealed class GameItem
     internal GameInventory parentInventory;
     internal Func<GameItem, GameItem, bool> mayStackItemFunc = (a, b) => a.identifier == b.identifier;
     private readonly Dictionary<string, TagState> tags = new();
-    internal bool IsTag(string name) => tags.ContainsKey(name);
+    internal bool IsTag(string name) => GetTagReadonly(name).IsEnabled();
     internal TagState GetTagReadonly(string name) => tags.TryGetValue(name, out var tag) ? tag : new();
     internal void ModifyTag(string name, Action<TagState> set, bool skipValidate = false)
     {
         if (!tags.TryGetValue(name, out var tag)) tags[name] = tag = new();
         set(tag);
     }
-    internal void DisableTag(string name, bool skipValidate = false) => tags.Remove(name);
+    internal void DisableTag(string name, bool skipValidate = false)
+    {
+        if (tags.TryGetValue(name, out var tag)) tag.Disable();
+    }
 }
 
 internal sealed class TagState
 {
     private int value;
     private string text;
+    private bool enabled;
     internal int GetInt() => value;
     internal string GetString() => text;
-    internal TagState Enable() => this;
+    internal bool IsEnabled() => enabled;
+    internal TagState Enable()
+    {
+        enabled = true;
+        return this;
+    }
+    internal void Disable() => enabled = false;
     internal void SetInt(int next) => value = next;
     internal void SetString(string next) => text = next;
 }

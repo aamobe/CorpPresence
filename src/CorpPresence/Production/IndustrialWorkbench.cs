@@ -30,6 +30,16 @@ internal static class IndustrialWorkbench
             MeridianCoreIntake.PhaseCore }, new[] { PhaseRecoveryStation.Key }),
         new(JointWaterWork.Kit, new[] { CraftingStation.SiliconPlate, IndustrialGoods.Contact, SleeveOiling.Lubricant }, new[] { JointWaterWork.Kit })
     };
+    private static readonly Recipe FoundryCalibration =
+        new(CoreCalibration.Key, new[] { IndustrialGoods.Frame, RodMaterial.IndustrialCoil }, new[] { CoreCalibration.Key });
+
+    private static Recipe RecipeFor(string key) => FoundryPreview.Enabled && key == CoreCalibration.Key
+        ? FoundryCalibration : Array.Find(Recipes, recipe => recipe.Key == key);
+
+    private static bool NeedsEngineering(string key) => key is CoreCalibration.Key or FoldedFactory.Key
+        or PhaseRecoveryStation.Winch or PhaseRecoveryStation.Drive or PhaseRecoveryStation.Key or JointWaterWork.Kit
+        or RodCladding.Thin or RodCladding.Thick or InsertRefacing.Key;
+
     internal static readonly string[] BasicCycle = { ClassifierGoods.Screen, ClassifierGoods.Sleeve, IndustrialGoods.Blend,
         IndustrialGoods.Contact, IndustrialGoods.Liner, IndustrialGoods.Unit, IndustrialGoods.Pad, IndustrialGoods.CleanShell, Dismantle };
     internal static readonly string[] FormingCycle = { RodMaterial.ShortRod, RodMaterial.Strip, RodMaterial.WireBlank,
@@ -44,7 +54,12 @@ internal static class IndustrialWorkbench
     internal static string[] CycleFor(string recipe) => Array.IndexOf(FormingCycle, recipe) >= 0 ? FormingCycle :
         Array.IndexOf(PartCycle, recipe) >= 0 ? PartCycle : BasicCycle;
 
-    internal static bool Learned(string key) => key is IndustrialPump.Key or RodMaterial.PressureShell ? IndustrialPump.Learned()
+    internal static bool Learned(string key) => FoundryPreview.Enabled
+        ? LowerMachinist.StarterUnlocked(CorpState.Current) && (key is RodMaterial.ShortRod or RodMaterial.FeedShaft
+            || LowerFoundry.MiddleUnlocked(CorpState.Current?.Workshop) && Array.IndexOf(LowerFoundry.MiddleRecipes, key) >= 0
+            || LowerFoundry.UpperUnlocked(CorpState.Current) && Array.IndexOf(LowerFoundry.UpperRecipes, key) >= 0
+                && (!NeedsEngineering(key) || WaterStationRepair.EngineeringCleared(CorpState.Current)))
+        : key is IndustrialPump.Key or RodMaterial.PressureShell ? IndustrialPump.Learned()
         : CrusherToothRoller.IsRecipe(key) ? CrusherToothRoller.Learned
         : key is RodMaterial.CastingDie or RodMaterial.ClassifierSupport or RodMaterial.GrowthGuide ? RodCladding.Learned
         : RodCladding.IsRecipe(key) || key == RodMaterial.WetContact ? RodCladding.Learned
@@ -61,14 +76,16 @@ internal static class IndustrialWorkbench
         _ => false
     };
 
-    internal static bool IsIndustrial(string key) => key == SleeveOiling.Recipe || RodCladding.IsRecipe(key)
+    internal static bool IsIndustrial(string key) => FoundryPreview.Enabled && key == InsertRefacing.Key
+        || key == SleeveOiling.Recipe || RodCladding.IsRecipe(key)
         || AlloyForms.IsRecipe(key) || Array.Exists(Recipes, r => r.Key == key);
     internal static bool Accept(string key, GameItem item)
     {
+        if (key == InsertRefacing.Key) return FoundryPreview.Enabled && InsertRefacing.Accept(item);
         if (key == SleeveOiling.Recipe) return SleeveOiling.Accept(item);
         if (RodCladding.IsRecipe(key)) return RodCladding.Accept(key, item);
         if (AlloyForms.IsRecipe(key)) return AlloyForms.Accept(key, item);
-        var recipe = Array.Find(Recipes, r => r.Key == key);
+        var recipe = RecipeFor(key);
         return recipe != null && item?.unitCount > 0 && GeneralHelper.IsItemOwned(item)
             && (SolidIndex(recipe, item) >= 0 || recipe.Powders.Length > 0 && PowderBox.IsOwnedBox(item));
     }
@@ -76,8 +93,12 @@ internal static class IndustrialWorkbench
     private static int SolidIndex(Recipe r, GameItem item)
     {
         string key = Goods.IdOf(item);
+        if (FoundryPreview.Enabled && r.Key == IndustrialPump.Key && !IndustrialPump.AcceptBodyPart(key, item)) return -1;
+        if (ReferenceEquals(r, FoundryCalibration) && !CoreCalibration.AcceptAssemblyPart(key, item)) return -1;
         if (r.Key == FoldedFactory.Key && !FoldedFactory.AcceptMaterial(item, key)) return -1;
         if (r.Key == JointWaterWork.Kit && key == CraftingStation.SiliconPlate && !FoldedFactory.IsFoldedPlate(item)) return -1;
+        if (FoundryPreview.Enabled && r.Key == JointWaterWork.Kit && key == IndustrialGoods.Contact
+            && !IndustrialPump.AcceptBodyPart(key, item)) return -1;
         if (!PhaseRecoveryStation.Qualifies(r.Key, key, item)) return -1;
         if (key is IndustrialGoods.OldShell or IndustrialGoods.CleanShell || r.Key == Dismantle)
         {
@@ -95,7 +116,11 @@ internal static class IndustrialWorkbench
         IndustrialGoods.Liner => L.K("workshop.industrial.makeLiner", "1 光盐晶粉 → 1 工业衬层", "1 crystal powder → 1 filter liner"),
         IndustrialGoods.Pad => L.K("workshop.industrial.makePad", "1 粗砂＋1 耐磨合金粉 → 1 重载筛垫", "1 coarse grit + 1 wear alloy powder → 1 heavy screen pad"),
         IndustrialGoods.CleanShell => L.K("workshop.industrial.washHousing", "1 旧滤壳＋15 mL 酒精 → 1 同单净滤壳", "1 returned housing + 15 mL alcohol → 1 clean housing for the same repair"),
+        IndustrialPump.Key when FoundryPreview.Enabled => L.T("主料位放有档案的框架，辅料位放有档案的触片。\n泵体保留两件实物的用料。",
+            "Tracked frame in the main slot.\nTracked contact in the assembly slot.\nThe pump records the material in both parts."),
         IndustrialPump.Key => L.K("workshop.pump.craft", "1 工业框架＋1 泵用触片 → 1 工业试水泵。用螺丝刀打开机身装配。", "1 industrial frame + 1 pump contact → 1 industrial test pump. Open the body with a screwdriver to fit the parts."),
+        CoreCalibration.Key when FoundryPreview.Enabled => L.T("主料位放工业框架，辅料位放工业线圈。两件均须有材料档案。",
+            "Industrial frame in the main slot and an industrial coil in the assembly slot. Both need material records."),
         CoreCalibration.Key => L.K("workshop.core.craft", "1 工业框架＋1 电子基材＋1 硅板 → 1 核心校准台", "1 industrial frame + 1 electronic substrate + 1 silicon plate → 1 core calibration bench"),
         FoldedFactory.Key => L.K("workshop.fold.craft", "承压壳、工业线圈、耐疲劳轴及已校时序核心各 1 件", "Use one pressure shell, industrial coil, fatigue-rated shaft and verified timing core"),
         PhaseRecoveryStation.Winch => L.K("workshop.phase.winchRecipe", "1 工业框架＋1 耐疲劳轴 → 1 重载绞盘", "1 industrial frame + 1 fatigue-rated shaft → 1 heavy winch"),
@@ -130,12 +155,13 @@ internal static class IndustrialWorkbench
         return !checkOutput || MachineAppearance.CanFit(output, "corp_presence_" + r.Products[0], r.Products.Length, separateUnit: true) ? "ready" : "full";
     }
 
-    internal static string Status(string key, GameSlotInventory[] slots, GameItem liquid, GameGridInventory output)
+    internal static string Status(string key, GameSlotInventory[] slots, GameItem liquid, GameGridInventory output, GameSlotInventory fixture)
     {
+        if (key == InsertRefacing.Key) return InsertRefacing.Status(slots, output);
         if (key == SleeveOiling.Recipe) return SleeveOiling.Status(slots);
         if (RodCladding.IsRecipe(key)) return RodCladding.Status(key, slots, output);
-        if (AlloyForms.IsRecipe(key)) return AlloyForms.Status(key, slots, output);
-        var recipe = Array.Find(Recipes, r => r.Key == key);
+        if (AlloyForms.IsRecipe(key)) return AlloyForms.Status(key, slots, output, fixture);
+        var recipe = RecipeFor(key);
         string state = Plan(recipe, slots, liquid, output, out var solids, out _);
         string origin = IndustrialGoods.TryReadOrigin(solids[0], out _, out int serial, out int slot)
             ? "\n" + L.F("workshop.rotation.origin","返修合同 #{0} · 壳位 {1}","Repair contract #{0} · shell {1}",serial,slot+1)
@@ -149,8 +175,13 @@ internal static class IndustrialWorkbench
         });
     }
 
-    internal static void Craft(string key, GameSlotInventory[] slots, GameSlotInventory liquidSlot, GameGridInventory output)
+    internal static void Craft(string key, GameSlotInventory[] slots, GameSlotInventory liquidSlot, GameGridInventory output, GameSlotInventory fixture)
     {
+        if (key == InsertRefacing.Key)
+        {
+            if (Learned(key)) InsertRefacing.Craft(slots, output);
+            return;
+        }
         if (RodCladding.IsRecipe(key))
         {
             if (Learned(key)) RodCladding.Craft(key, slots, output);
@@ -163,12 +194,17 @@ internal static class IndustrialWorkbench
         }
         if (AlloyForms.IsRecipe(key))
         {
-            if (Learned(key)) AlloyForms.Craft(key, slots, output);
+            if (Learned(key)) AlloyForms.Craft(key, slots, output, fixture);
             return;
         }
-        var r = Array.Find(Recipes, recipe => recipe.Key == key);
-        var liquid = liquidSlot.childItem;
+        var r = RecipeFor(key);
+        var liquid = liquidSlot?.childItem;
         if (!Learned(key) || r == null || Plan(r, slots, liquid, output, out var solids, out var powder) != "ready") return;
+        var assemblyParts = FoundryPreview.Enabled && key is IndustrialPump.Key or CoreCalibration.Key
+            ? Array.ConvertAll(solids, RodCondition.Read) : null;
+        var assemblyMass = assemblyParts == null ? null : assemblyParts[0].Material.Add(assemblyParts[1].Material);
+        var terminalParts = FoundryPreview.Enabled ? TerminalMaterials(key, solids) : null;
+        var terminalMass = terminalParts?.Aggregate((total, part) => total.Add(part));
         var session = StoreSession.Capture();
         var sources = slots.Select(slot => slot.childItem).ToArray();
         var products = new List<GameItem>(r.Products.Length);
@@ -181,6 +217,16 @@ internal static class IndustrialWorkbench
                 var product = DirectoryMaster.Item("corp_presence_" + id, isOwned: true);
                 if (product == null) return;
                 products.Add(product);
+                if (assemblyMass != null)
+                {
+                    if (id == IndustrialPump.Key) IndustrialPump.WriteBodyMaterial(product, assemblyMass);
+                    else CoreCalibration.WriteAssemblyMaterial(product, assemblyMass);
+                }
+                if (terminalMass != null)
+                {
+                    if (id == FoldedFactory.Key) FoldedFactory.WriteAssemblyMaterial(product, terminalMass);
+                    else PhaseRecoveryStation.WriteAssemblyMaterial(product, terminalMass);
+                }
                 if (tagged && id is IndustrialGoods.Unit or IndustrialGoods.CleanShell)
                     IndustrialGoods.MarkOrigin(product, run, serial, slot);
                 else if (id == IndustrialGoods.Unit) IndustrialGoods.MarkFresh(product);
@@ -192,6 +238,12 @@ internal static class IndustrialWorkbench
                 || !sources.SequenceEqual(slots.Select(slot => slot.childItem))
                 || (key == IndustrialGoods.CleanShell && liquid != liquidSlot.childItem)
                 || Plan(r, slots, liquid, output, out solids, out powder, checkOutput: false) != "ready") return;
+            if (assemblyParts != null && (!assemblyParts.SequenceEqual(Array.ConvertAll(solids, RodCondition.Read))
+                || (key == IndustrialPump.Key ? IndustrialPump.BodyMaterial(products[0]) : CoreCalibration.AssemblyMaterial(products[0]))
+                    != assemblyMass)) return;
+            if (terminalParts != null && (!terminalParts.SequenceEqual(TerminalMaterials(key, solids))
+                || (key == FoldedFactory.Key ? FoldedFactory.AssemblyMaterial(products[0]) : PhaseRecoveryStation.AssemblyMaterial(products[0]))
+                    != terminalMass)) return;
             if (tagged && (!IndustrialGoods.TryReadOrigin(solids[0], out var nowRun, out int nowSerial, out int nowSlot)
                 || run != nowRun || serial != nowSerial || slot != nowSlot)) return;
             if (key == IndustrialGoods.CleanShell)
@@ -215,6 +267,10 @@ internal static class IndustrialWorkbench
                 foreach (var item in products) HookGuard.Run("撤回工艺台成品", () => Discard(item));
         }
     }
+
+    private static RodMaterial[] TerminalMaterials(string key, GameItem[] solids) => key == FoldedFactory.Key
+        ? new[] { RodMaterial.Read(solids[0]), RodMaterial.Read(solids[1]), RodMaterial.Read(solids[2]) }
+        : PhaseRecoveryStation.TraceInputs(key, solids);
 
     // GameItemElement.Destroy marks the item destroyed before Expel. Detach a spent/staged
     // item first: native save enumerates the inventory graph regardless of the destroyed flag.

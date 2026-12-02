@@ -76,14 +76,14 @@ internal static class MachineAppearance
         cycle.Dirty = true;
     }
 
-    internal static bool CanPowerCycle(GameItem machine, GameSlotInventory battery, string carry, int speedBonus = 0)
+    internal static bool CanPowerCycle(GameItem machine, GameSlotInventory battery, string carry, int speedBonus = 0, int? charge = null)
     {
         int speed = Math.Max(0, machine.GetTagReadonly("CURRENT_PROCESSING_SPEED_TAG").GetInt()) + speedBonus;
         if (speed + machine.GetTagReadonly(carry).GetInt() < 100) return false;
         GameItem source = battery.childItem;
         if (CurrentConverterHelper.IsCurrentConverter(source))
             return CurrentConverterHelper.IsOn(source) && !CurrentConverterHelper.IsBlackedOut() && CurrentConverterHelper.IsServiceActive();
-        return PowerHelper.CanDrawPowerSource(source, MachineryHelper.GetMachinePowerUsage(machine));
+        return PowerHelper.CanDrawPowerSource(source, charge ?? MachineryHelper.GetMachinePowerUsage(machine));
     }
 
     internal static void Tick()

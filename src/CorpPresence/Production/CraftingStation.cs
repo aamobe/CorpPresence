@@ -42,6 +42,9 @@ internal static class CraftingStation
 
     private static GameItem Build()
     {
+#if LOWER_FOUNDRY_PREVIEW
+        return LowerFoundryWindows.Workbench();
+#else
         var blueprint = new GameSlotInventory(2, 2)
         {
             mayInventoryAddItemFunc = (item, _) => Goods.IdOf(item) == Blueprint
@@ -69,23 +72,35 @@ internal static class CraftingStation
         var liquid = new GameSlotInventory(9, 6) { mayInventoryAddItemFunc = (item, _) =>
             MillRecipe() == IndustrialGoods.CleanShell && IndustrialWorkbench.Learned(IndustrialGoods.CleanShell)
             && AlcoholPreparationStation.IsWaterContainer(item) };
+        bool coverOpen = false;
+        var fixture = MachineService.PrecisionFixture(() => coverOpen);
         var output = new GameGridInventory(6, 4) { mayInventoryAddItemFunc = (_, _) => false };
         var assemble = new MachineryButton(L.K("production.crafting.assemble", "装配", "Assemble"));
         var choose = new MachineryButton(L.K("workshop.mill.workRecipe", "切换已学工艺", "Change learned recipe"));
+        var closeCover = new MachineryButton(L.T("合上检修盖", "Close cover"));
+        var fixturePanel = MachineHelper.Panel(L.K("workshop.bench.fixture", "精密夹具", "Precision fixture"),
+            MachineryStack.Vertical(fixture, closeCover), "service_fixture").SetHidden(true);
         var status = new MachineryText(uppercase: false);
         var groups = MachineryStack.Horizontal(
             Group(IndustrialWorkbench.BasicCycle, L.T("基础", "Basic")),
             Group(IndustrialWorkbench.FormingCycle, L.T("成形", "Forming")),
             Group(IndustrialWorkbench.PartCycle, L.T("零件", "Parts")));
-        var window = MachineHelper.CreateMachineryWindow(true, new[] { 0, 1, 4, 5, 2, 3 },
+        var window = MachineHelper.CreateMachineryWindow(true, new[] { 0, 1, 4, 5, 2, 3, 6 },
             MachineHelper.Panel(L.K("production.crafting.blueprint", "蓝图", "Blueprint"), blueprint, "blueprint"),
             MachineHelper.Panel(L.K("production.crafting.materials", "材料", "Materials"), MachineryStack.Horizontal(inputs), "input"),
             MachineHelper.Panel(L.K("production.crafting.assembly", "装配", "Assembly"), MachineryStack.Vertical(status, groups, choose, assemble), "control"),
             MachineHelper.Panel(L.K("production.crafting.output", "出料", "Output"), output, "output"),
             MachineHelper.Panel(L.K("workshop.industrial.fourthSlot", "工业材料位", "Industrial material"), extra, "extra"),
-            MachineHelper.Panel(L.K("workshop.industrial.washSlot", "清洗液", "Wash liquid"), liquid, "liquid"));
+            MachineHelper.Panel(L.K("workshop.industrial.washSlot", "清洗液", "Wash liquid"), liquid, "liquid"),
+            fixturePanel);
         machine = ItemDirectory.CreateEmptyItem().SetContentWindow(window);
         machine.EnableTag("CONTAINER_TAG");
+        MachineService.Register(machine, () => machine.identifier == "corp_presence_" + Key && MachineService.Handbook, open =>
+        {
+            coverOpen = open;
+            fixturePanel.SetHidden(!open);
+        });
+        closeCover.SetCallback(() => MachineService.Close(machine));
 
         GameItem Find(string key)
         {
@@ -147,7 +162,11 @@ internal static class CraftingStation
             string recipe = MillRecipe();
             if (IndustrialWorkbench.Learned(recipe))
             {
-                if (IndustrialWorkbench.IsIndustrial(recipe)) { status.SetText(IndustrialWorkbench.Status(recipe, industrialInputs, liquid.childItem, output)); return; }
+                if (IndustrialWorkbench.IsIndustrial(recipe))
+                {
+                    status.SetText(IndustrialWorkbench.Status(recipe, industrialInputs, liquid.childItem, output, fixture));
+                    return;
+                }
                 string text = recipe == ClassifierGoods.Screen ?
                     L.K("workshop.mill.makeScreen", "制细筛 · 1 粗砂 + 1 硅板", "Make fine screen · 1 coarse grit + 1 silicon plate") :
                     L.K("workshop.mill.refurbish", "翻新 · 1 晶粉 + 1 磨套，恢复 3 批快磨", "Refurbish · 1 crystal powder + 1 sleeve restores 3 fast batches");
@@ -202,7 +221,11 @@ internal static class CraftingStation
             {
                 WorkshopCycle.Run(machine, () =>
                 {
-                    if (IndustrialWorkbench.IsIndustrial(recipe)) { IndustrialWorkbench.Craft(recipe, industrialInputs, liquid, output); Refresh(); }
+                    if (IndustrialWorkbench.IsIndustrial(recipe))
+                    {
+                        IndustrialWorkbench.Craft(recipe, industrialInputs, liquid, output, fixture);
+                        Refresh();
+                    }
                     else CraftMill(recipe);
                 });
                 return;
@@ -237,10 +260,13 @@ internal static class CraftingStation
         foreach (var input in inputs) Watch(input);
         Watch(extra);
         Watch(liquid);
+        Watch(fixture);
         Watch(output);
         MachineAppearance.WatchOutput(machine, output);
-        window.openCallback += Refresh;
+        window.openCallback += () => { MachineService.OpenWindow(machine); Refresh(); };
+        window.closeCallback += () => MachineService.Close(machine);
         return machine;
+#endif
     }
 
     private static int MaterialIndex(GameItem item) => item?.identifier == "wire" ? 1 : Goods.IdOf(item) switch

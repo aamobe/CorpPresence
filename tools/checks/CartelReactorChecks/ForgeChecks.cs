@@ -12,6 +12,135 @@ internal static class ForgeChecks
         return item;
     }
 
+    internal static void FurnaceRetrofit(FeederTrialState handbook)
+    {
+        var root = CorpState.Current;
+        var previous = root.Workshop.FeederTrial;
+        root.Workshop.FeederTrial = handbook;
+        var furnace = new GameItem(Forge.FurnaceId);
+        var input = new GameGridInventory(6, 4);
+        var output = new GameGridInventory(6, 4);
+        var modules = new GameGridInventory(7, 5);
+        var power = new GameSlotInventory();
+        var coilBay = new GameSlotInventory(2, 2);
+        var cell = power.Put(new GameItem("energy_credit") { Charge = 12 });
+        var ordinary = coilBay.Put(Goods.Make(RodMaterial.IndustrialCoil));
+        var lowLoss = Goods.Make(RodMaterial.IndustrialCoil);
+        var conductor = new RodMaterial(64, 7, 7, 20, 2);
+        RodCondition.Evaluate(conductor, RodProcess.Cast).WriteFormed(ordinary);
+        RodCondition.Evaluate(conductor, RodProcess.Densify).WriteFormed(lowLoss);
+        var first = input.Put(Ingot(IngotPurityHelper.INGOT_PURITY_HIGH));
+        var second = input.Put(Ingot(IngotPurityHelper.INGOT_PURITY_VERY_HIGH));
+        var rejected = input.Put(Ingot("low"));
+        MachineryHelper.InitMachinery(furnace, 15);
+        furnace.ModifyTag("CURRENT_PROCESSING_SPEED_TAG", t => t.SetInt(200));
+        void Run() => Forge.FinishFurnaceNight(furnace, power, modules, input, output, coilBay);
+
+        Run();
+        Check(cell.Charge == 12 && output.childItems.Count == 0, "An ordinary coil leaves the baseline 15-charge requirement");
+        coilBay.Expel(ordinary);
+        coilBay.Put(lowLoss);
+        // Model the native efficiency module's computed power at the MachineryHelper boundary.
+        furnace.ModifyTag(MachineryHelper.MACHINERY_DRAWN_POWER, t => t.SetInt(10));
+        Check(Forge.FurnaceCharge(furnace, coilBay) == 7,
+            "The low-loss coil subtracts three from the efficiency module's reduced 10-charge cost");
+        foreach (int reducedCharge in new[] { 3, 2, 1, 0 })
+        {
+            furnace.ModifyTag(MachineryHelper.MACHINERY_DRAWN_POWER, t => t.SetInt(reducedCharge));
+            Check(Forge.FurnaceCharge(furnace, coilBay) == 1,
+                "The low-loss coil keeps a one-charge floor after efficiency modules reduce cost to " + reducedCharge);
+        }
+        furnace.ModifyTag(MachineryHelper.MACHINERY_DRAWN_POWER, t => t.SetInt(15));
+        output.Capacity = 0;
+        Run();
+        Check(cell.Charge == 12 && input.childItems.Count == 3, "An installed coil cannot spend charge when the output is full");
+        output.Capacity = 2;
+        GameItem stagedBillet = null;
+        int interruptedRemovals = 0;
+        GraphUtils.AfterAccept = (inventory, item) =>
+        {
+            if (inventory != output) return;
+            stagedBillet = item;
+            item.onSlotRemoveItemFunc = (_, _, _) =>
+            {
+                interruptedRemovals++;
+                throw new Exception("injected billet removal callback");
+            };
+            coilBay.Expel(lowLoss);
+        };
+        try { Run(); }
+        finally { GraphUtils.AfterAccept = null; }
+        Check(cell.Charge == 12 && output.childItems.Count == 0 && input.childItems.Count == 3,
+            "Losing the quoted coil during staging leaves all ingots and charge available for retry");
+        Check(stagedBillet != null && interruptedRemovals == 1 && stagedBillet.parentInventory == null
+            && output.childItems.Count == 0 && stagedBillet.unitCount == 0,
+            "Rollback detaches and destroys the staged billet even when its native removal callback throws");
+        coilBay.Put(lowLoss);
+        Run();
+        Check(cell.Charge == 0 && first.unitCount == 0 && second.unitCount == 0 && rejected.unitCount == 1
+            && output.childItems.Count == 2 && output.childItems.All(item => item.identifier == Forge.BilletId)
+            && coilBay.childItem == lowLoss, "A low-loss coil buys the same two billets for 12 charge and preserves the mounted part");
+        foreach (var item in output.childItems.ToArray()) item.Destroy();
+        coilBay.Expel(lowLoss);
+        cell.Charge = 15;
+        var last = input.Put(Ingot(IngotPurityHelper.INGOT_PURITY_PERFECT));
+        Run();
+        Check(cell.Charge == 0 && last.unitCount == 0 && output.childItems.Count == 1,
+            "With the part removed, a perfect ingot makes a normal billet at the original cost");
+        root.Workshop.FeederTrial = previous;
+        Console.WriteLine("PASS furnace retrofit: module-reduced cost minus three, one-charge floor, interrupted rollback detaches billet, physical coil, full output, changed stock, two grades and original recipe cost.");
+    }
+
+    internal static void AnvilRetrofit(FeederTrialState handbook)
+    {
+        var root = CorpState.Current;
+        var previous = root.Workshop.FeederTrial;
+        root.Workshop.FeederTrial = handbook;
+        var counter = EmporiumEntry.Instance.frontInvinvElement;
+        var anvil = counter.Put(new GameItem("corp_presence_forge_anvil"));
+        var input = new GameGridInventory(6, 3);
+        var alloy = new GameSlotInventory();
+        var water = new GameSlotInventory();
+        var power = new GameSlotInventory { ParentItem = anvil };
+        var output = new GameGridInventory(9, 4);
+        var fixture = new GameSlotInventory(2, 2);
+        var cell = power.Put(new GameItem("energy_credit") { Charge = 12 });
+        var vessel = water.Put(new GameItem("water_vessel"));
+        vessel.EnableTag("LIQUID_CONTAINER_TAG");
+        vessel.ModifyTag("water", t => t.SetInt(175_000));
+        vessel.ModifyTag("physical_contaminant", t => t.SetInt(3_000));
+        var billet = input.Put(Goods.Make("forged_billet"));
+        var powder = alloy.Put(Goods.Make(IndustrialGoods.Alloy));
+        billet.unitCount = powder.unitCount = 2;
+        var support = fixture.Put(Goods.Make(RodMaterial.ClassifierSupport));
+        var stock = RodCondition.Evaluate(new RodMaterial(68, 8, 15, 8, 1), RodProcess.Temper);
+        stock.WriteFormed(support);
+        string Strike() => Forge.StrikeFrame(input, alloy, water, power, output, fixture);
+
+        Check(Forge.FrameWaterMl(fixture) == 100 && Strike() == null && vessel.GetTagReadonly("water").GetInt() == 75_000
+            && cell.Charge == 6 && output.childItems.Count == 1, "A support without a valid truing record leaves the original 100 ml frame recipe");
+        (stock with { Trued = true }).WriteFormed(support);
+        Check(Forge.FrameWaterMl(fixture) == 75, "A dimensionally stable mounted support quotes 75 ml");
+        vessel.ModifyTag("water", t => t.SetInt(74_999));
+        Check(Strike() != null && cell.Charge == 6 && output.childItems.Count == 1,
+            "Other liquid components do not satisfy the new actual-water threshold");
+        vessel.ModifyTag("water", t => t.SetInt(75_000));
+        PowerHelper.AfterDraw = _ => fixture.Expel(support);
+        try { Check(Strike() != null, "Removing the quoted fixture during debit cancels this frame"); }
+        finally { PowerHelper.AfterDraw = null; }
+        Check(cell.Charge == 6 && billet.unitCount == 1 && powder.unitCount == 1 && output.childItems.Count == 1
+            && vessel.GetTagReadonly("water").GetInt() == 75_000, "Failed frame settlement preserves water, ingredients and original output");
+        fixture.Put(support);
+        Check(Strike() == null && cell.Charge == 0 && billet.unitCount == 0 && powder.unitCount == 0
+            && vessel.GetTagReadonly("water").GetInt() == 0 && vessel.GetTagReadonly("physical_contaminant").GetInt() == 3_000
+            && output.childItems.Count == 2 && fixture.childItem == support, "The retrofit uses 75 ml of real water and 6 charge, retaining contamination and the actual fixture");
+        fixture.Expel(support);
+        Check(Forge.FrameWaterMl(fixture) == 100, "Removing the fixture restores the original estimate");
+        anvil.Destroy();
+        root.Workshop.FeederTrial = previous;
+        Console.WriteLine("PASS anvil retrofit: 100/75 ml, actual-water threshold, moved fixture rollback and the original frame.");
+    }
+
     internal static GameItem[] Frames(GameItem[] alloy)
     {
         Check(alloy.Length == 4 && alloy.All(i => i.identifier == MeridianIndustrial.AlloyId), "four actual alloy packets");
@@ -162,6 +291,7 @@ internal static class Services
 }
 internal static partial class Forge
 {
+    internal static void InitWorkshopHandTool(GameItem item) { }
     internal const string BilletId = "corp_presence_forged_billet", FurnaceId = "corp_presence_forge_furnace";
     internal const int WaterPerBillet = 100, BilletPower = 6, FurnacePower = 15, SpeedScale = 100;
     internal const string CarryTag = "CORP_FORGE_CARRY_INT";

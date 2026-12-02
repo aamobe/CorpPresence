@@ -12,7 +12,11 @@ internal static class TrialAlloy
     internal const int MaxOverdraw = 8;
     private static readonly int[] ReturnOrder = { 2, 3, 0, 1, 4 };
 
-    internal static int[] DefaultBlend() => new[] { 64, 18, 8, 8, 2 };
+    internal static int[] DefaultBlend() => FoundryPreview.Enabled
+        ? new[] { 68, 18, 5, 4, 5 } : new[] { 64, 18, 8, 8, 2 };
+
+    internal static int[] MechanicalBlend() => new[] { 67, 20, 5, 4, 4 };
+    internal static int[] ConductiveBlend() => new[] { 80, 0, 0, 20, 0 };
 
     internal static bool Valid(int[] blend)
     {
