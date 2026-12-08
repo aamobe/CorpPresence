@@ -40,7 +40,7 @@ internal static class AlcoholPreparationStation
         item.ModifyTag(Liquid.GetCurrentPartFromId("alcohol"), tag => tag.Enable().SetInt(remaining), skipValidate: true);
 
     private static GameGridInventory Slot(Func<GameItem, bool> accepts) =>
-        new(9, 6) { mayInventoryAddItemFunc = (item, _) => accepts(item) };
+        new(ProductionTraySize.Width, ProductionTraySize.Height) { mayInventoryAddItemFunc = (item, _) => accepts(item) };
 
     private static long Calories(GameItem item) => IsFruit(item)
         ? (long)Math.Max(0, item.GetTagReadonly("CALORIE_VALUE_TAG").GetInt()) * Math.Max(0, item.unitCount)

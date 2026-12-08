@@ -15,7 +15,7 @@ internal static partial class SilverBlood
 		GameSlotInventory battery = new GameSlotInventory();
 		GameGridInventory modules = new GameGridInventory("10000010001000001110000010001000001", 7);
 		GameSlotInventory tank = new GameSlotInventory();
-		GameGridInventory output = new GameGridInventory(8, 4);
+		GameGridInventory output = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height);
 		GameSlotInventory gameSlotInventory = new GameSlotInventory();
 		PixelWindow contentWindow = MachineHelper.CreateMachineryWindow(true, MachineHelper.PowerPanel(battery), MachineHelper.Panel(L.K("production.silverBlood.reactor.buildReactor.modules", "模组", "Modules"), modules, "module"), MachineHelper.Panel(L.K("production.silverBlood.reactor.buildReactor.solution", "溶液", "Solution"), tank, "input"), MachineHelper.Panel(L.K("production.silverBlood.reactor.buildReactor.output", "成品", "Output"), output, "output"), MachineHelper.NotePanel(gameSlotInventory));
 		MachineHelper.SetupManualSlot(gameSlotInventory);

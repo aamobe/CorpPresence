@@ -5502,5 +5502,29 @@
   "See you next time.": [
     "До встречи.",
     "À la prochaine."
+  ],
+  "Automation Retrofit": [
+    "Комплект автоматизации",
+    "Kit d’automatisation"
+  ],
+  "Use on a manual production machine. Consumes one kit per machine. Its production buttons then select a mode to run once overnight.": [
+    "Перетащите на станок с ручным запуском. На каждый станок расходуется один комплект. После установки кнопки выбирают режим для одного цикла за ночь.",
+    "Déposez le kit sur une machine à commande manuelle. Chaque machine consomme un kit. Ses boutons servent ensuite à choisir le mode à exécuter une fois par nuit."
+  ],
+  "Load sockets": [
+    "Заполнить рабочие гнёзда",
+    "Alimenter les postes"
+  ],
+  "Feed reserve": [
+    "Запас сырья",
+    "Réserve de matières"
+  ],
+  "Automated · select a production mode": [
+    "Автоматизация · выберите режим работы",
+    "Automatisée · choisissez un mode de production"
+  ],
+  "Once overnight · ": [
+    "Раз за ночь · ",
+    "Une fois par nuit · "
   ]
 }

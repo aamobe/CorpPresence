@@ -39,10 +39,10 @@ internal static class PowderClassifier
     {
         var power = new GameSlotInventory();
         var silica = new GameSlotInventory(3, 3) { mayInventoryAddItemFunc = (i, _) => PowderBox.IsOwnedBox(i) };
-        var feed = new GameGridInventory(9, 6) { mayInventoryAddItemFunc = (i, _) => Own(i, CartelReactor.Crystal) };
+        var feed = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height) { mayInventoryAddItemFunc = (i, _) => Own(i, CartelReactor.Crystal) };
         var tool = new GameSlotInventory(1, 1) { mayInventoryAddItemFunc = (i, _) => i?.unitCount == 1
             && (Own(i, ClassifierGoods.Screen) || Own(i, ClassifierGoods.Sleeve)) };
-        var output = new GameGridInventory(9, 6) { mayInventoryAddItemFunc = (_, _) => false };
+        var output = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height) { mayInventoryAddItemFunc = (_, _) => false };
         var pad = new GameSlotInventory(1, 1) { mayInventoryAddItemFunc = (i, _) => i?.unitCount == 1 && Own(i, IndustrialGoods.Pad) };
         var coil = new GameSlotInventory(2, 2) { mayInventoryAddItemFunc = (i, _) => MachineService.Handbook
             && MachineService.IsStockPart(i, RodMaterial.IndustrialCoil) };

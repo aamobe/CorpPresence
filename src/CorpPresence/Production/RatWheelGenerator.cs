@@ -63,7 +63,9 @@ internal static class RatWheelGenerator
     {
         (PixelWindow, GameInventory, GameSlotInventory, MachineryButton, GameSlotInventory, MachineryButton) tuple = AnimalCage.CreateCageWindow();
         PixelWindow item2 = tuple.Item1;
-        GameInventory storage = tuple.Item2;
+        var storage = (GameGridInventory)tuple.Item2;
+        var initial = RatWheelCapacity.Restore(0, 0, 0, storage.inventoryShape.width, storage.inventoryShape.height, 0, 0);
+        storage.SetShape(initial.Width, initial.Height);
         GameSlotInventory feeder = tuple.Item3;
         MachineryButton blend = tuple.Item4;
         GameSlotInventory item3 = tuple.Item5;
@@ -72,15 +74,15 @@ internal static class RatWheelGenerator
         machine.EnableTag("CAGE_TAG");
         machine.EnableTag("CONTAINER_TAG");
         machine.EnableTag("IMPORTANT_TAG");
-        machine.state.GetTag("CORP_RAT_WHEEL_WIDTH").Enable().SetInt(10);
-        machine.state.GetTag("CORP_RAT_WHEEL_HEIGHT").Enable().SetInt(3);
+        machine.state.GetTag("CORP_RAT_WHEEL_WIDTH").Enable().SetInt(initial.Width);
+        machine.state.GetTag("CORP_RAT_WHEEL_HEIGHT").Enable().SetInt(initial.Height);
         machine.state.GetTag("CAGE_HEALTH_TAG").Enable().SetInt(100);
         machine.state.GetTag("CAGE_MAX_HEALTH_TAG").Enable().SetInt(100);
         AudioHelper.InitMetalMachine(machine);
         storage.mayInventoryAddItemFunc = (GameItem item, GameInventory _) => GeneralHelper.IsItemOwned(machine, item) && !item.IsTag("CONTAINER_TAG") && (!item.IsGameItemType("MACHINE") || item.IsTag("ALLOWED_IN_CAGE_TAG"));
         feeder.mayInventoryAddItemFunc = (GameItem item, GameInventory _) => GeneralHelper.IsItemOwned(machine, item) && item.IsTag("FEED_DISPENSER_TAG");
         feeder.SetBackgroundFadeSprite("Items/items_husbandry", "animal_feeder");
-        blend.SetCallback(delegate
+        MachineAutomation.Bind(machine, blend, "blend", delegate
         {
             GameItem gameItem2 = FeederIn(feeder);
             if (gameItem2 != null)
@@ -106,6 +108,10 @@ internal static class RatWheelGenerator
         });
         RefreshFeeder();
         MachineAutoButcher.SetupHostSlot(machine, item3, item4);
+        MachineAutomation.Bind(machine, item4, "butcher", () =>
+        {
+            if (item3.childItem is { } device && device.IsTag("AUTO_BUTCHER_TAG")) MachineAutoButcher.Run(device, manual: true);
+        });
         machine.onCycleEndSlotItemFunc = delegate(GameItem item, GameInventory _, SlotMarker _)
         {
             int num = 0;

@@ -277,8 +277,8 @@ internal static partial class Forge
 	{
 		GameSlotInventory battery = new GameSlotInventory();
 		GameGridInventory modules = new GameGridInventory("10000010001000001110000010001000001", 7);
-		GameGridInventory input = new GameGridInventory(6, 4);
-		GameGridInventory output = new GameGridInventory(6, 4);
+		GameGridInventory input = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height);
+		GameGridInventory output = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height);
 		GameSlotInventory gameSlotInventory = new GameSlotInventory();
 		bool coverOpen = false;
 		var coil = new GameSlotInventory(2, 2)
@@ -342,9 +342,9 @@ internal static partial class Forge
 		return LowerFoundryWindows.Anvil();
 #else
 		GameSlotInventory battery = new GameSlotInventory();
-		GameGridInventory input = new GameGridInventory(6, 3);
+		GameGridInventory input = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height);
 		GameSlotInventory water = new GameSlotInventory();
-		GameGridInventory output = new GameGridInventory(9, 4);
+		GameGridInventory output = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height);
 		GameSlotInventory gameSlotInventory = new GameSlotInventory();
 		GameItem machine = null;
 		MachineryRadioButton[] radios = new MachineryRadioButton[Blades.Length];
@@ -420,12 +420,12 @@ internal static partial class Forge
 		}));
 		pixelWindow.openCallback = (Action)Delegate.Combine(pixelWindow.openCallback, sync);
 		pixelWindow.openCallback += () => { MachineService.OpenWindow(machine); RefreshFrameQuote(); };
-		frameButton.SetCallback(() => WorkshopCycle.Run(machine, () =>
+		MachineAutomation.Bind(machine, frameButton, "frame", () => WorkshopCycle.Run(machine, () =>
 		{
 			string error = StrikeFrame(input, alloy, water, battery, output, fixture);
 			if (error != null) Tell(error);
 		}));
-		machineryButton.SetCallback(() =>
+		MachineAutomation.Bind(machine, machineryButton, "forge", () =>
 		{
 			Strike(machine, battery, input, water, output);
 		});

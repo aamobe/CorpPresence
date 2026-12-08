@@ -29,14 +29,14 @@ internal static partial class MineralCrusher
 
     private static GameItem Build(bool feeder)
     {
-        var input = new GameGridInventory(8, 8) { mayInventoryAddItemFunc = (item, _) =>
+        var input = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height) { mayInventoryAddItemFunc = (item, _) =>
             IsFeed(item) && (!feeder || CrusherBatch.Classify(item.identifier) != CrusherFeed.AlloyBillet) };
         input.onSlotAddItemEndFunc += QueueFeed;
         input.onSlotRemoveItemEndFunc += DequeueFeed;
         var receiver = new GameSlotInventory(3, 3) { mayInventoryAddItemFunc = (item, _) => PowderBox.IsOwnedBox(item) };
         var battery = new GameSlotInventory();
         var modules = MineralModuleBay.Create();
-        var output = new GameGridInventory(9, 6) { mayInventoryAddItemFunc = (_, _) => false };
+        var output = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height) { mayInventoryAddItemFunc = (_, _) => false };
         var hard = feeder ? null : new HardDuty();
         var status = new MachineryText(uppercase: false);
         GameItem machine = null;

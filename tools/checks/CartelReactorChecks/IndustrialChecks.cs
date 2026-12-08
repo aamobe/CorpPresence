@@ -2356,7 +2356,7 @@ internal static class IndustrialChecks
         Check(PowderSieve.TailingsQueued(loaded) && cell.Charge == 12 && feed.Parts.SequenceEqual(fresh),
             "Restored queue waits for the missing screen without diverting to new feed");
         Move(screen, loaded.Slot("return_screen"));
-        loaded.ModifyTag("CORP_SIEVE_BIN_0", tag => tag.SetInt(1490));
+        loaded.ModifyTag("CORP_SIEVE_BIN_0", tag => tag.SetInt(PowderSieveRules.BinCapacity - 10));
         loaded.Night();
         Check(cell.Charge == 12 && PowderSieve.TailingsQueued(loaded)
             && PowderSieve.ReadBin(loaded, 5).Sum() == 152, "A full destination preserves one queued batch and charge");
@@ -2409,13 +2409,13 @@ internal static class IndustrialChecks
         Button(loaded, 2).Click();
         Check(!PowderSieve.TailingsQueued(loaded), "The pending return can be cancelled manually");
         for (int i = 0; i < 5; i++) loaded.ModifyTag("CORP_SIEVE_RECOVERY_" + i, tag => tag.SetInt(0));
-        loaded.ModifyTag("CORP_SIEVE_RECOVERY_4", tag => tag.SetInt(1500));
+        loaded.ModifyTag("CORP_SIEVE_RECOVERY_4", tag => tag.SetInt(PowderSieveRules.BinCapacity));
         int previous = PowderSieve.ReadBin(loaded, 4)[4];
         Button(loaded, 2).Click();
         StoreStation.Day++;
         factory.Night();
-        Check(cell.Charge == 0 && PowderSieve.ReadBin(loaded, 5)[4] == 1350 && PowderSieve.ReadBin(loaded, 4)[4] == previous + 150,
-            "A full 1500-point return bin uses the normal 300-point ceiling and only loses what is recovered");
+        Check(cell.Charge == 0 && PowderSieve.ReadBin(loaded, 5)[4] == PowderSieveRules.BinCapacity - 150 && PowderSieve.ReadBin(loaded, 4)[4] == previous + 150,
+            "A full 3000-point return bin uses the normal 300-point ceiling and only loses what is recovered");
         root.Workshop.FeederTrial = oldHandbook;
         StoreStation.Day = day;
         factory.Destroy();

@@ -297,10 +297,10 @@ internal static class IndustrialPump
         MachineService.Register(machine, () => machine.identifier == "corp_presence_" + Key, SetOpen);
         SetOpen(false);
         close.SetCallback(() => MachineService.Close(machine));
-        flow.SetCallback(() => Operate(Test.Flow));
-        restart.SetCallback(() => Operate(Test.Restart));
-        pressure.SetCallback(() => Operate(Test.Pressure));
-        wet.SetCallback(() => Operate(Test.WetContact));
+        MachineAutomation.Bind(machine, flow, "flow", () => Operate(Test.Flow));
+        MachineAutomation.Bind(machine, restart, "restart", () => Operate(Test.Restart));
+        MachineAutomation.Bind(machine, pressure, "pressure", () => Operate(Test.Pressure));
+        MachineAutomation.Bind(machine, wet, "wet", () => Operate(Test.WetContact));
         foreach (var slot in pump.Parts.Append(pump.Battery).Append(pump.Source).Append(pump.Receiver))
         {
             slot.onSlotAddItemEndFunc += (_, _, _) => Refresh();

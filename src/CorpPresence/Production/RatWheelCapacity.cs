@@ -10,7 +10,7 @@ internal static class RatWheelCapacity
         int legacyWidth = legacySize >= 16 ? 20 : legacySize >= 12 ? 15 : 10;
         return (
             Width: Math.Max(Math.Max(10, width), Math.Max(legacyWidth, Math.Max(gridWidth, occupiedWidth))),
-            Height: Math.Max(Math.Max(3, height), Math.Max(legacySize, Math.Max(gridHeight, occupiedHeight))));
+            Height: Math.Max(Math.Max(5, height), Math.Max(legacySize, Math.Max(gridHeight, occupiedHeight))));
     }
 
     internal static bool CanUpgrade(int height) => height < 8;

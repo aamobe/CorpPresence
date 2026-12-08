@@ -212,7 +212,7 @@ internal static partial class Goods
 		}
 		try
 		{
-			item.shortDescription = d.LDesc + MachineUpgrade.Status(item);
+			item.shortDescription = d.LDesc + MachineUpgrade.Status(item) + MachineAutomation.Status(item);
 		}
 		catch
 		{
@@ -309,6 +309,7 @@ internal static partial class Goods
 			return null;
 		}
 		gameItem.identifier = entry.Id;
+		ProductionStaging.Attach(gameItem, entry.Goods);
 		ApplyText(gameItem, value);
 		try
 		{

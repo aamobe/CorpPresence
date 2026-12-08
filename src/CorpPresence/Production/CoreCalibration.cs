@@ -108,7 +108,7 @@ internal static class CoreCalibration
         var part = new GameSlotInventory(3, 2) { mayInventoryAddItemFunc = (item, _) =>
             MachineService.IsStockPart(item, RodMaterial.IndustrialCoil) || MachineService.IsStockPart(item, RodMaterial.AxialLead) };
         var fixture = new GameSlotInventory(3, 2) { mayInventoryAddItemFunc = (item, _) => MachineService.IsStockPart(item, RodMaterial.PressureShell) };
-        var output = new GameGridInventory(6, 4) { mayInventoryAddItemFunc = (_, _) => false };
+        var output = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height) { mayInventoryAddItemFunc = (_, _) => false };
         bool coverOpen = false;
         var coilSlot = new GameSlotInventory(2, 2)
         {
@@ -142,8 +142,8 @@ internal static class CoreCalibration
         closeCover.SetCallback(() => MachineService.Close(machine));
         GameItem MountedCoil() => coilSlot.childItem is { } item && item.parentInventory == coilSlot ? item : null;
         Job CurrentJob() => Plan(CorpState.Current, feed.childItem, part.childItem, fixture.childItem);
-        pretest.SetCallback(() => Operate(final: false));
-        verify.SetCallback(() => Operate(final: true));
+        MachineAutomation.Bind(machine, pretest, "pretest", () => Operate(final: false));
+        MachineAutomation.Bind(machine, verify, "verify", () => Operate(final: true));
         foreach (var storage in new GameInventory[] { battery, feed, part, fixture, output, coilSlot })
         {
             storage.onSlotAddItemEndFunc += (_, _, _) => Refresh();

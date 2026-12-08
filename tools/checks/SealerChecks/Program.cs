@@ -43,6 +43,7 @@ static class Program
         var window = machine.Window;
         var inputs = (GameGridInventory)window.Panels[2].Body;
         var output = (GameGridInventory)window.Panels[4].Body;
+        Check(inputs.Capacity == 80 && output.Capacity == 80, "Unupgraded seafood sealer has 80 feed cells and 80 output cells");
         var battery = new GameItem("battery"); battery.GetTagReadonly(Power).SetInt(18);
         ((GameSlotInventory)window.Panels[0].Body).childItems.Add(battery);
         var stack = (MachineryStack)window.Panels[3].Body;

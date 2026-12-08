@@ -16,7 +16,7 @@ internal static class MillChecks
         var sleeve = mill.Slot("tool").Put(Goods.Make(ClassifierGoods.Sleeve));
         var power = mill.Slot("power").Put(new GameItem("energy_credit"){Charge=60});
         var feed = mill.Slot("feed");
-        Check(feed.Capacity==54 && mill.Slot("output").Capacity==54,"Classifier input/output grids");
+        Check(feed.Capacity==80 && mill.Slot("output").Capacity==80,"Classifier input/output grids");
         foreach(string key in new[]{ClassifierGoods.Crystal,ClassifierGoods.Fine,ClassifierGoods.Coarse})
         {
             var bag=Goods.Make(key);

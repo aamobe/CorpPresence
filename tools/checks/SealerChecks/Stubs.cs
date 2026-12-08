@@ -46,7 +46,7 @@ internal class GameInventory : GraphNodeStorage
 internal class GameGridInventory : GameInventory
 {
     public GameGridInventory(string mask,int width) {}
-    public GameGridInventory(int width,int height) {}
+    public GameGridInventory(int width,int height) { Capacity = width * height; }
 }
 internal class GameSlotInventory : GameInventory
 {

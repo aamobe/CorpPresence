@@ -14,7 +14,7 @@ internal static partial class PowderSieve
         : SinteringStation.RecipeName(target.Recipe) + " · " + PowderBox.ComponentName(target.Ingredient.Component);
 
     private static MachineryStack MixingPanel(Func<GameItem> owner, GameSlotInventory input, GameSlotInventory[] bins,
-        GameSlotInventory receiver, Action refreshMachine, out Action refreshPanel)
+        GameSlotInventory receiver, Action refreshMachine, out Action refreshPanel, out Action<GameItem> bindAutomation)
     {
         int sourceIndex = 0;
         long slotRevision = 0;
@@ -131,7 +131,26 @@ internal static partial class PowderSieve
                 ? L.K("workshop.sieve.unreachable", "这些粉凑不齐目标的点数和纯度", "These powders cannot reach the required amount and purity")
                 : L.K("workshop.sieve.noTopUp", "无需补料或没有可移余量", "No top-up needed or no transferable stock"));
         });
-        move.SetCallback(Confirm);
+        const string sourceTag = "CORP_AUTO_SIEVE_SOURCE";
+        const string amountTag = "CORP_AUTO_SIEVE_POINTS";
+        bindAutomation = machine => MachineAutomation.Register(machine, "dispense", () => WorkshopCycle.Run(machine, () =>
+        {
+            int index = machine.GetTagReadonly(sourceTag).GetInt();
+            int wanted = machine.GetTagReadonly(amountTag).GetInt();
+            if (!Ready(machine) || !LowerMachinist.StarterUnlocked(CorpState.Current) || index < 0 || index > bins.Length || wanted <= 0) return;
+            var from = index == 0 ? input : bins[index - 1];
+            var stock = PowderBox.InspectTransfer(from.childItem, receiver.childItem);
+            if (stock != null && stock.Limit >= wanted) PowderBox.Transfer(stock, wanted);
+        }), () => move.text);
+        move.SetCallback(() =>
+        {
+            var machine = owner();
+            if (!MachineAutomation.IsInstalled(machine)) { Confirm(); return; }
+            if (!Available()) return;
+            machine.ModifyTag(sourceTag, tag => tag.Enable().SetInt(sourceIndex));
+            machine.ModifyTag(amountTag, tag => tag.Enable().SetInt(amount.GetInt()));
+            MachineAutomation.Choose(machine, "dispense");
+        });
         foreach (var slot in new[] { input, receiver })
         {
             slot.onSlotAddItemEndFunc += (_, _, _) => ChangedSlot();

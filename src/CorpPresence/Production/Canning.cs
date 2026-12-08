@@ -227,8 +227,8 @@ internal static partial class Canning
 	private static GameItem BuildGrinder()
 	{
 		GameSlotInventory battery = new GameSlotInventory();
-		GameGridInventory input = new GameGridInventory(6, 4);
-		GameGridInventory output = new GameGridInventory(6, 4);
+		GameGridInventory input = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height);
+		GameGridInventory output = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height);
 		GameSlotInventory gameSlotInventory = new GameSlotInventory();
 		MachineryButton machineryButton = new MachineryButton(L.K("production.canning.buildGrinder.grind", "绞碎", "Grind"));
 		var check = new MachineryButton(L.K("production.canning.buildGrinder.checkProduction", "检查生产条件", "Check Production"));
@@ -259,7 +259,7 @@ internal static partial class Canning
 		contentWindow.openCallback += RefreshReserve;
 		RefreshReserve();
 		check.SetCallback(() => Grind(machine, battery, input, output, inspect: true));
-		machineryButton.SetCallback(() =>
+		MachineAutomation.Bind(machine, machineryButton, "grind", () =>
 		{
 			Grind(machine, battery, input, output);
 			RefreshReserve();
@@ -271,9 +271,9 @@ internal static partial class Canning
 	{
 		GameSlotInventory battery = new GameSlotInventory();
 		GameGridInventory modules = new GameGridInventory("10000010001000001110000010001000001", 7);
-		GameGridInventory mince = new GameGridInventory(4, 4);
-		GameGridInventory fruit = new GameGridInventory(4, 6);
-		GameGridInventory output = new GameGridInventory(8, 8);
+		GameGridInventory mince = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height);
+		GameGridInventory fruit = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height);
+		GameGridInventory output = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height);
 		GameSlotInventory gameSlotInventory = new GameSlotInventory();
 		GameItem machine = null;
 		MachineryRadioButton synthetic = new MachineryRadioButton(L.K("production.canning.buildCanner.synthetic", "合成档", "Synthetic"), on: true, (bool on) =>

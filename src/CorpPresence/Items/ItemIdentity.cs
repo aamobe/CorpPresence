@@ -136,6 +136,7 @@ internal static class ItemIdentity
 		Good("fish_can", "ammo_box"),
 		Good("seafood_sealer", "ammo_box"),
 		Good(RatWheelGenerator.GoodsKey, "ammo_box"),
+		new Entry(MachineAutomation.ItemId, null, "corp_med_" + MachineAutomation.Key, MachineAutomation.Key, null),
 		new Entry(ProductionWorkBay.ItemId, null, ProductionWorkBay.SpriteKey, ProductionWorkBay.GoodsKey, null),
 		new Entry(CargoWarehouse.ItemId, null, CargoWarehouse.SpriteKey, CargoWarehouse.GoodsKey, null),
 		new Entry(CargoWarehouse.MangoId, null, "corp_med_" + CargoWarehouse.MangoKey, CargoWarehouse.MangoKey, null),

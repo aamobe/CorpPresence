@@ -50,6 +50,7 @@ internal static partial class Services
 				if (IsCurrent()) RescueCrates(IsCurrent);
 				return;
 			}
+			if (CanSettle()) MachineAutomation.RunNight(day, CanSettle);
 			foreach (Company company in Companies.All)
 			{
 				if (!CanSettle()) break;

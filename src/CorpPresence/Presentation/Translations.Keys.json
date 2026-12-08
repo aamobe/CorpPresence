@@ -6840,5 +6840,29 @@
   "production.reactor.collectible": ["Можно забрать старую партию","Ancien lot à récupérer"],
   "production.reactor.legacyOvernight": ["Старая партия ожидает ночи","Ancien lot en attente de la nuit"],
   "production.reactor.loaded": ["Сырьё готово","Ingrédients prêts"],
-  "production.reactor.status": ["{0} · заряд на партию: {1}\nСиний: {2}\nБелый: {3}\nНа камеру за ночь: один блок мха и один реагент.\nПри нехватке мха или заряда приоритет у синей.","{0} · {1} de charge par lot\nCuve bleue : {2}\nCuve blanche : {3}\nPar cuve et par nuit : un bloc de mousse et un réactif.\nEn cas de manque, la cuve bleue est prioritaire."]
+  "production.reactor.status": ["{0} · заряд на партию: {1}\nСиний: {2}\nБелый: {3}\nНа камеру за ночь: один блок мха и один реагент.\nПри нехватке мха или заряда приоритет у синей.","{0} · {1} de charge par lot\nCuve bleue : {2}\nCuve blanche : {3}\nPar cuve et par nuit : un bloc de mousse et un réactif.\nEn cas de manque, la cuve bleue est prioritaire."],
+  "production.automation.name": [
+    "Комплект автоматизации",
+    "Kit d’automatisation"
+  ],
+  "production.automation.description": [
+    "Перетащите на станок с ручным запуском. На каждый станок расходуется один комплект. После установки кнопки выбирают режим для одного цикла за ночь.",
+    "Déposez le kit sur une machine à commande manuelle. Chaque machine consomme un kit. Ses boutons servent ensuite à choisir le mode à exécuter une fois par nuit."
+  ],
+  "production.automation.load": [
+    "Заполнить рабочие гнёзда",
+    "Alimenter les postes"
+  ],
+  "production.automation.reserve": [
+    "Запас сырья",
+    "Réserve de matières"
+  ],
+  "production.automation.choose": [
+    "Автоматизация · выберите режим работы",
+    "Automatisée · choisissez un mode de production"
+  ],
+  "production.automation.once": [
+    "Раз за ночь · ",
+    "Une fois par nuit · "
+  ]
 }

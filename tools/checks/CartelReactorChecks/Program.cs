@@ -2,6 +2,7 @@ using System;
 using CorpPresence;
 
 ServiceToolChecks.Run();
+AutomationChecks.Run();
 PackedFeedChecks.Run();
 
 if (FoundryPreview.Enabled)

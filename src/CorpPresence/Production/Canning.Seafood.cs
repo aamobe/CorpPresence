@@ -74,8 +74,8 @@ internal static partial class Canning
         var battery = new GameSlotInventory();
         var water = new GameSlotInventory(1, 3, false, false);
         var modules = new GameGridInventory("10000010001000001110000010001000001", 7);
-        var ingredients = new GameGridInventory(6, 4);
-        var output = new GameGridInventory(4, 2);
+        var ingredients = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height);
+        var output = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height);
         var plastic = new GameSlotInventory();
         GameItem machine = null;
         var crab = new MachineryRadioButton(L.K("production.canning.seafood.buildSeafoodSealer.crabStick", "蟹肉棒档", "Crab Stick"), true, on =>

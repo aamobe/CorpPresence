@@ -474,6 +474,7 @@ internal static partial class Goods
             set.AddRange("Perfume", Perfume.Defs);
             set.AddRange("Canning", Canning.Defs);
             set.Add("RatWheelGenerator", RatWheelGenerator.GoodsKey, RatWheelGenerator.Definition());
+            set.Add("MachineAutomation", MachineAutomation.Key, MachineAutomation.Definition());
             set.Add("ProductionWorkBay", ProductionWorkBay.GoodsKey, ProductionWorkBay.Definition());
             set.Add("CargoWarehouse", CargoWarehouse.GoodsKey, CargoWarehouse.Definition());
             set.Add("CargoWarehouse", CargoWarehouse.MangoKey, CargoWarehouse.MangoDefinition());

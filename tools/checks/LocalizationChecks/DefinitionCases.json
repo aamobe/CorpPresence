@@ -1524,8 +1524,8 @@
     "File": "Goods definition metadata",
     "Key": "items.definitions.bloodCollector.manual",
     "Method": "L.T",
-    "English": "Press Draw Blood: 2 charge by default for 1 ordinary blood bag. First daily draw causes no injury, second a minor wound, third a major wound; maximum 3. Serious wounds block drawing. All collectors share the saved daily count. A new day resets the count, not wounds.\n\nCapacity: drag metal ingots onto the machine, any purity. Level 1 costs 3 ingots; level 2 costs 6 more. Maximum 2 levels. Each level adds 2 rows to the output grid. Upgrade progress and capacity persist across saves.",
-    "Chinese": "手动按采血，默认每次耗2电，获得1袋普通血。每日第一次无伤，第二次轻伤，第三次重伤，最多3次。重伤时不能采血。次数由同一存档所有采血机共享，次日重置但不治愈伤势。\n\n扩容：将金属锭拖到机器上，纯度不限。第一级需3块，第二级再需6块，最多2级；每级为成品格增加2行。升级进度和容量随存档保存。",
+    "English": "Press Draw Blood: 2 charge by default for 1 ordinary blood bag. First daily draw causes no injury, second a minor wound, third a major wound; maximum 3. Serious wounds block drawing. All collectors share the saved daily count. A new day resets the count, not wounds.\n\nCapacity: drag metal ingots onto the machine, any purity. Level 1 costs 1 ingot; level 2 costs 2 more. Maximum 2 levels. Each level adds 2 rows to the output grid. Upgrade progress and capacity persist across saves.",
+    "Chinese": "手动按采血，默认每次耗2电，获得1袋普通血。每日第一次无伤，第二次轻伤，第三次重伤，最多3次。重伤时不能采血。次数由同一存档所有采血机共享，次日重置但不治愈伤势。\n\n扩容：将金属锭拖到机器上，纯度不限。第一级需1块，第二级再需2块，最多2级；每级为成品格增加2行。升级进度和容量随存档保存。",
     "Formatted": false,
     "Nested": false
   },
@@ -1560,8 +1560,8 @@
     "File": "Goods definition metadata",
     "Key": "items.definitions.pheromoneExtractor.manual",
     "Method": "L.T",
-    "English": "Select ordinary or blue blood. Two ordinary bags make 1 Neuroactive Extract; 1 blue bag makes 1 Pheromone Extract. Default: 1 batch per night, 8 charge per run.\n\nCapacity: drag metal ingots onto the machine, any purity. Level 1 costs 3 ingots; level 2 costs 6 more. Maximum 2 levels. Each level adds 2 rows to both input and output grids. Upgrade progress and capacity persist across saves.",
-    "Chinese": "选择普通血或蓝血。2袋普通血袋制成1份神经活性提取物；1袋蓝血制成1份费洛蒙提取物。默认每晚1批，耗8电。\n\n扩容：将金属锭拖到机器上，纯度不限。第一级需3块，第二级再需6块，最多2级；每级为原料格和成品格增加2行。升级进度和容量随存档保存。",
+    "English": "Select ordinary or blue blood. Two ordinary bags make 1 Neuroactive Extract; 1 blue bag makes 1 Pheromone Extract. Default: 1 batch per night, 8 charge per run.\n\nCapacity: drag metal ingots onto the machine, any purity. Level 1 costs 1 ingot; level 2 costs 2 more. Maximum 2 levels. Each level adds 2 rows to both input and output grids. Upgrade progress and capacity persist across saves.",
+    "Chinese": "选择普通血或蓝血。2袋普通血袋制成1份神经活性提取物；1袋蓝血制成1份费洛蒙提取物。默认每晚1批，耗8电。\n\n扩容：将金属锭拖到机器上，纯度不限。第一级需1块，第二级再需2块，最多2级；每级为原料格和成品格增加2行。升级进度和容量随存档保存。",
     "Formatted": false,
     "Nested": false
   },
@@ -1632,8 +1632,8 @@
     "File": "Goods definition metadata",
     "Key": "items.definitions.perfumeSynthesizer.manual",
     "Method": "L.T",
-    "English": "Select a recipe and load both materials. Base recipes: one Neuroactive Extract + 3 base oil materials makes Neuroactive Perfume; 1 Pheromone Extract + 2 base oil materials makes Pheromone Perfume. Default: 1 bottle per night, 6 charge per run.\n\nCapacity: drag metal ingots onto the machine, any purity. Level 1 costs 3 ingots; level 2 costs 6 more. Maximum 2 levels. Each level adds 2 rows to both input and output grids. Upgrade progress and capacity persist across saves.",
-    "Chinese": "选择配方，将两种材料放入原料槽。基础配方：普通提取物1份+基底油材料3份→神经活性香水；蓝血提取物1份+基底油材料2份→费洛蒙香水。默认每晚1瓶，耗6电。\n\n扩容：将金属锭拖到机器上，纯度不限。第一级需3块，第二级再需6块，最多2级；每级为原料格和成品格增加2行。升级进度和容量随存档保存。",
+    "English": "Select a recipe and load both materials. Base recipes: one Neuroactive Extract + 3 base oil materials makes Neuroactive Perfume; 1 Pheromone Extract + 2 base oil materials makes Pheromone Perfume. Default: 1 bottle per night, 6 charge per run.\n\nCapacity: drag metal ingots onto the machine, any purity. Level 1 costs 1 ingot; level 2 costs 2 more. Maximum 2 levels. Each level adds 2 rows to both input and output grids. Upgrade progress and capacity persist across saves.",
+    "Chinese": "选择配方，将两种材料放入原料槽。基础配方：普通提取物1份+基底油材料3份→神经活性香水；蓝血提取物1份+基底油材料2份→费洛蒙香水。默认每晚1瓶，耗6电。\n\n扩容：将金属锭拖到机器上，纯度不限。第一级需1块，第二级再需2块，最多2级；每级为原料格和成品格增加2行。升级进度和容量随存档保存。",
     "Formatted": false,
     "Nested": false
   },
@@ -1668,8 +1668,8 @@
     "File": "Goods definition metadata",
     "Key": "items.definitions.baseOilExtractor.manual",
     "Method": "L.T",
-    "English": "Load a liquid containing base oil. By default each batch removes 10 mL of that component to make 1 base oil material. No purity check; water, alcohol and impurities remain in the container. Default: 2 portions per night, 12 charge per run.\n\nBlend flowers with vanilla equipment, add alcohol and extract at 50 C or above. A flower contains 2 mL released oil and 16 mL mash, which yields up to 8 mL more oil; throughput and solvent-shortage losses follow coffee. Load the oil-containing mixture into this machine. No filtering, evaporation or purity threshold is required. It removes only base oil: by default 10 mL becomes 1 material; all other components stay unchanged. Oil below the current required amount remains for later processing.\n\nCapacity: drag metal ingots onto the machine, any purity. Level 1 costs 3 ingots; level 2 costs 6 more. Maximum 2 levels. Each level adds 2 rows to the output grid. Upgrade progress and capacity persist across saves.",
-    "Chinese": "放入含基底油成分的液体。默认每次扣除10mL基底油成分，产出1份香水基底油材料；不检查纯度，水、酒精和杂质原样留在容器中。默认每晚2份，耗12电。\n\n花材先用原版搅拌机打浆，加入酒精，在至少50℃下温浸。每份花材含已释放基底油2mL、花浆16mL，花浆理想再释放8mL油；提取速度和溶剂不足的损失参照咖啡。将含油混合液装入本机即可，不需要过滤、蒸发或达到指定纯度。本机只扣除基底油成分，默认每10mL转成1份材料，所有其他成分原样保留。不足当前用量的油留在瓶中，补足后可继续加工。\n\n扩容：将金属锭拖到机器上，纯度不限。第一级需3块，第二级再需6块，最多2级；每级为成品格增加2行。升级进度和容量随存档保存。",
+    "English": "Load a liquid containing base oil. By default each batch removes 10 mL of that component to make 1 base oil material. No purity check; water, alcohol and impurities remain in the container. Default: 2 portions per night, 12 charge per run.\n\nBlend flowers with vanilla equipment, add alcohol and extract at 50 C or above. A flower contains 2 mL released oil and 16 mL mash, which yields up to 8 mL more oil; throughput and solvent-shortage losses follow coffee. Load the oil-containing mixture into this machine. No filtering, evaporation or purity threshold is required. It removes only base oil: by default 10 mL becomes 1 material; all other components stay unchanged. Oil below the current required amount remains for later processing.\n\nCapacity: drag metal ingots onto the machine, any purity. Level 1 costs 1 ingot; level 2 costs 2 more. Maximum 2 levels. Each level adds 2 rows to the output grid. Upgrade progress and capacity persist across saves.",
+    "Chinese": "放入含基底油成分的液体。默认每次扣除10mL基底油成分，产出1份香水基底油材料；不检查纯度，水、酒精和杂质原样留在容器中。默认每晚2份，耗12电。\n\n花材先用原版搅拌机打浆，加入酒精，在至少50℃下温浸。每份花材含已释放基底油2mL、花浆16mL，花浆理想再释放8mL油；提取速度和溶剂不足的损失参照咖啡。将含油混合液装入本机即可，不需要过滤、蒸发或达到指定纯度。本机只扣除基底油成分，默认每10mL转成1份材料，所有其他成分原样保留。不足当前用量的油留在瓶中，补足后可继续加工。\n\n扩容：将金属锭拖到机器上，纯度不限。第一级需1块，第二级再需2块，最多2级；每级为成品格增加2行。升级进度和容量随存档保存。",
     "Formatted": false,
     "Nested": false
   },

@@ -84,8 +84,8 @@ internal static partial class Perfume
         if (kind == 3) d.Manual = (desc, descEn);
         string capacityZh = kind is 0 or 3 ? "成品格" : "原料格和成品格";
         string capacityEn = kind is 0 or 3 ? "the output grid" : "both input and output grids";
-        d.Manual = (d.Manual.Zh + $"\n\n扩容：将金属锭拖到机器上，纯度不限。第一级需3块，第二级再需6块，最多2级；每级为{capacityZh}增加2行。升级进度和容量随存档保存。",
-            d.Manual.En + $"\n\nCapacity: drag metal ingots onto the machine, any purity. Level 1 costs 3 ingots; level 2 costs 6 more. Maximum 2 levels. Each level adds 2 rows to {capacityEn}. Upgrade progress and capacity persist across saves.");
+        d.Manual = (d.Manual.Zh + $"\n\n扩容：将金属锭拖到机器上，纯度不限。第一级需1块，第二级再需2块，最多2级；每级为{capacityZh}增加2行。升级进度和容量随存档保存。",
+            d.Manual.En + $"\n\nCapacity: drag metal ingots onto the machine, any purity. Level 1 costs 1 ingot; level 2 costs 2 more. Maximum 2 levels. Each level adds 2 rows to {capacityEn}. Upgrade progress and capacity persist across saves.");
         return d;
     }
 

@@ -370,7 +370,7 @@ internal static class FoldedFactory
             IsMachine(item, MineralCrusher.Key) || IsMachine(item, MineralCrusher.FeederKey) };
         var sieve = new GameSlotInventory(3, 3) { mayInventoryAddItemFunc = (item, _) => IsMachine(item, PowderSieve.Key) };
         var furnace = new GameSlotInventory(3, 3) { mayInventoryAddItemFunc = (item, _) => IsMachine(item, SinteringStation.Key) };
-        var pickup = new GameGridInventory(9, 6) { mayInventoryAddItemFunc = (_, _) => false };
+        var pickup = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height) { mayInventoryAddItemFunc = (_, _) => false };
         var summary = new MachineryText(uppercase: false);
         var priority = new MachineryButton();
         var reserve = new MachineryButton();

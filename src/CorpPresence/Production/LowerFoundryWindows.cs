@@ -82,7 +82,7 @@ internal static class LowerFoundryWindows
         window.openCallback += Refresh;
         return machine;
 
-        void Wire(MachineryButton button, string product) => button.SetCallback(() => WorkshopCycle.Run(machine, () =>
+        void Wire(MachineryButton button, string product) => MachineAutomation.Bind(machine, button, product, () => WorkshopCycle.Run(machine, () =>
         {
             if (!Ready) return;
             var kind = Selected();
@@ -220,9 +220,9 @@ internal static class LowerFoundryWindows
             IndustrialWorkbench.Craft(key, sources, null, output, fixture);
             refresh();
         });
-        split.SetCallback(() => Form(RodMaterial.ShortRod));
-        part.SetCallback(() => Form(RodMaterial.FeedShaft));
-        cut.SetCallback(() => WorkshopCycle.Run(machine, () =>
+        MachineAutomation.Bind(machine, split, "split", () => Form(RodMaterial.ShortRod));
+        MachineAutomation.Bind(machine, part, "shaft", () => Form(RodMaterial.FeedShaft));
+        MachineAutomation.Bind(machine, cut, "cut", () => WorkshopCycle.Run(machine, () =>
         {
             if (!Ready) return;
             Report(LowerFoundry.Cut(input, mount, output));
@@ -243,7 +243,17 @@ internal static class LowerFoundryWindows
             recipeIndex = (recipeIndex + 1) % LowerFoundry.MiddleRecipes.Length;
             refresh();
         });
-        run.SetCallback(() => { if (controls.selected == 1 && MiddleReady()) Form(CurrentRecipe()); });
+        void RestoreMode(string mode)
+        {
+            int upper = Array.IndexOf(LowerFoundry.UpperRecipes, mode);
+            int middle = Array.IndexOf(LowerFoundry.MiddleRecipes, mode);
+            if (upper >= 0) { upperIndex = upper; controls.Select(2); }
+            else if (middle >= 0) { recipeIndex = middle; controls.Select(1); }
+            refresh();
+        }
+        foreach (string recipe in LowerFoundry.MiddleRecipes)
+            MachineAutomation.Register(machine, recipe, () => { if (MiddleReady()) Form(recipe); }, () => RecipeLabel(recipe), () => RestoreMode(recipe));
+        run.SetCallback(() => { if (controls.selected == 1 && MiddleReady()) MachineAutomation.Choose(machine, CurrentRecipe()); });
         upperNext.SetCallback(() =>
         {
             if (controls.selected != 2 || !Ready || !UpperReady()) return;
@@ -257,7 +267,9 @@ internal static class LowerFoundryWindows
                 break;
             }
         });
-        upperRun.SetCallback(() => { if (controls.selected == 2 && UpperReady()) Form(UpperRecipe()); });
+        foreach (string recipe in LowerFoundry.UpperRecipes)
+            MachineAutomation.Register(machine, recipe, () => { if (UpperReady()) Form(recipe); }, () => RecipeLabel(recipe), () => RestoreMode(recipe));
+        upperRun.SetCallback(() => { if (controls.selected == 2 && UpperReady()) MachineAutomation.Choose(machine, UpperRecipe()); });
         Watch(input, refresh);
         Watch(mount, refresh);
         Watch(fixture, refresh);
@@ -266,17 +278,28 @@ internal static class LowerFoundryWindows
         Watch(drive, refresh);
         Watch(core, refresh);
         Watch(output, refresh);
+        machine.onLoaded += _ => RestoreMode(MachineAutomation.SelectedKey(machine));
         controls.onChanged += _ => refresh();
         window.openCallback += () => { MachineService.OpenWindow(machine); refresh(); };
         window.closeCallback += () => MachineService.Close(machine);
         return machine;
     }
 
+    private static string RecipeLabel(string recipe) => recipe switch
+    {
+        LowerFoundry.FrameForm => Goods.NameOf(IndustrialGoods.Frame),
+        LowerFoundry.ContactForm => Goods.NameOf(IndustrialGoods.Contact),
+        RodCladding.Thick => L.T("厚外套复合棒", "Thick-jacket composite rod"),
+        InsertRefacing.Key => L.T("刃件换套", "Reface sizing insert"),
+        SleeveOiling.Recipe => L.T("给料轴套润滑", "Oil feed sleeve"),
+        _ => Goods.NameOf(recipe)
+    };
+
     private static GameSlotInventory Feed() => new(3, 3)
     {
         mayInventoryAddItemFunc = (item, _) => Ready && LowerFoundry.AcceptStock(item)
     };
-    private static GameGridInventory Output() => new(6, 4) { mayInventoryAddItemFunc = (_, _) => false };
+    private static GameGridInventory Output() => new(ProductionTraySize.Width, ProductionTraySize.Height) { mayInventoryAddItemFunc = (_, _) => false };
 
     private static string ShaftForecast(RodCondition[] segments)
     {

@@ -59,6 +59,7 @@ internal sealed class PlayerStore
     private int _cash;
     internal int? PayoutLimit;
     internal int? DebitLimit;
+    internal List<GameItem> FindAllItem() => EmporiumEntry.Instance.frontInvinvElement.childItems.ToList();
     internal int GetCash() => _cash;
     internal void ModCash(int amount, bool playSound)
     {

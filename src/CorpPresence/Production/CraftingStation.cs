@@ -74,7 +74,7 @@ internal static class CraftingStation
             && AlcoholPreparationStation.IsWaterContainer(item) };
         bool coverOpen = false;
         var fixture = MachineService.PrecisionFixture(() => coverOpen);
-        var output = new GameGridInventory(6, 4) { mayInventoryAddItemFunc = (_, _) => false };
+        var output = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height) { mayInventoryAddItemFunc = (_, _) => false };
         var assemble = new MachineryButton(L.K("production.crafting.assemble", "装配", "Assemble"));
         var choose = new MachineryButton(L.K("workshop.mill.workRecipe", "切换已学工艺", "Change learned recipe"));
         var closeCover = new MachineryButton(L.T("合上检修盖", "Close cover"));
@@ -214,7 +214,7 @@ internal static class CraftingStation
             string[] cycle = IndustrialWorkbench.CycleFor(recipe);
             SelectRecipe(cycle, Array.IndexOf(cycle, recipe));
         }));
-        assemble.SetCallback(() => HookGuard.Run("工艺台装配", () =>
+        MachineAutomation.Bind(machine, assemble, "assemble", () => HookGuard.Run("工艺台装配", () =>
         {
             string recipe = MillRecipe();
             if (IndustrialWorkbench.Learned(recipe))

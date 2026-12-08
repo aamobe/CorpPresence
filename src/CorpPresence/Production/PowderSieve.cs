@@ -92,7 +92,7 @@ internal static partial class PowderSieve
             MachineryStack.Horizontal(displays[0], displays[1], displays[2]),
             MachineryStack.Horizontal(displays[3], displays[4], displays[5])));
         Action refreshMix = null;
-        var mixing = MixingPanel(() => machine, input, bins, receiver, Refresh, out var updateMix);
+        var mixing = MixingPanel(() => machine, input, bins, receiver, Refresh, out var updateMix, out var bindAutomation);
         refreshMix = updateMix;
         tabs.AddTab(L.K("workshop.sieve.mix", "配料", "Blend"), mixing);
         tabs.onChanged += _ => refreshMix();
@@ -106,6 +106,7 @@ internal static partial class PowderSieve
             MachineHelper.Panel(L.T("内置粉盒", "Internal powder boxes"), tabs, "bins"),
             coilPanel, screenPanel, guidePanel);
         machine = ItemDirectory.CreateEmptyItem().SetContentWindow(window);
+        bindAutomation(machine);
         MachineService.Register(machine, () => machine.identifier == "corp_presence_" + Key && MachineService.Handbook,
             visible =>
             {

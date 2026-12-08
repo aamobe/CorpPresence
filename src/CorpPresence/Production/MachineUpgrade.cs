@@ -26,7 +26,7 @@ internal static class MachineUpgrade
 
 	private const string PowerPaid = "CORP_UPG_PWR_PAID_INT";
 
-	private static readonly int[] CapCost = new int[2] { 3, 6 };
+	private static readonly int[] CapCost = { 1, 2 };
 
 	private const int PowerCost = 3;
 
@@ -93,7 +93,16 @@ internal static class MachineUpgrade
 		{
 			if (Rigs.TryGetValue(machine, out var value))
 			{
-				int num = Level(machine, "CORP_UPG_CAP_INT") * value.RowsPerLevel;
+				int level = Math.Clamp(Level(machine, CapLevel), 0, CapCost.Length);
+				int paid = Math.Max(0, Level(machine, CapPaid));
+				if (level < CapCost.Length && paid >= CapCost[level])
+				{
+					while (level < CapCost.Length && paid >= CapCost[level]) paid -= CapCost[level++];
+					machine.ModifyTag(CapLevel, tag => tag.Enable().SetInt(level), skipValidate: true);
+					machine.ModifyTag(CapPaid, tag => tag.Enable().SetInt(level == CapCost.Length ? 0 : paid), skipValidate: true);
+					machine.SyncModifiedState();
+				}
+				int num = level * value.RowsPerLevel;
 				(GameGridInventory, int, int)[] grids = value.Grids;
 				for (int i = 0; i < grids.Length; i++)
 				{
@@ -138,7 +147,7 @@ internal static class MachineUpgrade
 			if (Ours(s, t))
 			{
 				if (kind == Ingot && t.identifier == ProductionWorkBay.ItemId) ProductionWorkBay.Upgrade(s, t);
-				else Apply(s, t, kind);
+				else WorkshopCycle.Run(t, () => { if (Ours(s, t)) Apply(s, t, kind); });
 			}
 			else
 			{
@@ -169,7 +178,11 @@ internal static class MachineUpgrade
 			int num = (flag ? CapCost[level] : 3);
 			int paid = Level(machine, text2) + 1;
 			machine.unitValue += material.unitValue;
-			StartingPerkContent.ConsumeUpgradeMaterial(material);
+			if (flag && material.unitCount > 1)
+			{
+				if (!StartingPerk.IsTinkerer() || !RNG.Roll(20)) material.SetUnitCount(material.unitCount - 1);
+			}
+			else StartingPerkContent.ConsumeUpgradeMaterial(material);
 			string name = machine.name;
 			if (paid >= num)
 			{
@@ -181,6 +194,7 @@ internal static class MachineUpgrade
 				});
 				if (flag)
 				{
+					machine.ModifyTag(CapPaid, tag => tag.Enable().SetInt(0), skipValidate: true);
 					Resize(machine);
 				}
 				try

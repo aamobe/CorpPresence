@@ -52,7 +52,7 @@ internal static class CartelReactor
     private static bool Matches(GameItem item, string id) =>
         item != null && item.identifier == id && item.unitCount > 0 && GeneralHelper.IsItemOwned(item);
 
-    private static GameGridInventory Feed(string id) => new(9, 6)
+    private static GameGridInventory Feed(string id) => new(ProductionTraySize.Width, ProductionTraySize.Height)
     {
         mayInventoryAddItemFunc = (item, _) => Matches(item, id)
     };
@@ -78,8 +78,8 @@ internal static class CartelReactor
         var moss = Feed(SleepMoss.BlockId);
         var resin = Feed(Id(Resin));
         var salt = Feed(Id(Salt));
-        var blueOutput = Output(9, 6);
-        var whiteOutput = Output(9, 6);
+        var blueOutput = Output(ProductionTraySize.Width, ProductionTraySize.Height);
+        var whiteOutput = Output(ProductionTraySize.Width, ProductionTraySize.Height);
         var refine = Output(3);
         var products = Output(2);
         var collect = new MachineryButton(L.K("production.reactor.collect", "取回旧批次", "Collect old batch"));

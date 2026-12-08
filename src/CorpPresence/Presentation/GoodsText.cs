@@ -84,6 +84,7 @@ internal static class GoodsText
         ["production_work_bay"] = new Keys("production.workBay.item.name", null, "production.workBay.item.description", null, null),
         [CargoWarehouse.GoodsKey] = new Keys("production.cargoWarehouse.item.name", null, "production.cargoWarehouse.item.description", null, null),
         [CargoWarehouse.ModuleKey] = new Keys("production.cargoWarehouse.module.name", null, "production.cargoWarehouse.module.description", null, null),
+        ["automation_retrofit"] = new Keys("production.automation.name", null, "production.automation.description", null, null),
         [CargoWarehouse.ControllerKey] = new Keys("production.cargoWarehouse.controller.name", null, "production.cargoWarehouse.controller.description", null, null),
         ["rat_wheel_generator"] = new Keys("items.definitions.ratWheelGenerator.name", "items.definitions.ratWheelGenerator.flavor", "items.definitions.ratWheelGenerator.description", null, null),
         ["rebel_token"] = new Keys("items.definitions.resistanceWaypointToken.name", "items.definitions.resistanceWaypointToken.flavor", "items.definitions.resistanceWaypointToken.description", null, null),

@@ -50,7 +50,7 @@ internal static partial class SinteringStation
         var inputs = new GameSlotInventory[BoxSlots];
         for (int i = 0; i < inputs.Length; i++)
             inputs[i] = new GameSlotInventory(3, 3) { mayInventoryAddItemFunc = (item, _) => PowderBox.IsOwnedBox(item) };
-        var output = new GameGridInventory(9, 6) { mayInventoryAddItemFunc = (_, _) => false };
+        var output = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height) { mayInventoryAddItemFunc = (_, _) => false };
         var modules = MineralModuleBay.Create();
         var coil = new GameSlotInventory(2, 2) { mayInventoryAddItemFunc = (item, _) => MachineService.Handbook
             && MachineService.IsStockPart(item, RodMaterial.IndustrialCoil) };

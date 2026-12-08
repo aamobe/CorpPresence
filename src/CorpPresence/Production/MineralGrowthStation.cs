@@ -63,7 +63,7 @@ internal static partial class MineralGrowthStation
         {
             mayInventoryAddItemFunc = (item, _) => MineralGrowthBatch.Find(Goods.IdOf(item)) != null
         };
-        var output = new GameGridInventory(9, 6) { mayInventoryAddItemFunc = (_, _) => false };
+        var output = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height) { mayInventoryAddItemFunc = (_, _) => false };
         var modules = MineralModuleBay.Create();
         var coil = new GameSlotInventory(2, 2) { mayInventoryAddItemFunc = (item, _) => MachineService.Handbook
             && MachineService.IsStockPart(item, RodMaterial.IndustrialCoil) };

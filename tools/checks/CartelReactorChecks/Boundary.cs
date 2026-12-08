@@ -1,3 +1,4 @@
+global using MachineryPanel = CorpPresence.Panel;
 namespace CorpPresence.UI { internal class Placeholder { } }
 namespace CorpPresence
 {
@@ -53,6 +54,7 @@ namespace CorpPresence
         internal Func<GameItem, GameItem, bool> mayStackItemFunc;
         internal Func<GameItem, GameItem, bool> mayThisTargetItemFunc, canThisTargetItemFunc;
         internal Action<GameItem, GameItem> onThisTargetItemFunc;
+        internal Func<GameItem, GameInventory, SlotMarker, bool> maySelectSlotItemFunc, canSelectSlotItemFunc;
         internal Func<GameItem, GameInventory, object, int> maxSlotAmountItemFunc;
         internal Action<GameItem, GameInventory, SlotMarker> onSlotRemoveItemFunc;
         internal Action<GameItem, GameInventory, object> onCycleEndSlotItemFunc;
@@ -131,6 +133,8 @@ namespace CorpPresence
     internal enum WindowStyle { Machinery }
     internal class Panel
     {
+        internal string role => Key;
+        internal bool isHidden => Hidden;
         internal string Key;
         internal GameInventory Inventory;
         internal object Content;
@@ -140,7 +144,9 @@ namespace CorpPresence
     }
     internal class MachineryPanelRow
     {
-        private readonly Panel[] _panels;
+        private Panel[] _panels;
+        internal IReadOnlyList<Panel> Panels => _panels;
+        internal void Add(Panel panel) => _panels = _panels.Append(panel).ToArray();
         internal string[] PanelKeys => _panels.Select(panel => panel.Key).ToArray();
         internal MachineryPanelRow(params Panel[] panels){_panels=panels;}
         internal MachineryPanelRow SetColumns(int n)=>this;
@@ -148,7 +154,7 @@ namespace CorpPresence
         internal Panel GetPanel(string id)=>_panels.First(p=>p.Key==id);
     }
     internal class MachineryText { internal MachineryText(bool uppercase){} internal string Text; internal void SetText(string s){Text=s;} }
-    internal class MachineryButton { internal MachineryButton(string s=""){} internal string Text; internal void SetText(string s){Text=s;} internal Action Click; internal MachineryButton SetCallback(Action a){Click=a;return this;} }
+    internal class MachineryButton { internal MachineryButton(string s=""){Text=s;} internal string Text; internal string text => Text; internal void SetText(string s){Text=s;} internal Action Click; internal MachineryButton SetCallback(Action a){Click=a;return this;} }
     internal sealed class MachineryStack
     {
         internal object[] Items;
@@ -265,7 +271,9 @@ namespace CorpPresence
         internal static void OnLiquidChanged(GameItem i,bool b){if(FailRedraw)throw new InvalidOperationException("water redraw");}
     }
     internal static class CartelChemistry {internal static void Initialize(GameItem i,string art){}}
-    internal static class GeneralHelper {internal static bool IsItemOwned(GameItem i)=>i?.Owned==true;internal static void SetItemOwned(GameItem i)=>i.Owned=true;}
+    internal static class AudioHelper { internal static void InitSolidMetal(GameItem item) {} }
+    internal static class CargoWarehouse { internal const string ControllerKey = "cargo_sort_controller"; }
+    internal static class GeneralHelper {internal static bool IsItemOwned(GameItem a,GameItem b) => IsItemOwned(a) && IsItemOwned(b);internal static bool IsItemOwned(GameItem i)=>i?.Owned==true;internal static void SetItemOwned(GameItem i)=>i.Owned=true;}
     internal static class SleepMoss {internal const string BlockId="corp_presence_sleep_moss_block";}
     internal static class L
     {
