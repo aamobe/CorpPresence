@@ -533,7 +533,7 @@ internal static partial class Envoy
 			});
 		case "repay":
 			if (s.Aid != "repay5" && s.Aid != "plan6") return null;
-			return Talk(kind, name, Sprite, new string[1] { L.K("malice.envoy.create.thisWeekS", $"这周的 {Installment}₵。", (System.FormattableString)$"This week's {Installment}₵.") }, L.K("malice.envoy.create.installmentSLeft", $"还剩 {s.RepayLeft} 期。", (System.FormattableString)$"{s.RepayLeft} installment(s) left."), new (string, string, Action)[2]
+			return Talk(kind, name, Sprite, new string[1] { L.K("malice.envoy.create.thisWeekS", $"这周的 {Installment}₵。", (System.FormattableString)$"This week's {Installment}₵.") }, L.K("malice.envoy.create.installmentSLeft", $"还剩 {s.RepayLeft} 期。", (System.FormattableString)$"Payments remaining: {s.RepayLeft}."), new (string, string, Action)[2]
 			{
 				Opt(L.K("malice.envoy.create.hereS", $"给你 {Installment}₵。", (System.FormattableString)$"Here's {Installment}₵."), L.K("malice.envoy.create.pleasure", "合作愉快。", "A pleasure."), PayInstallment),
 				Opt(L.K("malice.envoy.create.iCanTPayThis", "这周拿不出来。", "I can't pay this week."), L.K("malice.envoy.create.iLlNoteThatAccurately", "我会如实记下的。", "I'll note that accurately."), MissInstallment)
@@ -1097,7 +1097,7 @@ internal static partial class Envoy
 		string title = L.K("malice.envoy.mentorCall.mentor", "导师", "The Mentor");
 		Dialogue dialogue = new Dialogue().SetText(title, L.K("malice.envoy.mentorCall.areContentBeCorporationsGatekeeper", "你甘心做巨企的看门人吗？", "Are you content to be the corporations' gatekeeper?"));
 		Dialogue dialogue2 = new Dialogue().SetText("PLAYER", L.K("malice.envoy.mentorCall.courseGladly", "当然，我很愿意。", "Of course. Gladly."));
-		Dialogue dialogue3 = new Dialogue().SetText("PLAYER", L.K("malice.envoy.mentorCall.silence", "（沉默）", "(silence)"));
+		Dialogue dialogue3 = new Dialogue().SetText("PLAYER", L.K("malice.envoy.mentorCall.silence", "……", "…"));
 		dialogue2.NextDialogue().SetText(title, L.K("malice.envoy.mentorCall.soBe", "……那就这样吧。", "...So be it.")).SetEndAction(Phone.GuardCall(c, () =>
 		{
 			s.Ch4 = "willing";
@@ -1121,7 +1121,7 @@ internal static partial class Envoy
 			}
 		}));
 		dialogue.AddChoice(Compat.ChoiceIcon(), L.K("malice.envoy.mentorCall.iAm", "我愿意。", "I am."), "", dialogue2);
-		dialogue.AddChoice(Compat.ChoiceIcon(), L.K("malice.envoy.mentorCall.silence", "（沉默）", "(silence)"), "", dialogue3);
+		dialogue.AddChoice(Compat.ChoiceIcon(), L.K("malice.envoy.mentorCall.silence", "……", "…"), "", dialogue3);
 		return dialogue;
 	}
 
@@ -1194,8 +1194,8 @@ internal static partial class Envoy
 	{
 		StoreClient storeClient = Talk("greet", L.K("malice.envoy.debugGreet.zacchaeus", "撒该", "Zacchaeus"), Sprite, new string[2]
 		{
-			L.K("malice.envoy.debugGreet.testJustPassingBySee", "（测试）只是路过，看看您的店。", "(Test) Just passing by to see your shop."),
-			L.K("malice.envoy.debugGreet.testBusinessBooming", "（测试）生意兴隆。", "(Test) Business is booming.")
+			L.K("malice.envoy.debugGreet.testJustPassingBySee", "只是路过，看看您的店。", "Just passing by to see your shop."),
+			L.K("malice.envoy.debugGreet.testBusinessBooming", "生意兴隆。", "Business is booming.")
 		}, null, null, null);
 		if (storeClient == null)
 		{

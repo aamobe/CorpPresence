@@ -27,6 +27,13 @@ foreach (var (locale, index) in new[] { ("en", -1), ("ru", 0), ("fr", 1) }) {
         string expected = entry.Value;
         if (index >= 0 && builtIn.TryGetValue(entry.Key, out var row) && row?.Length > index && !string.IsNullOrEmpty(row[index])) expected = row[index];
         if (!actual.TryGetValue(entry.Key, out var value) || value != expected) throw new Exception("CSV round-trip mismatch: " + locale + "/" + entry.Key);
+        if (entry.Key.StartsWith("characters.", StringComparison.Ordinal)
+            || entry.Key.StartsWith("companies.courier.farewell.", StringComparison.Ordinal)
+            || entry.Key.StartsWith("companies.companyVisitors.", StringComparison.Ordinal)
+            || entry.Key.StartsWith("malice.envoy.mentorCall.", StringComparison.Ordinal)) {
+            if (string.IsNullOrWhiteSpace(value) || value.Contains('（') || value.Contains('('))
+                throw new Exception("Blank line or parenthetical in dialogue: " + locale + "/" + entry.Key);
+        }
     }
     Console.WriteLine($"PASS {locale}: {actual.Count} entries exactly match existing text through the installed game's CSV value parser");
 }

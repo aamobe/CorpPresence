@@ -16,13 +16,13 @@ void Equal<T>(T expected, T actual)
 }
 OfficialTranslationChecks.Run(Check);
 void Locale(string locale) { LocHelper.Locale = locale; UnityEngine.Time.frameCount++; }
-Check("dialogue omits selected decorative actions while preserving standalone and essential beats", () => {
+Check("dialogue-only choices and farewells keep visible text in every language", () => {
     foreach (var locale in new[] { "zh", "en", "ru", "fr" }) {
         Locale(locale);
-        Equal("原有台词 {0}", DialogueText.WithAction("action", "原有台词 {0}", false));
-        string prefix = locale == "zh" ? "<i>（action）</i>" : "<i>(action)</i> ";
-        Equal(prefix + "原有台词", DialogueText.WithAction("action", "原有台词"));
-        Equal(prefix, DialogueText.WithAction("action", "", false));
+        Equal(locale == "zh" ? "……" : "…", L.K("malice.envoy.mentorCall.silence", "……", "…"));
+        string farewell = L.K("characters.mentor.nod.nods", "回见。", "See you around.");
+        if (string.IsNullOrWhiteSpace(farewell) || farewell.IndexOfAny(new[] { '(', '（', '<' }) >= 0)
+            throw new Exception("Invalid mentor farewell: " + farewell);
     }
 });
 Check("official CSV lookup overrides built-in text and menus without mod file IO", () => {

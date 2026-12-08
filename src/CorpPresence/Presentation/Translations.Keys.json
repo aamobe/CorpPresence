@@ -2044,8 +2044,8 @@
     "Des produits pastel. Ça vous intéresse ?"
   ],
   "companies.companyVisitors.pastelSeller.iNodsIILl": [
-    "<i>(кивает)</i>Я ещё зайду.",
-    "<i>(hoche la tête)</i>Je repasserai."
+    "Я ещё зайду.",
+    "Je repasserai."
   ],
   "companies.companyVisitors.labBuyer.solanaBuyer": [
     "Закупщик «Соланы»",
@@ -2060,8 +2060,8 @@
     "Bon d’achat du laboratoire. Posez les articles sur le comptoir."
   ],
   "companies.companyVisitors.labBuyer.iTicksListIThat": [
-    "<i>(ставит галочку в списке)</i>Всё на месте.",
-    "<i>(coche la liste)</i>Tout y est."
+    "Всё на месте.",
+    "Tout y est."
   ],
   "companies.companyVisitors.labBuyer.gotIfThereSMore": [
     "Принято. Если есть ещё что-то из списка, кладите сюда.",
@@ -2601,32 +2601,20 @@
     "Chaque fois que la Sécurité distribue des rations, c’est nous qui décrochons le plus de commandes. L’usine est à deux doigts d’exploser."
   ],
   "characters.doreen.chapter.doreenISetsDownCan": [
-    "Дорин. <i>(ставит на прилавок банку «Торфа»)</i>",
-    "Doreen. <i>(pose une boîte de Tourbe)</i>"
+    "Дорин.",
+    "Doreen."
   ],
   "characters.doreen.chapter.iMDavreFoodS": [
     "Я представитель «Давре» по поставкам в Нижние уровни. Продукты «Давре»: дёшево и сытно.",
     "Je représente Davre dans les Niveaux inférieurs. Davre, c’est bon marché et ça cale."
   ],
-  "characters.doreen.chapter.glancesWaterJug": [
-    "смотрит на вашу канистру с водой",
-    "jette un coup d’œil à votre bidon d’eau"
-  ],
   "characters.doreen.chapter.usingHydraTechPurifierISee": [
     "Вижу, у вас очиститель HydraTech. Не выбрасывайте, когда износится. Я его выкуплю.",
     "Vous avez un purificateur HydraTech, à ce que je vois. Quand il sera usé, gardez-le. Je vous le rachèterai."
   ],
-  "characters.doreen.chapter.pressesBusinessCardOntoCounter": [
-    "прижимает визитку к прилавку",
-    "plaque une carte de visite sur le comptoir"
-  ],
   "characters.doreen.chapter.weReBuyingHydraTechPurifiers": [
     "Мы оптом скупаем очистители HydraTech. Новые и подержанные.",
     "Nous rachetons les purificateurs HydraTech en gros. Neufs ou d’occasion."
-  ],
-  "characters.doreen.chapter.pauses": [
-    "делает паузу",
-    "marque une pause"
   ],
   "characters.doreen.chapter.rDWantsTakeThem": [
     "В отделе разработок хотят их разобрать.",
@@ -2640,17 +2628,9 @@
     "Только очистители HydraTech.",
     "Uniquement les purificateurs HydraTech."
   ],
-  "characters.doreen.chapter.setsDownPurifier": [
-    "ставит очиститель на прилавок",
-    "pose un purificateur"
-  ],
   "characters.doreen.chapter.heardStartedSellingWater": [
     "Слышала, вы начали продавать воду?",
     "On m’a dit que vous vendiez de l’eau ?"
-  ],
-  "characters.doreen.chapter.patsPurifier": [
-    "похлопывает по очистителю",
-    "tapote le purificateur"
   ],
   "characters.doreen.chapter.thisLeviathanDavreProduct": [
     "Это «Левиафан». Изделие «Давре».",
@@ -2668,10 +2648,6 @@
     "По одному в неделю. Заказать можно по телефону.",
     "Un par semaine. Un coup de fil suffit pour commander."
   ],
-  "characters.doreen.chapter.quietly": [
-    "тихо",
-    "à voix basse"
-  ],
   "characters.doreen.chapter.howMuchWaterThereDoesn": [
     "Дело в том, кто контролирует очистку воды. Её количество мало что решает.",
     "Ce qui compte, c’est de savoir qui contrôle la purification. La quantité d’eau disponible, c’est secondaire."
@@ -2679,10 +2655,6 @@
   "characters.doreen.canningDeal.davreExpandingProduction": [
     "«Давре» расширяет производство.",
     "Davre augmente sa production."
-  ],
-  "characters.doreen.canningDeal.lowersHerVoice": [
-    "понижает голос",
-    "baisse la voix"
   ],
   "characters.doreen.canningDeal.pastelLookingMoveIntoFood": [
     "Пастель собирается заняться продуктами. Руководство решило первым занять рынок.",
@@ -2736,17 +2708,9 @@
     "Дорин. Привезла ваш заказ.",
     "Doreen. Je vous livre votre commande."
   ],
-  "characters.doreen.daily.glancesWaterTank": [
-    "бросает взгляд на бак с водой",
-    "jette un coup d’œil à la cuve d’eau"
-  ],
   "characters.doreen.daily.needPurificationService": [
     "Нужны услуги по очистке воды?",
     "Besoin d’un service de purification ?"
-  ],
-  "characters.doreen.daily.checksList": [
-    "сверяется со списком",
-    "vérifie sa liste"
   ],
   "characters.doreen.daily.nextStop": [
     "Следующая остановка.",
@@ -2757,16 +2721,16 @@
     "Isa"
   ],
   "characters.isa.bye.rememberThisVisitDoesNot": [
-    "Напоминаю, что этот визит не является медицинской консультацией. <i>(официальным тоном)</i>",
-    "Je vous rappelle que cette visite ne constitue pas un avis médical. <i>(sur un ton officiel)</i>"
+    "Напоминаю, что этот визит не является медицинской консультацией.",
+    "Je vous rappelle que cette visite ne constitue pas un avis médical."
   ],
   "characters.isa.talk.upUpperLevelsZeroChewGoes": [
     "На Верхних уровнях ZeroChew продаётся как «Slim-X». Препарат тот же, только за эти деньги можно купить целую коробку ZeroChew.",
     "Dans les Niveaux supérieurs, le ZeroChew s’appelle « Slim-X ». Même produit, mais à ce prix-là, on peut s’offrir une boîte entière de ZeroChew."
   ],
   "characters.isa.talk.immunivaxOneShotEveryWeek": [
-    "Иммунивакс: одна инъекция в неделю. И какой стабильный поток постоянных клиентов. <i>(с сарказмом)</i>",
-    "Immunivax, une injection par semaine. Quelle fidélité chez nos clients. <i>(avec sarcasme)</i>"
+    "Иммунивакс: одна инъекция в неделю. И какой стабильный поток постоянных клиентов.",
+    "Immunivax, une injection par semaine. Quelle fidélité chez nos clients."
   ],
   "characters.isa.talk.firstThreeDigitsSerialNumber": [
     "Первые три цифры серийного номера обозначают партию. Отозванные партии перечислены в справочнике. Не забывайте сверяться с ним.",
@@ -2777,16 +2741,12 @@
     "L’Oxymore est parfaitement légal, vous savez. Tous les papiers sont en règle."
   ],
   "characters.isa.talk.someSaySentinelCollapseWas": [
-    "Говорят, крах «Сентинела» был подстроен. Компания воздерживается от комментариев. <i>(официальным тоном)</i>",
-    "Certains disent que l’effondrement de Sentinel a été provoqué. La société se refuse à tout commentaire. <i>(sur un ton officiel)</i>"
+    "Говорят, крах «Сентинела» был подстроен. Компания воздерживается от комментариев.",
+    "Certains disent que l’effondrement de Sentinel a été provoqué. La société se refuse à tout commentaire."
   ],
   "characters.isa.talk.carmichealHoldsPatentPhagimycinYet": [
     "Патент на фагимицин принадлежит «Кармайкл», хотя большинство об этом и не подозревает.",
     "Carmicheal détient le brevet de la phagimycine. La plupart des gens l’ignorent complètement."
-  ],
-  "characters.isa.chapter.setsDownBusinessCard": [
-    "кладёт визитку на прилавок",
-    "pose une carte de visite"
   ],
   "characters.isa.chapter.isaLangdonMarketComplianceOfficer": [
     "Иса Лэнгдон, инспектор по соблюдению торговых норм, «Кармайкл Фарма».",
@@ -2801,76 +2761,40 @@
     "Le marché est submergé de copies depuis peu, et les ventes du produit original en pâtissent. Certaines contrefaçons de mauvaise qualité ont même tué des clients potentiels."
   ],
   "characters.isa.chapter.thisHappenWhilePatentStill": [
-    "И это пока ещё действует патент... Руководство крайне недовольно. <i>(слегка хмурится)</i>",
-    "Et tout cela pendant que le brevet est encore en vigueur… La direction est très contrariée. <i>(fronce légèrement les sourcils)</i>"
-  ],
-  "characters.isa.chapter.handsOverManual": [
-    "протягивает справочник",
-    "vous tend un manuel"
+    "И это пока ещё действует патент... Руководство крайне недовольно.",
+    "Et tout cela pendant que le brevet est encore en vigueur… La direction est très contrariée."
   ],
   "characters.isa.chapter.iHopeCanHelpUs": [
     "Надеюсь, вы поможете нам изъять с рынка часть этих копий.",
     "J’espère que vous pourrez nous aider à retirer une partie de ces copies du marché."
   ],
-  "characters.isa.chapter.closesFolder": [
-    "закрывает папку",
-    "referme le dossier"
-  ],
   "characters.isa.chapter.helloIHandsOverList": [
-    "Здравствуйте. <i>(протягивает список)</i> Уведомление об отзыве. Мы отзываем партии из этого списка.",
-    "Bonjour. <i>(vous tend une liste)</i> Un avis de rappel. Nous rappelons les lots qui figurent sur cette liste."
-  ],
-  "characters.isa.chapter.officialTone": [
-    "официальным тоном",
-    "sur un ton officiel"
+    "Здравствуйте. Уведомление об отзыве. Мы отзываем партии из этого списка.",
+    "Bonjour. Un avis de rappel. Nous rappelons les lots qui figurent sur cette liste."
   ],
   "characters.isa.chapter.alsoVeBeenAuthorizedResell": [
     "Кроме того, вам разрешили перепродажу. Вот ваша партия на этот период.",
     "Vous avez aussi reçu l’autorisation de revendre le produit. Voici votre quota pour cette période."
   ],
-  "characters.isa.chapter.pausesLowersHerVoice": [
-    "медлит и понижает голос",
-    "marque une pause et baisse la voix"
-  ],
   "characters.isa.chapter.thereSActuallyNothingWrong": [
     "С этой партией на самом деле всё в порядке. Просто этот идиот из отдела продаж поставил слишком низкую цену.",
     "En réalité, ce lot n’a aucun problème. Cet imbécile du service commercial l’a simplement vendu trop bon marché."
-  ],
-  "characters.isa.chapter.signsList": [
-    "подписывает список",
-    "signe la liste"
   ],
   "characters.isa.chapter.delivered": [
     "Доставлено.",
     "Livré."
   ],
-  "characters.isa.chapter.herself": [
-    "себе под нос",
-    "pour elle-même"
-  ],
   "characters.isa.chapter.oxymoreSalesLowerLevelsAre": [
     "Продажи Оксимора на Нижних уровнях выросли на сорок процентов за квартал.",
     "Les ventes d’Oxymore dans les Niveaux inférieurs ont augmenté de quarante pour cent ce trimestre."
-  ],
-  "characters.isa.chapter.turnsPage": [
-    "переворачивает страницу",
-    "tourne une page"
   ],
   "characters.isa.chapter.naloxgoneUpFortyPercentToo": [
     "Продажи Налоксгона тоже выросли на сорок процентов.",
     "Celles de Naloxgone aussi, de quarante pour cent."
   ],
-  "characters.isa.chapter.looksUpNotices": [
-    "поднимает глаза и замечает вас",
-    "lève les yeux et vous aperçoit"
-  ],
   "characters.isa.chapter.ohSorryLetSGet": [
     "О, простите. Вернёмся к делу.",
     "Oh, pardon. Revenons à nos affaires."
-  ],
-  "characters.isa.chapter.closesFolderHesitates": [
-    "закрывает папку и медлит",
-    "referme le dossier et hésite"
   ],
   "characters.isa.chapter.dBestStayOffOxymore": [
     "…Вам самим лучше держаться подальше от Оксимора.",
@@ -2883,10 +2807,6 @@
   "characters.isa.chapter.rDPeopleInsistTaking": [
     "Отдел разработок настаивает на анализе состава, так что меня попросили купить образцы.",
     "Les chercheurs tiennent à en analyser la composition. Ils m’ont demandé de leur en acheter."
-  ],
-  "characters.isa.chapter.pauses": [
-    "делает паузу",
-    "marque une pause"
   ],
   "characters.isa.chapter.weDLikeGetInto": [
     "Мы тоже хотим выйти на рынок средств от зависимости.",
@@ -2901,20 +2821,12 @@
     "Euh, patron, c’est du Synaprest que je cherche."
   ],
   "characters.isa.chapter.iHearSpecimenHereWith": [
-    "Слышала, образец у вас? Ох, какая головная боль. <i>(прикладывает руку ко лбу)</i>",
-    "Il paraît que le spécimen est chez vous ? Oh, quel casse-tête. <i>(porte une main à son front)</i>"
-  ],
-  "characters.isa.chapter.looksLizard": [
-    "смотрит на ящера",
-    "regarde le lézard"
+    "Слышала, образец у вас? Ох, какая головная боль.",
+    "Il paraît que le spécimen est chez vous ? Oh, quel casse-tête."
   ],
   "characters.isa.chapter.evenCompanySBreedingProgram": [
     "Даже у компании программа разведения едва прошла начальную стадию. Как вам удалось его так хорошо вырастить?",
     "Même notre programme d’élevage vient à peine de passer la première phase. Comment avez-vous réussi à si bien le faire grandir ?"
-  ],
-  "characters.isa.chapter.setsDownDocumentBloodDrawer": [
-    "кладёт документ и прибор для забора крови",
-    "pose un document et un appareil de prélèvement sanguin"
   ],
   "characters.isa.chapter.allRightIGotBreeding": [
     "Ладно, я достала вам лицензию на разведение. В следующий раз, прежде чем оставить у себя неизвестное существо, сначала свяжитесь со мной.",
@@ -2925,16 +2837,12 @@
     "Nous vous rachèterons bien sûr tout ce que produisent les trilobites. Même si j’ignore encore de quoi il s’agit."
   ],
   "characters.isa.chapter.heyIGreetsI": [
-    "Привет. <i>(здоровается с вами)</i>",
-    "Salut. <i>(vous salue)</i>"
+    "Привет.",
+    "Salut."
   ],
   "characters.isa.chapter.haveDrawnItsBloodYet": [
     "Вы уже взяли у него кровь? Отделу разработок нужно сырьё.",
     "Vous lui avez déjà prélevé du sang ? Le service de recherche a besoin de matière première."
-  ],
-  "characters.isa.chapter.hasMachineCarried": [
-    "велит занести аппарат",
-    "fait apporter une machine"
   ],
   "characters.isa.chapter.reactorAsLongAsPurity": [
     "Это реактор. Если сырьё достаточно чистое, из него можно делать лекарства.",
@@ -2956,17 +2864,9 @@
     "Он навсегда укрепляет организм. На каждую дозу нужна заявка, а согласование долгое. Используйте её с умом, испытуемый.",
     "Il améliore durablement votre constitution. Chaque dose exige une demande et une longue procédure d’approbation. Faites-en bon usage, sujet d’essai."
   ],
-  "characters.isa.chapter.setsOneDown": [
-    "кладёт одну дозу",
-    "pose une dose"
-  ],
   "characters.isa.chapter.thisOneSThisPeriod": [
     "Эта доза на текущий период. Когда понадобится ещё, позвоните.",
     "Celle-ci couvre la période en cours. Appelez-moi quand il vous en faudra une autre."
-  ],
-  "characters.isa.chapter.closesFolderRemindsQuietly": [
-    "закрывает папку и тихо напоминает",
-    "referme le dossier et vous glisse un rappel"
   ],
   "characters.isa.chapter.lowerLevelsWillComeUnder": [
     "Со следующего квартала Нижние уровни переходят под моё ведение. Не забывайте регулярно подавать заявки, ладно? Средство хорошее.",
@@ -2992,10 +2892,6 @@
     "Иса Лэнгдон. Обычная проверка.",
     "Isa Langdon. Le contrôle habituel."
   ],
-  "characters.isa.daily.closesFolder": [
-    "закрывает папку",
-    "referme le dossier"
-  ],
   "characters.isa.daily.gotAnyChemicals": [
     "Химикаты есть?",
     "Vous avez des produits chimiques ?"
@@ -3005,8 +2901,8 @@
     "Le Mentor"
   ],
   "characters.mentor.nod.nods": [
-    "кивает",
-    "hoche la tête"
+    "До встречи.",
+    "À la prochaine."
   ],
   "characters.mentor.chapter.longTimeNoSee": [
     "Давно не виделись.",
@@ -3015,10 +2911,6 @@
   "characters.mentor.chapter.broughtSomeHardwareNestfireLiberator": [
     "Принёс тебе кое-что из оружия. «Огонь гнезда» и «Освободитель». Местная работа, всё вручную.",
     "Je t’ai apporté du matériel : le Nestfire et le Liberator. Fabriqués ici, entièrement à la main."
-  ],
-  "characters.mentor.chapter.leavesNoteCounter": [
-    "оставляет записку на прилавке",
-    "laisse un mot sur le comptoir"
   ],
   "characters.mentor.chapter.mostCargoDocksPassesThrough": [
     "Большая часть грузов в доках проходит через нас. Если что нужно, звони по этому номеру.",
@@ -3093,10 +2985,6 @@
     "Э-э, кроме того, что поставляет «Давре». Ха-ха.",
     "Euh, sauf ce que fournit Davre. Ha ha."
   ],
-  "characters.milo.chapter.waves": [
-    "машет рукой",
-    "fait un signe de la main"
-  ],
   "characters.milo.chapter.seeNextWeek": [
     "До следующей недели!",
     "À la semaine prochaine !"
@@ -3109,17 +2997,9 @@
     "У «Пастели» новая программа субсидий. Это тебе бесплатно.",
     "pastel vient d’annoncer de nouvelles aides. Tout ça est pour toi, c’est gratuit."
   ],
-  "characters.milo.chapter.patsBox": [
-    "похлопывает по коробке",
-    "tapote la boîte"
-  ],
   "characters.milo.chapter.higherUpsKnowFullWell": [
     "Начальство отлично понимает: если нам, «смутьянам», живётся хорошо, мы и шуметь не будем.",
     "Les chefs le savent bien : tant que nous, les « fauteurs de troubles », on vit confortablement, on ne fait pas de vagues."
-  ],
-  "characters.milo.chapter.lowersHisVoice": [
-    "понижает голос",
-    "baisse la voix"
   ],
   "characters.milo.chapter.donTTellAnyoneI": [
     "Только никому не говори, что я это сказал.",
@@ -3129,10 +3009,6 @@
     "Привет! Меня перевели в отдел «Хемингуэй».",
     "Salut ! J’ai été muté à la division Hemingway."
   ],
-  "characters.milo.chapter.pullsOutColorSwatch": [
-    "достаёт образец цвета",
-    "sort un échantillon de couleur"
-  ],
   "characters.milo.chapter.iMChargeMarketSecurity": [
     "Отвечаю за безопасность рынка. Есть поддельные сигареты? Выкладывай, доплачу.",
     "Je m’occupe de la sécurité du marché. T’as des fausses cigarettes ? Sors-les, je paie un supplément."
@@ -3140,10 +3016,6 @@
   "characters.milo.chapter.iBroughtRealStuffToo": [
     "И настоящие привёз. Хочешь? Для тебя скидка двадцать процентов.",
     "J’ai aussi apporté des vraies. T’en veux ? Vingt pour cent de remise pour toi."
-  ],
-  "characters.milo.chapter.pocketsSwatch": [
-    "убирает образец в карман",
-    "range l’échantillon dans sa poche"
   ],
   "characters.milo.chapter.honestlyIKnowThereAre": [
     "Честно говоря, я и сам знаю, что поддельных сигарет сейчас больше, чем настоящих.",
@@ -3153,17 +3025,9 @@
     "Благодаря тебе дела на Нижних уровнях пошли в гору. Меня повысили!",
     "Grâce à toi, les affaires marchent bien dans les Niveaux inférieurs. J’ai eu une promotion !"
   ],
-  "characters.milo.chapter.setsDownTwoPacks": [
-    "кладёт две пачки",
-    "pose deux paquets"
-  ],
   "characters.milo.chapter.genuineNoChargeMyTreat": [
     "Настоящие. Бесплатно. Угощаю.",
     "Des vraies. C’est cadeau. C’est moi qui régale."
-  ],
-  "characters.milo.chapter.glancesHisNewBadge": [
-    "смотрит на новый значок",
-    "jette un œil à son nouveau badge"
   ],
   "characters.milo.chapter.seeBoss": [
     "Увидимся, шеф.",
@@ -3172,10 +3036,6 @@
   "characters.milo.chapter.heyPalSMeMilo": [
     "Здорово, дружище. Это я, Мило.",
     "Salut, mon pote. C’est moi, Milo."
-  ],
-  "characters.milo.chapter.glancesBehindHim": [
-    "оглядывается",
-    "jette un regard derrière lui"
   ],
   "characters.milo.chapter.thisLabelStampDivisionUses": [
     "Таким штампом в отделе маркируют пачки лимитированной серии. Один я утащил.",
@@ -3189,29 +3049,21 @@
     "Если нужно ещё, звони в любое время. У меня свой человек внутри. Максимум два за период.",
     "Appelle quand tu veux s’il t’en faut d’autres. J’ai quelqu’un à l’intérieur. Deux par période, maximum."
   ],
-  "characters.milo.chapter.tugsHisCollar": [
-    "одёргивает воротник",
-    "tire sur son col"
-  ],
   "characters.milo.chapter.iNeverSoldAnything": [
     "Я тебе ничего не продавал.",
     "Je ne t’ai rien vendu."
   ],
   "characters.milo.chapter.hiISetsDownBox": [
-    "Привет! <i>(ставит коробку)</i>",
-    "Salut ! <i>(pose une boîte)</i>"
+    "Привет!",
+    "Salut !"
   ],
   "characters.milo.chapter.ohTobaccoOurMainBusiness": [
     "Табак, конечно, наш главный товар.",
     "Oh, notre cœur de métier, c’est le tabac, bien sûr."
   ],
   "characters.milo.chapter.butWeActuallySellShots": [
-    "Но мы ещё продаём уколы, чтобы бросить курить. <i>(пожимает плечами)</i>",
-    "Mais on vend aussi les injections pour arrêter de fumer. <i>(hausse les épaules)</i>"
-  ],
-  "characters.milo.chapter.smiles": [
-    "улыбается",
-    "sourit"
+    "Но мы ещё продаём уколы, чтобы бросить курить.",
+    "Mais on vend aussi les injections pour arrêter de fumer."
   ],
   "characters.milo.chapter.pastelWeVeGotAll": [
     "«Пастель». У нас есть всё.",
@@ -3225,10 +3077,6 @@
     "Отдел списывает партию старых машин. Говорят, модель устарела.",
     "La division se débarrasse de vieilles machines. Il paraît que le modèle est dépassé."
   ],
-  "characters.milo.scrapMachines.lowersHisVoice": [
-    "понижает голос",
-    "baisse la voix"
-  ],
   "characters.milo.scrapMachines.theyStillWorkThough": [
     "Только они ещё работают.",
     "Pourtant, elles marchent encore."
@@ -3238,12 +3086,8 @@
     "Avant qu’elles partent à la casse, je voulais te demander."
   ],
   "characters.milo.scrapMachines.withThisCigaretteRollerCan": [
-    "На этой машинке сможешь сам крутить сигареты поштучно. <i>(тихо)</i> Семена я достану.",
-    "Avec cette rouleuse, tu peux fabriquer tes propres cigarettes en vrac. <i>(à voix basse)</i> Je te fournirai les graines."
-  ],
-  "characters.milo.scrapMachines.waves": [
-    "машет рукой",
-    "fait un signe de la main"
+    "На этой машинке сможешь сам крутить сигареты поштучно. Семена я достану.",
+    "Avec cette rouleuse, tu peux fabriquer tes propres cigarettes en vrac. Je te fournirai les graines."
   ],
   "characters.milo.scrapMachines.offIGo": [
     "Ну, я пошёл!",
@@ -3273,10 +3117,6 @@
     "Это я, Мило.",
     "C’est moi, Milo."
   ],
-  "characters.milo.caught.quietly": [
-    "тихо",
-    "à voix basse"
-  ],
   "characters.milo.caught.bossIMAfraidOur": [
     "Шеф, боюсь, нашему сигаретному делу конец.",
     "Patron, j’ai bien peur que notre petit trafic de cigarettes soit fini."
@@ -3285,10 +3125,6 @@
     "Начальство докопалось до меня.",
     "Les chefs ont remonté la piste jusqu’à moi."
   ],
-  "characters.milo.caught.rubsHisHands": [
-    "потирает руки",
-    "se frotte les mains"
-  ],
   "characters.milo.caught.butIKnowSupervisorThis": [
     "Я, правда, знаю начальника участка. {0} кредитов, и считай, ничего не было.",
     "Mais je connais le responsable du secteur. {0} crédits, et c’est comme si rien ne s’était passé."
@@ -3296,10 +3132,6 @@
   "characters.milo.caught.thereSConditionThoughCigarettes": [
     "Есть условие. Теперь твои сигареты тоже должны быть в пачках «Хемингуэй».",
     "Y a une condition. Tes cigarettes devront aussi être mises dans des paquets Hemingway à partir de maintenant."
-  ],
-  "characters.milo.caught.checksHisWatch": [
-    "смотрит на часы",
-    "regarde sa montre"
   ],
   "characters.milo.caught.threeMoreShopsHit": [
     "Ещё в три магазина надо зайти.",
@@ -3345,17 +3177,9 @@
     "Отдел «Хемингуэй», плановый выкуп.",
     "Division Hemingway, collecte habituelle."
   ],
-  "characters.milo.daily.waves": [
-    "машет рукой",
-    "fait un signe de la main"
-  ],
   "characters.milo.daily.offIGo": [
     "Ну, я пошёл!",
     "Allez, j’y vais !"
-  ],
-  "characters.milo.daily.checksHisWatch": [
-    "смотрит на часы",
-    "regarde sa montre"
   ],
   "characters.milo.daily.threeMoreShopsHit": [
     "Ещё в три магазина надо зайти.",
@@ -3405,10 +3229,6 @@
     "Бронебойные стоят дороже. Бери, если нужны.",
     "Les perforantes coûtent plus cher. Prends-en si tu en as besoin."
   ],
-  "characters.rosen.talk.tapsHisRightArm": [
-    "стучит по правой руке",
-    "tapote son bras droit"
-  ],
   "characters.rosen.talk.backFactoryOnceYearMaintenance": [
     "Раз в год отправляю на завод на обслуживание.",
     "Retour à l’usine une fois par an pour l’entretien."
@@ -3426,8 +3246,8 @@
     "Meridian Balistique. Rosen."
   ],
   "characters.rosen.chapter.takesOutSentinelMkIII": [
-    "достаёт и показывает «Часового Mk. III»",
-    "sort une Sentinelle Mk. III pour te la montrer"
+    "Это «Часовой Mk. III».",
+    "Voici la Sentinelle Mk. III."
   ],
   "characters.rosen.chapter.justHereLookAroundCheck": [
     "Я сегодня просто заглянул, посмотреть, чем тебе можно торговать. Пока всё выглядит неплохо. Принёс пару коробок патронов с резиновыми пулями. На них разрешение не нужно. Возьмёшь?",
@@ -3438,8 +3258,8 @@
     "Le Pacificateur. Dotation standard. Montre-moi ton permis si tu en veux un."
   ],
   "characters.rosen.chapter.pointsScarHisLeftCheek": [
-    "(указывает на шрам на левой щеке) Большинство шрамов у меня от такой штуки.",
-    "(montre la cicatrice sur sa joue gauche) La plupart de mes cicatrices viennent d’un de ces modèles."
+    "Большинство шрамов у меня от такой штуки.",
+    "La plupart de mes cicatrices viennent d’un de ces modèles."
   ],
   "characters.rosen.chapter.soIKnowJustHow": [
     "Так что я знаю, как хорошо он работает.",
@@ -3450,40 +3270,24 @@
     "Prends soin de toi. À la prochaine."
   ],
   "characters.rosen.chapter.heyIPullsOutBig": [
-    "Эй. <i>(достаёт здоровенное ружьё, и зеваки шарахаются назад)</i>",
-    "Hé. <i>(sort un gros fusil, et les badauds reculent précipitamment)</i>"
+    "Эй.",
+    "Hé."
   ],
   "characters.rosen.chapter.rampartDualActionShotgunOne": [
     "«Бастион», дробовик двойного действия! Один выстрел — и дело сделано.",
     "Le Rempart, un fusil de chasse à double action ! Un boum et c’est terminé."
   ],
-  "characters.rosen.chapter.curlsHisLip": [
-    "кривит губы",
-    "fait la moue"
-  ],
   "characters.rosen.chapter.lineCanTurnOutHundreds": [
     "Конвейер выдаёт сотни в день. И все как один.",
     "La chaîne en sort des centaines par jour. Tous identiques."
-  ],
-  "characters.rosen.chapter.patsStock": [
-    "хлопает по прикладу",
-    "tapote la crosse"
   ],
   "characters.rosen.chapter.doesMakeRepairsLotEasier": [
     "Зато ремонтировать гораздо проще, тут не поспоришь.",
     "Ça facilite sacrément les réparations, je l’admets."
   ],
-  "characters.rosen.chapter.iNodsI": [
-    "<i>(кивает)</i>",
-    "<i>(hoche la tête)</i>"
-  ],
   "characters.rosen.chapter.knowEveryGunCompanyMakes": [
     "Знаешь, у каждого ствола, который делает компания, есть серийный номер.",
     "Tu sais, chaque arme fabriquée par la boîte a un numéro de série."
-  ],
-  "characters.rosen.chapter.opensOldWoodenCase": [
-    "открывает старый деревянный футляр",
-    "ouvre un vieux coffret en bois"
   ],
   "characters.rosen.chapter.theseTwoClearlyDonT": [
     "А у этих двух, как видишь, номеров нет. Револьвер и охотничья винтовка. Сам сделал, вручную.",
@@ -3492,10 +3296,6 @@
   "characters.rosen.chapter.securityDoesnTDeserveThem": [
     "Служба безопасности их не заслужила. Уверен, ты найдёшь того, кто их оценит.",
     "La Sécurité ne les mérite pas. Je te fais confiance pour trouver quelqu’un qui les mérite."
-  ],
-  "characters.rosen.chapter.runsHandOverWoodenCase": [
-    "проводит рукой по деревянному футляру",
-    "passe la main sur le coffret en bois"
   ],
   "characters.rosen.chapter.takeCareThem": [
     "Присматривай за ними.",
@@ -3508,10 +3308,6 @@
   "characters.rosen.forgeLesson.interestedForgingBoss": [
     "Шеф, ковка интересует?",
     "La forge, ça t’intéresse, patron ?"
-  ],
-  "characters.rosen.forgeLesson.setsSteelBilletCounter": [
-    "кладёт стальную заготовку на прилавок",
-    "pose une ébauche en acier sur le comptoir"
   ],
   "characters.rosen.forgeLesson.stickHighPurityIngotForge": [
     "Оставь слиток высокой чистоты на ночь в горне, и вот что выйдет.",
@@ -3550,8 +3346,8 @@
     "Appelle-moi quand tu auras décidé."
   ],
   "characters.rosen.daily.meridianRoutineRestockIYawns": [
-    "«Меридиан». Плановая поставка. <i>(зевает)</i>",
-    "Meridian. Réapprovisionnement habituel. <i>(bâille)</i>"
+    "«Меридиан». Плановая поставка.",
+    "Meridian. Réapprovisionnement habituel."
   ],
   "characters.rosen.daily.rosenSameAsUsual": [
     "Розен. Всё как обычно.",
@@ -3564,10 +3360,6 @@
   "characters.rosen.daily.materialsOnly": [
     "Только материалы.",
     "Je ne prends que des matériaux."
-  ],
-  "characters.rosen.daily.setsDownWoodenCase": [
-    "ставит деревянный футляр",
-    "pose un coffret en bois"
   ],
   "characters.rosen.daily.hereSThatHandicraftOrdered": [
     "Вот и твоё «изделие ручной работы».",
@@ -3625,10 +3417,6 @@
     "Я никогда не спрашиваю, чем занимаются в лаборатории.",
     "Je ne pose jamais de questions sur le laboratoire."
   ],
-  "characters.seline.chapter.slapsDownBusinessCardGives": [
-    "шлёпает визитку на прилавок и косится на тебя, прищурившись",
-    "claque sa carte de visite sur le comptoir et te regarde de biais, les yeux plissés"
-  ],
   "characters.seline.chapter.selineBrandConsultantMarketingSpecialist": [
     "Селин. Консультант по бренду и специалист по маркетингу в «Солана Биодженикс».",
     "Seline. Conseil en image de marque et marketing chez Solana Biogenics."
@@ -3638,12 +3426,8 @@
     "« ETERNAL », « SYNC », « L’ESSENCE »… Je dois vraiment continuer ?"
   ],
   "characters.seline.chapter.weDonTUsuallyDo": [
-    "На Нижних уровнях мы обычно дел не ведём. Но мне тебя порекомендовали. Сказали, у тебя есть кое-какой потенциал. <i>(фыркает)</i>",
-    "On ne fait pas souvent affaire dans les Niveaux inférieurs. Mais on t’a recommandé en me disant que tu avais un peu de potentiel. <i>(ricane)</i>"
-  ],
-  "characters.seline.chapter.liftsHerChin": [
-    "приподнимает подбородок",
-    "relève le menton"
+    "На Нижних уровнях мы обычно дел не ведём. Но мне тебя порекомендовали. Сказали, у тебя есть кое-какой потенциал.",
+    "On ne fait pas souvent affaire dans les Niveaux inférieurs. Mais on t’a recommandé en me disant que tu avais un peu de potentiel."
   ],
   "characters.seline.chapter.hmmNotBad": [
     "М-м. Неплохо.",
@@ -3653,17 +3437,9 @@
     "Мы изучаем рынок. Скупаем предметы роскоши, чтобы посмотреть, чем торгуют конкуренты.",
     "On étudie le marché. On rachète des articles de luxe pour voir ce que vend la concurrence."
   ],
-  "characters.seline.chapter.glancesCounter": [
-    "смотрит на прилавок",
-    "jette un œil au comptoir"
-  ],
   "characters.seline.chapter.iLlPayAccordingOur": [
     "Заплачу по нашим закупочным нормам. Второсортное не беру. И товары самой «Соланы» можешь не доставать.",
     "Je paierai selon nos barèmes d’achat. Rien de médiocre. Épargne-moi aussi les produits de Solana."
-  ],
-  "characters.seline.chapter.nods": [
-    "кивает",
-    "hoche la tête"
   ],
   "characters.seline.chapter.saveAllFinestPiecesMe": [
     "Впредь оставляй мне всё самое изысканное.",
@@ -3674,20 +3450,12 @@
     "N’essaie pas de me rouler. Des articles de luxe, seulement !"
   ],
   "characters.seline.chapter.theseAreRareEvenUpper": [
-    "Даже на Верхних уровнях такое редкость, но я подумала, тебе пригодится. <i>(открывает коробку)</i>",
-    "Ces produits sont rares, même dans les Niveaux supérieurs. Je me suis dit que ça pourrait te servir. <i>(ouvre une boîte)</i>"
-  ],
-  "characters.seline.chapter.pauses": [
-    "делает паузу",
-    "marque une pause"
+    "Даже на Верхних уровнях такое редкость, но я подумала, тебе пригодится.",
+    "Ces produits sont rares, même dans les Niveaux supérieurs. Je me suis dit que ça pourrait te servir."
   ],
   "characters.seline.chapter.thatBottleSYoursMy": [
     "Этот флакон твой. Угощаю.",
     "Ce flacon est à toi. C’est offert."
-  ],
-  "characters.seline.chapter.smilesBriefly": [
-    "на мгновение улыбается",
-    "esquisse un sourire"
   ],
   "characters.seline.chapter.keepSafeIMOff": [
     "Береги его. Я пошла.",
@@ -3705,17 +3473,9 @@
     "Как идут дела в последнее время?",
     "Comment vont les affaires ces temps-ci ?"
   ],
-  "characters.seline.daily.givesSlightNod": [
-    "слегка кивает",
-    "hoche légèrement la tête"
-  ],
   "characters.seline.daily.mm": [
     "М-м.",
     "Mm."
-  ],
-  "characters.seline.daily.checksHerWatch": [
-    "смотрит на часы",
-    "regarde sa montre"
   ],
   "characters.seline.daily.iShouldGo": [
     "Мне пора.",
@@ -4091,8 +3851,8 @@
     "Bien sûr. Avec plaisir."
   ],
   "malice.envoy.mentorCall.silence": [
-    "(молчание)",
-    "(silence)"
+    "…",
+    "…"
   ],
   "malice.envoy.mentorCall.soBe": [
     "…Да будет так.",
@@ -4119,12 +3879,12 @@
     "Zacchaeus"
   ],
   "malice.envoy.debugGreet.testJustPassingBySee": [
-    "(Тест) Зашёл посмотреть на ваш магазин.",
-    "(Test) Je passais voir votre boutique."
+    "Зашёл посмотреть на ваш магазин.",
+    "Je passais voir votre boutique."
   ],
   "malice.envoy.debugGreet.testBusinessBooming": [
-    "(Тест) Дела процветают.",
-    "(Test) Les affaires prospèrent."
+    "Дела процветают.",
+    "Les affaires prospèrent."
   ],
   "malice.envoy.meetPhone.zacchaeusSNumberNowNotebook": [
     "Номер Закхея ({0}) записан в блокноте у телефона.",
@@ -7036,28 +6796,28 @@
     "Livraison pastel ! Je vous pose ça ici."
   ],
   "companies.courier.farewell.iWheelsTheEmptyCartAwayI": [
-    "<i>(укатывает пустую тележку)</i>",
-    "<i>(repart avec son chariot vide)</i>"
+    "Всё доставлено. Мне пора.",
+    "Tout est livré. Je file."
   ],
   "companies.courier.farewell.iSalutesI": [
-    "<i>(отдаёт честь)</i>",
-    "<i>(fait le salut militaire)</i>"
+    "Доставлено. На этом всё.",
+    "Livraison effectuée. Terminé."
   ],
   "companies.courier.farewell.iNodsI": [
-    "<i>(кивает)</i>",
-    "<i>(hoche la tête)</i>"
+    "Мне уже пора.",
+    "Il faut que j’y aille."
   ],
   "companies.courier.farewell.iTakesBackTheReceiptIThank": [
-    "<i>(забирает расписку)</i>Спасибо за сотрудничество.",
-    "<i>(reprend le reçu)</i>Merci de votre coopération."
+    "Благодарю за сотрудничество.",
+    "Merci de votre coopération."
   ],
   "companies.courier.farewell.iBowsSlightlyIHaveAPleasant": [
-    "<i>(слегка кланяется)</i>Хорошего дня.",
-    "<i>(s’incline légèrement)</i>Bonne journée."
+    "Хорошего дня.",
+    "Bonne journée."
   ],
   "companies.courier.farewell.iNodsISeeYouNextTime": [
-    "<i>(кивает)</i>До встречи.",
-    "<i>(hoche la tête)</i>À la prochaine."
+    "До встречи.",
+    "À la prochaine."
   ],
   "diagnostics.report.help": ["Диагностика: чтение состояния без изменения сохранений.", "Diagnostic : lecture de l’état sans modifier les sauvegardes."],
   "diagnostics.report.button": ["Создать диагностический отчёт", "Générer un rapport de diagnostic"],
