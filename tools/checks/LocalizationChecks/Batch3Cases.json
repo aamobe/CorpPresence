@@ -300,8 +300,8 @@
     "File": "src/CorpPresence/Companies/CompanyVisitors.cs",
     "Key": "companies.companyVisitors.pastelSeller.iNodsIILl",
     "Method": "L.T",
-    "English": "<i>(nods)</i>I'll be back.",
-    "Chinese": "<i>（点点头）</i>下回再来。",
+    "English": "I'll be back.",
+    "Chinese": "下回再来。",
     "Formatted": false,
     "Nested": false
   },
@@ -336,8 +336,8 @@
     "File": "src/CorpPresence/Companies/CompanyVisitors.cs",
     "Key": "companies.companyVisitors.labBuyer.iTicksListIThat",
     "Method": "L.T",
-    "English": "<i>(ticks the list)</i>That's everything.",
-    "Chinese": "<i>（在单子上打了个勾）</i>收齐了。",
+    "English": "That's everything.",
+    "Chinese": "收齐了。",
     "Formatted": false,
     "Nested": false
   },

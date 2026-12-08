@@ -376,44 +376,44 @@ internal static partial class CompanyVisitors
 		{
 			if (flag5)
 			{
-				text2 = L.K("companies.courier.farewell.iWheelsTheEmptyCartAwayI", "<i>(wheels the empty cart away)</i>");
+				text2 = L.K("companies.courier.farewell.iWheelsTheEmptyCartAwayI", "That's the delivery. I'd better get going.");
 			}
 			else if (flag4)
 			{
-				text2 = L.K("companies.courier.farewell.iSalutesI", "<i>(salutes)</i>");
+				text2 = L.K("companies.courier.farewell.iSalutesI", "Delivery complete. Signing off.");
 			}
 			else if (flag3)
 			{
-				text2 = L.K("companies.courier.farewell.iNodsI", "<i>(nods)</i>");
+				text2 = L.K("companies.courier.farewell.iNodsI", "I'd better get going.");
 			}
 			else if (flag2)
 			{
-				text2 = L.K("companies.courier.farewell.iTakesBackTheReceiptIThank", "<i>(takes back the receipt)</i>Thank you for your cooperation.");
+				text2 = L.K("companies.courier.farewell.iTakesBackTheReceiptIThank", "Thank you for your cooperation.");
 			}
 			else
 			{
-				text2 = (flag ? L.K("companies.courier.farewell.iBowsSlightlyIHaveAPleasant", "<i>(bows slightly)</i>Have a pleasant day.") : L.K("companies.courier.farewell.iNodsISeeYouNextTime", "<i>(nods)</i>See you next time."));
+				text2 = (flag ? L.K("companies.courier.farewell.iBowsSlightlyIHaveAPleasant", "Have a pleasant day.") : L.K("companies.courier.farewell.iNodsISeeYouNextTime", "See you next time."));
 			}
 		}
 		else if (flag5)
 		{
-			text2 = "<i>（推着空推车走了）</i>";
+			text2 = "货送到了，我先走了。";
 		}
 		else if (flag4)
 		{
-			text2 = "<i>（敬了个礼）</i>";
+			text2 = "送达。收工。";
 		}
 		else if (flag3)
 		{
-			text2 = "<i>（点点头）</i>";
+			text2 = "我先走了。";
 		}
 		else if (flag2)
 		{
-			text2 = "<i>（收回签收单）</i>谢谢配合。";
+			text2 = "谢谢配合。";
 		}
 		else
 		{
-			text2 = (flag ? "<i>（微微欠身）</i>祝您愉快。" : "<i>（点点头）</i>下回见。");
+			text2 = (flag ? "祝您愉快。" : "下回见。");
 		}
 		
 		StoreClient storeClient = new StoreClient
@@ -488,7 +488,7 @@ internal static partial class CompanyVisitors
 			client.OnIntroduced();
 		});
 		client.mainDialogue = dialogue;
-		Dialogue dialogue3 = new Dialogue().SetText(text, L.K("companies.companyVisitors.pastelSeller.iNodsIILl", "<i>（点点头）</i>下回再来。", "<i>(nods)</i>I'll be back.")).SetEndAction(() =>
+		Dialogue dialogue3 = new Dialogue().SetText(text, L.K("companies.companyVisitors.pastelSeller.iNodsIILl", "下回再来。", "I'll be back.")).SetEndAction(() =>
 		{
 			try
 			{
@@ -545,7 +545,7 @@ internal static partial class CompanyVisitors
 			client.OnIntroduced();
 		});
 		client.mainDialogue = dialogue;
-		Dialogue allDoneDialogue = new Dialogue().SetText(text, L.K("companies.companyVisitors.labBuyer.iTicksListIThat", "<i>（在单子上打了个勾）</i>收齐了。", "<i>(ticks the list)</i>That's everything.")).SetEndAction(() =>
+		Dialogue allDoneDialogue = new Dialogue().SetText(text, L.K("companies.companyVisitors.labBuyer.iTicksListIThat", "收齐了。", "That's everything.")).SetEndAction(() =>
 		{
 			Engine.BuyActive = false;
 			try

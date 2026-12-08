@@ -147,7 +147,7 @@
     "File": "Company courier producer",
     "Key": "companies.courier.farewell.iWheelsTheEmptyCartAwayI",
     "Method": "L.Translate",
-    "English": "<i>(wheels the empty cart away)</i>",
+    "English": "That's the delivery. I'd better get going.",
     "Chinese": null,
     "Formatted": false,
     "Nested": false
@@ -156,7 +156,7 @@
     "File": "Company courier producer",
     "Key": "companies.courier.farewell.iSalutesI",
     "Method": "L.Translate",
-    "English": "<i>(salutes)</i>",
+    "English": "Delivery complete. Signing off.",
     "Chinese": null,
     "Formatted": false,
     "Nested": false
@@ -165,7 +165,7 @@
     "File": "Company courier producer",
     "Key": "companies.courier.farewell.iNodsI",
     "Method": "L.Translate",
-    "English": "<i>(nods)</i>",
+    "English": "I'd better get going.",
     "Chinese": null,
     "Formatted": false,
     "Nested": false
@@ -174,7 +174,7 @@
     "File": "Company courier producer",
     "Key": "companies.courier.farewell.iTakesBackTheReceiptIThank",
     "Method": "L.Translate",
-    "English": "<i>(takes back the receipt)</i>Thank you for your cooperation.",
+    "English": "Thank you for your cooperation.",
     "Chinese": null,
     "Formatted": false,
     "Nested": false
@@ -183,7 +183,7 @@
     "File": "Company courier producer",
     "Key": "companies.courier.farewell.iBowsSlightlyIHaveAPleasant",
     "Method": "L.Translate",
-    "English": "<i>(bows slightly)</i>Have a pleasant day.",
+    "English": "Have a pleasant day.",
     "Chinese": null,
     "Formatted": false,
     "Nested": false
@@ -192,7 +192,7 @@
     "File": "Company courier producer",
     "Key": "companies.courier.farewell.iNodsISeeYouNextTime",
     "Method": "L.Translate",
-    "English": "<i>(nods)</i>See you next time.",
+    "English": "See you next time.",
     "Chinese": null,
     "Formatted": false,
     "Nested": false

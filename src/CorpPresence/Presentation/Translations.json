@@ -5386,5 +5386,121 @@
   "公司增强 CorpPresence": [
     "CorpPresence — корпорации",
     "CorpPresence — Entreprises"
+  ],
+  "I'll be back.": [
+    "Я ещё зайду.",
+    "Je repasserai."
+  ],
+  "That's everything.": [
+    "Всё на месте.",
+    "Tout y est."
+  ],
+  "Doreen.": [
+    "Дорин.",
+    "Doreen."
+  ],
+  "Remember, this visit does not constitute medical advice.": [
+    "Напоминаю, что этот визит не является медицинской консультацией.",
+    "Je vous rappelle que cette visite ne constitue pas un avis médical."
+  ],
+  "Immunivax, one shot every week. Such a steady stream of repeat customers.": [
+    "Иммунивакс: одна инъекция в неделю. И какой стабильный поток постоянных клиентов.",
+    "Immunivax, une injection par semaine. Quelle fidélité chez nos clients."
+  ],
+  "Some say Sentinel Collapse was engineered. The company has no comment.": [
+    "Говорят, крах «Сентинела» был подстроен. Компания воздерживается от комментариев.",
+    "Certains disent que l’effondrement de Sentinel a été provoqué. La société se refuse à tout commentaire."
+  ],
+  "For this to happen while the patent is still in effect... The higher-ups are very displeased.": [
+    "И это пока ещё действует патент... Руководство крайне недовольно.",
+    "Et tout cela pendant que le brevet est encore en vigueur… La direction est très contrariée."
+  ],
+  "Hello. A recall notice. We're recalling the batches listed here.": [
+    "Здравствуйте. Уведомление об отзыве. Мы отзываем партии из этого списка.",
+    "Bonjour. Un avis de rappel. Nous rappelons les lots qui figurent sur cette liste."
+  ],
+  "I hear the specimen is here with you? Oh, what a headache.": [
+    "Слышала, образец у вас? Ох, какая головная боль.",
+    "Il paraît que le spécimen est chez vous ? Oh, quel casse-tête."
+  ],
+  "Hey.": [
+    "Привет.",
+    "Salut."
+  ],
+  "See you around.": [
+    "До встречи.",
+    "À la prochaine."
+  ],
+  "Hi!": [
+    "Привет!",
+    "Salut !"
+  ],
+  "But we actually sell the shots that help you quit, too.": [
+    "Но мы ещё продаём уколы, чтобы бросить курить.",
+    "Mais on vend aussi les injections pour arrêter de fumer."
+  ],
+  "With this cigarette roller, you can make your own loose cigarettes. I'll get you the seeds.": [
+    "На этой машинке сможешь сам крутить сигареты поштучно. Семена я достану.",
+    "Avec cette rouleuse, tu peux fabriquer tes propres cigarettes en vrac. Je te fournirai les graines."
+  ],
+  "This is the Sentinel Mk. III.": [
+    "Это «Часовой Mk. III».",
+    "Voici la Sentinelle Mk. III."
+  ],
+  "Most of my scars came from one of these.": [
+    "Большинство шрамов у меня от такой штуки.",
+    "La plupart de mes cicatrices viennent d’un de ces modèles."
+  ],
+  "Hey there.": [
+    "Эй.",
+    "Hé."
+  ],
+  "Meridian. Routine restock.": [
+    "«Меридиан». Плановая поставка.",
+    "Meridian. Réapprovisionnement habituel."
+  ],
+  "We don't usually do business in the Lower Levels. But someone recommended you, saying you have a little potential.": [
+    "На Нижних уровнях мы обычно дел не ведём. Но мне тебя порекомендовали. Сказали, у тебя есть кое-какой потенциал.",
+    "On ne fait pas souvent affaire dans les Niveaux inférieurs. Mais on t’a recommandé en me disant que tu avais un peu de potentiel."
+  ],
+  "These are rare even in the Upper Levels, but I thought you could use them.": [
+    "Даже на Верхних уровнях такое редкость, но я подумала, тебе пригодится.",
+    "Ces produits sont rares, même dans les Niveaux supérieurs. Je me suis dit que ça pourrait te servir."
+  ],
+  "Payments remaining: {0}.": [
+    "Осталось платежей: {0}.",
+    "Versements restants : {0}."
+  ],
+  "…": [
+    "…",
+    "…"
+  ],
+  "Just passing by to see your shop.": [
+    "Зашёл посмотреть на ваш магазин.",
+    "Je passais voir votre boutique."
+  ],
+  "Business is booming.": [
+    "Дела процветают.",
+    "Les affaires prospèrent."
+  ],
+  "That's the delivery. I'd better get going.": [
+    "Всё доставлено. Мне пора.",
+    "Tout est livré. Je file."
+  ],
+  "Delivery complete. Signing off.": [
+    "Доставлено. На этом всё.",
+    "Livraison effectuée. Terminé."
+  ],
+  "I'd better get going.": [
+    "Мне уже пора.",
+    "Il faut que j’y aille."
+  ],
+  "Have a pleasant day.": [
+    "Хорошего дня.",
+    "Bonne journée."
+  ],
+  "See you next time.": [
+    "До встречи.",
+    "À la prochaine."
   ]
 }
