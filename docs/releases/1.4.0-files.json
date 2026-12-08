@@ -1,0 +1,33 @@
+{
+  "version": "1.4.0",
+  "sourceRevision": "3cfecc6a7022231b8565972e5d2c1227cbd88766",
+  "tag": "v1.4.0",
+  "workshopItem": "3828913695",
+  "files": [
+    {
+      "path": "CorpPresence.dll",
+      "bytes": 9569792,
+      "sha256": "F6263AD8D55A490C7263341CC1C2EE6D0A3130178C3121ADB674C307DC8DA6F7"
+    },
+    {
+      "path": "Localization/en.csv",
+      "bytes": 234811,
+      "sha256": "1670576A92042F8CD63A335CA2E82F06B8C12C0FBF4696CFA4E7E625EBA7130A"
+    },
+    {
+      "path": "Localization/fr.csv",
+      "bytes": 267148,
+      "sha256": "75A763E6DA59363857E5B1B76BC38963F17D7E0CB78ECEB522EB6427BD376230"
+    },
+    {
+      "path": "Localization/ru.csv",
+      "bytes": 347063,
+      "sha256": "BFC7EE65843A62389099098F624B41F1920D476D4814A835C9F850AB1CDD9DB8"
+    },
+    {
+      "path": "manifest.xml",
+      "bytes": 771,
+      "sha256": "B2A60481F7B605C853840A6EF48592BBB941282691574D1B19AB1BA6AB6515C7"
+    }
+  ]
+}

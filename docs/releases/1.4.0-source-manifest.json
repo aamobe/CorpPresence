@@ -1,0 +1,3644 @@
+{
+  "version": "1.4.0",
+  "recordedOn": "2026-12-09",
+  "sourceFileCount": 723,
+  "assetFileCount": 351,
+  "hashPolicy": "Text: UTF-8 without BOM, CRLF/CR normalized to LF. Binary: exact bytes.",
+  "files": [
+    {
+      "path": "Localization/en.csv",
+      "hashMode": "utf8-lf",
+      "sha256": "892FEA9BFA2D77823E2A8CB340E56FA4E4703E5833F1411E551C4B613EA31CB4"
+    },
+    {
+      "path": "Localization/fr.csv",
+      "hashMode": "utf8-lf",
+      "sha256": "B8C92FDBDE9793FD6412F612EBA096967EB78922092829D5F6C26D853B589772"
+    },
+    {
+      "path": "Localization/ru.csv",
+      "hashMode": "utf8-lf",
+      "sha256": "4F03BE8C09427E2CC5D13AA4628DBAF4A72079BC711EC1A1753D3B18B5732B15"
+    },
+    {
+      "path": "manifest.xml",
+      "hashMode": "utf8-lf",
+      "sha256": "923667EFE9DC5E60CD0F401D36769845943399B8167CF677DED77EAD9C05B93F"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.anon_parcel.png",
+      "hashMode": "binary",
+      "sha256": "FF5ADA0CE69FCDF023229BA859E9E4555F9AD7081211F62F286145209DF6DFC4"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.banner.png",
+      "hashMode": "binary",
+      "sha256": "96A9103FBC489C0362143533FF67F9B662598E772D203A31C09D4A3FC9F4EF6E"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.blood_drawer.png",
+      "hashMode": "binary",
+      "sha256": "AF87910A6F957D5F2C69C46F8F60D41B9CC0FE090F5F95850A31495F9BDBC12A"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.carapace_full.png",
+      "hashMode": "binary",
+      "sha256": "F1B45E4AFB6FEF3FF167C2CEABE367BEEA34A10A3AFF1D40AB72CC6F5924201A"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.carapace_medium.png",
+      "hashMode": "binary",
+      "sha256": "10884F6B425C7F3AF771DC150E6C17A50BFBD06A2ED0970EDECFAB3ED1F95F6D"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.carapace_small.png",
+      "hashMode": "binary",
+      "sha256": "7B798D02137E3208B524708F8633A0460B339791701C7896EAEB1D9030F7EB1C"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.card.png",
+      "hashMode": "binary",
+      "sha256": "62E6EA70D33CF68E56466708336DF989746803004F0C75641579AF4E852DB720"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.card_big.png",
+      "hashMode": "binary",
+      "sha256": "ABD8E4C85AF221EFD1DBE4E3ED6FD25F4028ABFAA298D08949BDF9FFBFBF7449"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.crate.png",
+      "hashMode": "binary",
+      "sha256": "87071104D070E16D29D0889B9D2A3275A29E21388C5A90BA319BE0C3E812A755"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.implant_compat.png",
+      "hashMode": "binary",
+      "sha256": "5108EE7F42558ADE7F3EE7ABEE63E48974DCDA2E903318D871C27C9B08D15F91"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.isomer_gel.png",
+      "hashMode": "binary",
+      "sha256": "104A2C92928F8D46EBD0D1C487CE41955422641D60E4F072EFFB52D07F2218DB"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.isomer_reactor.png",
+      "hashMode": "binary",
+      "sha256": "954E776DACE71E3BC2E62F5FADA25CFC655F0E43B6DB172EFE1A0637951E48D4"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.isomer_reactor_running.png",
+      "hashMode": "binary",
+      "sha256": "8EA12E48C2078D3D2220E89BB112958FE4740CD3407BBE383C50BD7003CD343D"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.isomer_vial.png",
+      "hashMode": "binary",
+      "sha256": "546D1D0E02EE0E2B85F8F832F410A8F49D2B0C316672FBDF2FEFF04B49992B73"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.pain_blocker.png",
+      "hashMode": "binary",
+      "sha256": "61B1FFD8C3FD26DE1381755C60700DB0FF81FFC0152A8A6781B3CB2E575BCC6B"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.rejuvenation.png",
+      "hashMode": "binary",
+      "sha256": "153CA1F96B3E94B33B38F0B3E9B1DBD4FC44F5CEC274871EF50899022E0F0054"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.silver_blood.png",
+      "hashMode": "binary",
+      "sha256": "57EE8028864880EF10A61B7677C645C06704822B428D75D5F6B9EEE78389E87C"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.silverblood.png",
+      "hashMode": "binary",
+      "sha256": "0D93247BFD93933AEAF67F68D63E928BC46F8C71EFADDF7877D084A4FAB7716D"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.silverblood_large.png",
+      "hashMode": "binary",
+      "sha256": "EC8D7F971B2A924A5B5D7572D2F5C363C3F591581BABB8B1F3564F7F1FEF0E3C"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.silverblood_small.png",
+      "hashMode": "binary",
+      "sha256": "71E50D1827837E1A0C5A0403561CA23C173B86A8B388AD4F32D6C768BAB144CD"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.carmicheal.stamina_booster.png",
+      "hashMode": "binary",
+      "sha256": "725EF8524FE6AC3DAD33E67DC8F34346477512B77F65D6259198051FCC4DE5A7"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.davre.banner.png",
+      "hashMode": "binary",
+      "sha256": "B6417E505F20C96194B04BC8DF66A3633C3156C1907FC751D3B440B596CBA1EF"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.davre.canning_machine.png",
+      "hashMode": "binary",
+      "sha256": "63FF8FC11B5807ECC5F4528A1C689CD07ECAEAD9E0733893EBE8310270C04309"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.davre.canning_machine_running.png",
+      "hashMode": "binary",
+      "sha256": "E6A7B0B6CD407732455EC20A7F3ADD72DA88DB6B1E5CE16234457F8B2A32F124"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.davre.card.png",
+      "hashMode": "binary",
+      "sha256": "EFD732B45FDA897FC644CF2C8CE21AD933C91E85CB82F8003E84A83A1272EEE7"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.davre.card_big.png",
+      "hashMode": "binary",
+      "sha256": "014CD326F9231569396FFA5E689AB65BDD70B82F3789FF82B17F85E4527C5E1D"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.davre.coarse_minced_meat.png",
+      "hashMode": "binary",
+      "sha256": "E32A4BEB7929D522FF6EA8448F91EE4D87DEE3BAEA43D50916E15F1D586FD286"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.davre.crab_stick.png",
+      "hashMode": "binary",
+      "sha256": "BDF020DAE5B3633F7035B3ED08131D60A96265BBABF98277E6D59A4CB595E4E8"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.davre.crate.png",
+      "hashMode": "binary",
+      "sha256": "E051ECD9A4A8F116F01F75BF3B3E62D3EFF1259205CBF045968E328FD6381C5E"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.davre.fish_can.png",
+      "hashMode": "binary",
+      "sha256": "AA4048DB32212F4FB1462A370A6878A4042F27F713D0C5A7DDB318139C1AC13B"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.davre.fish_mince.png",
+      "hashMode": "binary",
+      "sha256": "81D4096321905487891775B32FB3A4B0119703D5A3C1B4C0B076883CFB5BCB17"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.davre.fresh_meat_can.png",
+      "hashMode": "binary",
+      "sha256": "93619E2573356C9BC1D0562B8307083DBA879F64E5BADB10F9D9A4D02A80B393"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.davre.leviathan.png",
+      "hashMode": "binary",
+      "sha256": "CE7516807EDCE5A2AC7737F88E4D25C4DAC6937B6CAD39EBFCF6F3E24ADCCF24"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.davre.meat_grinder.png",
+      "hashMode": "binary",
+      "sha256": "4C39AE71769DA98CE89B3430518BCCC1116E4FF7CA4D6A1D8D8790BA52C85252"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.davre.meat_grinder_running.png",
+      "hashMode": "binary",
+      "sha256": "E547BBC6C909FFFAF3CD03ACCE4920F800C9B65795937AE2C654FBDCE68F1B2E"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.davre.minced_meat.png",
+      "hashMode": "binary",
+      "sha256": "3637336194AD60A8D3274F73E9637B6E8B7FBA9F58CFB055DB2D9CA761ACDE82"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.davre.nutrifruit_paste.png",
+      "hashMode": "binary",
+      "sha256": "B300F1FEC0E6A538579B1DF65FD713C4834ABE4F9927F0958BB65D988273D698"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.davre.seafood_sealer.png",
+      "hashMode": "binary",
+      "sha256": "12E1691A8F308A0F8D17B22B87C2E8BA903C66C7EAE0DBE0630C364FAF4FDB16"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.davre.seafood_sealer_running.png",
+      "hashMode": "binary",
+      "sha256": "588A11BD4A2223F5E0F6D0CCFC850546B20B97A93CC82A0C08F050FB23EE4EB3"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.forge.custom_dagger.png",
+      "hashMode": "binary",
+      "sha256": "F25BA33EB4D5943410623A739B4B292E3265CC3938D496BD66A8576E7A8534DD"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.forge.custom_machete.png",
+      "hashMode": "binary",
+      "sha256": "2E4944E42903032D4D7ECCEF54D3EEBA36459A3CD08B80941FBF82683179307B"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.forge.custom_saber.png",
+      "hashMode": "binary",
+      "sha256": "612C62DE1658F6A7C331C48DF44CBDDC01347523453BA14F57F3E88772C991B6"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.forge.forge_anvil.png",
+      "hashMode": "binary",
+      "sha256": "8C9AE69AEAEA88EC78C448B6B504B178B7D3FD9692C8CF8E66754A279090D8E5"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.forge.forge_furnace.png",
+      "hashMode": "binary",
+      "sha256": "C344A54F23E90B75DD67BCB0AA69A7EB455789B8ADAEBC65915D3FE158A8A679"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.forge.forge_furnace_open.png",
+      "hashMode": "binary",
+      "sha256": "7BA93EA161BD11DD98A1CEFDF8A6BC2DD84AC917C8A74AF93782B1514207684A"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.forge.forged_billet.png",
+      "hashMode": "binary",
+      "sha256": "3EC696D6D50A09AE028EC8E86C3789FBA59767BAF557D149D7073D9DF9D8071C"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.husbandry.rat_wheel_generator.png",
+      "hashMode": "binary",
+      "sha256": "128F985442A15779F8468D2B8A021F574E9A176F7FB1D21BA471FABE43104CFF"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.husbandry.rat_wheel_generator_retrofit.png",
+      "hashMode": "binary",
+      "sha256": "4ADEEDE689FD18E60052EB02D74BAF0124459ED9E5D7ECBC8740127D0078984B"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.husbandry.rat_wheel_generator_retrofit_occupied.png",
+      "hashMode": "binary",
+      "sha256": "07E1D50605C28C326B8CD629B4190443BC185EF5299B64635D35D4736E37B342"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.jackson_private.cargo_sort_controller.png",
+      "hashMode": "binary",
+      "sha256": "5DC67BA185BD174506E1B3EA59792CC69787128177FF559645625B8682035F9B"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.jackson_private.cargo_warehouse.png",
+      "hashMode": "binary",
+      "sha256": "CF89C1E2D34A64862C132740FB5B16B64EE9CAEBDC5AD59F636F374462AE12AD"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.jackson_private.cargo_warehouse_module.png",
+      "hashMode": "binary",
+      "sha256": "953E90BB6C21DD49EEA94B16B1D9227FE937BBFA90F460B2C1514A3481198905"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.jackson_private.crate.png",
+      "hashMode": "binary",
+      "sha256": "E468B3AC38FE78DBAD2EB7481608FF0C940D0E580548FC52B1F5CD1442D24DCE"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.jackson_private.fufu_doll.png",
+      "hashMode": "binary",
+      "sha256": "B14B904EB88EFB59627F34FA642C485B4A80DD6343552C14D53A954D28EDCDAD"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.jackson_private.mango_backpack.png",
+      "hashMode": "binary",
+      "sha256": "F0D74D095474E3B2B1DCA4CB70462042DB47A4A0E3C42B232E843EB6A0C41466"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.jackson_private.mango_warehouse.png",
+      "hashMode": "binary",
+      "sha256": "19074CF5CDD9683647EB0534239F2A7F83ED2B431DE8A89FA8B0DEB145DFBE0D"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.jackson_private.production_work_bay.png",
+      "hashMode": "binary",
+      "sha256": "14EC5B285D90B60046B56DFD10D150AA2E1BCF025EA6A68DF73954F1081A68B0"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.jackson_private.ufo_backpack.png",
+      "hashMode": "binary",
+      "sha256": "494EE585F191F59E2541F3DBC56BCC020994A77A714683968B87F7811B354A7E"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.jackson_private.waste_battery.png",
+      "hashMode": "binary",
+      "sha256": "01FA00624A79E84AA2637647A3703CDE3D466AAE8F0CB34ACE73AC47693CAC94"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.jackson_private.waste_battery_empty.png",
+      "hashMode": "binary",
+      "sha256": "3BBED4D4B6CA9A82339D1FDBB8FC2DAF4B9C9304C337FA5C5E10EC14DBD0B4A7"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.jackson_private.waste_battery_half.png",
+      "hashMode": "binary",
+      "sha256": "B80F3D0518D7FB14014D4C11FE8616036B5A488AD718D0CCC19BF001E66B1DEA"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.malice.agent_cert.png",
+      "hashMode": "binary",
+      "sha256": "C22B93067CF42653333BFDD617E3F34DDAE43FDB436E869FFF213DC3ADC8BE31"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.malice.friend_medal.png",
+      "hashMode": "binary",
+      "sha256": "15AB7DFAC40E8145E0A66D0EFBEFA39D42C4ECDADC32CB95B513EDD288765F3E"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.malice.lower_rep_cert.png",
+      "hashMode": "binary",
+      "sha256": "36695E02B33C8C2E8216DD7D011F71C06EF42D0D4AA03960404903EB7464B234"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.malice.rebel_token.png",
+      "hashMode": "binary",
+      "sha256": "1B96C7596E3D4E6C010CFC2B13F7559D24B287D6AB85FACD0A5E6E65A8D1D230"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.meridian.banner.png",
+      "hashMode": "binary",
+      "sha256": "80E4DC2D6417BBF13B60D6FF34539D672103D003A40BD392E2473FE1A2E9CD91"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.meridian.card.png",
+      "hashMode": "binary",
+      "sha256": "D78099802AC7DBB443B00923384FD9502CE0B0865A35ECEAEE77A2755A221D50"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.meridian.card_big.png",
+      "hashMode": "binary",
+      "sha256": "50DE0150DD0C911E2B399AE4E75D4C510E54C2F589CF9BB8A1B1E48FAF2DA864"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.meridian.crate.png",
+      "hashMode": "binary",
+      "sha256": "25EDFEF9395D100F7528CF7D7E39E60E60993FC570DCBC9CC1D731BB3E35697F"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.meridian.meridian_cert.png",
+      "hashMode": "binary",
+      "sha256": "FC02AF0F74B0DD2028AC1333767C0BB832DAE5717D315053E8231D28144F2B76"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.meridian.rosen_revolver.png",
+      "hashMode": "binary",
+      "sha256": "7768216F53712D56DF73CCE3A58412DBC4BDFB635FE6F4E08BB9ABCDED626CE3"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.meridian.rosen_rifle.png",
+      "hashMode": "binary",
+      "sha256": "5A0040B1E9FA1D8AE32CF80CB603C0ED475AAC40326B5FCA6F9B61BB3D8C80B3"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.pastel.banner.png",
+      "hashMode": "binary",
+      "sha256": "CBD3EF18E1237C2A96D50F4464C755257806D34CD7A2381174975DDAB7E4CC9C"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.pastel.card.png",
+      "hashMode": "binary",
+      "sha256": "ECFF68BE6EB5951E7FEAA2DA3DB5C098EDC90EE86F118DDE4DFDFBF6BC9BCE9A"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.pastel.card_big.png",
+      "hashMode": "binary",
+      "sha256": "CA6453A30C06290995741C00D27F6A6A6E60DBDF3A4F5086ABFCA49B879FDF37"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.pastel.crate.png",
+      "hashMode": "binary",
+      "sha256": "BE36D2B327062AA8F60B39C3CC3D09812A5AD832DFD6F2EDFE810462813CC07E"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.pastel.hemingway_limited.png",
+      "hashMode": "binary",
+      "sha256": "F93AE7012AEAB193EF3F73D5BEC6DD175D28A27BC4C5FB30DDC985A0A7AEA897"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.pastel.hemingway_limited_overlay.png",
+      "hashMode": "binary",
+      "sha256": "3AE0AF5F65E7F27066782F1D62FFECFBE68502E8A2A5EFA9ADD3031B5B7B540E"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.pastel.hemingway_patch.png",
+      "hashMode": "binary",
+      "sha256": "A88267EA1D72724E2E84D6E7B818EFA436969DF9C5869EA8BA2BEB21C29D8851"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.pastel.hemingway_stamp.png",
+      "hashMode": "binary",
+      "sha256": "387E12AD9141D84BF5F74E529CF7B1E536454BFFDAD623FA401346AAE8C369E9"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.pastel.loose_cigarette.png",
+      "hashMode": "binary",
+      "sha256": "65D42AD80089436E21F6A00AAA2719E5F05AA33EEFD10A7FB279AD0209064D7A"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.pastel.packaging_machine.png",
+      "hashMode": "binary",
+      "sha256": "F41709B7562EF7A9CB12221B2B506C535323E0A9245BA11E602F653FBAD2D03A"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.pastel.packaging_machine_running.png",
+      "hashMode": "binary",
+      "sha256": "90A8A47F54DC1E6C81D17D030781066A49847AFBA4A27D628FD126EE8BA4E66C"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.pastel.pastel_gloves.png",
+      "hashMode": "binary",
+      "sha256": "B8CC8136DCD4F6E8C61307A755D6086E3C54073C4EAAEED694221ED0A232DD3A"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.pastel.pastel_sign.png",
+      "hashMode": "binary",
+      "sha256": "599D7F6C52B7439B5955AE18EE6A1BF68ABF0350AA7F1D759BEFAC268E79B043"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.pastel.rolling_machine.png",
+      "hashMode": "binary",
+      "sha256": "C4A69E360DA34495FE96A018FA694CB561A1826ADB4E3931A97A5D416C53BD7D"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.pastel.rolling_machine_running.png",
+      "hashMode": "binary",
+      "sha256": "8EF6FFE2734568518060339AFB7DAA546FB2FCA11AA9B4B5F5DBF18744D26642"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.pastel.tobacco_leaf.png",
+      "hashMode": "binary",
+      "sha256": "E098370A6CEA06C2E8A00E0D3742C21B5C33BC3ECD23A3891FB11E197C8F00E2"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.pastel.tobacco_leaf_p.png",
+      "hashMode": "binary",
+      "sha256": "6C994C42FFC3FA5B0600ACCFB8461B0BFEBA34D0037197E91CEDA42A7C7E5431"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.pastel.tobacco_seed.png",
+      "hashMode": "binary",
+      "sha256": "D84B81F9AC03D4B45B1B05D6AE1B84B921DBAB44159CA502ADCE12100AD82A5C"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.banner.png",
+      "hashMode": "binary",
+      "sha256": "8E0BFA94477A73C4F8AC222E837B294F00CB20BC33F0C668C4CF089503492FF1"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.card.png",
+      "hashMode": "binary",
+      "sha256": "055A43FE6A4000D2453A26927CF55411705B941400779C2801A0D81496E68A59"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.card_big.png",
+      "hashMode": "binary",
+      "sha256": "2DEBFC0B9E7915EE9BB552501E44DE01929C771EA7F3EC996A2E95923A20A146"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.crate.png",
+      "hashMode": "binary",
+      "sha256": "E0291978DBF89F8B1B23E44DA389D1B496018F6FA5AA77AA58D1D9C929E19556"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.oilflower.png",
+      "hashMode": "binary",
+      "sha256": "4B3C7CB0F722BF00C7388F30566642342CA74C1B062A7FB87FF7B592A0BEB90A"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.oilflower_p.png",
+      "hashMode": "binary",
+      "sha256": "3197A23CF734E9766D17EBF24B8BAD525B5420A570663FF721487037A3437388"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.oilflower_seed.png",
+      "hashMode": "binary",
+      "sha256": "AE62892CFF60819FC1A242E072862E806626CF1CC454C06D3951D9186B0D9B21"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.perfume_base_oil.png",
+      "hashMode": "binary",
+      "sha256": "DD10F9C71709BC28C7C0B4D55A89B42FB028A8A71EED22E9AC6EFCE0B5FCBFA1"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.perfume_blood_collector.png",
+      "hashMode": "binary",
+      "sha256": "3F52765E42BBB04EA4F2187B5EDFC832F1100AA5F7D458628FCC55FD97CB13B6"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.perfume_blood_collector_running.png",
+      "hashMode": "binary",
+      "sha256": "29319833D3B64AD7F19A572DD118513E63F00AFF1039ACFDA49F0DE9A471C853"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.perfume_blood_extractor.png",
+      "hashMode": "binary",
+      "sha256": "F13D87E4F0841BA30565A07FFE0D77468DDD132ABE691A10C6EA46948E5C5A25"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.perfume_blood_extractor_blue.png",
+      "hashMode": "binary",
+      "sha256": "0315486BAFA577AD78ED40EB8C94679FFDD58643CD971D0A8030D1AE4BE04799"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.perfume_blood_extractor_red.png",
+      "hashMode": "binary",
+      "sha256": "C7BB1710696E9E4389606683C61EBB4B4FA9F7E94E0DFAF18BFAEDEC7E0E23D0"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.perfume_blue_extract.png",
+      "hashMode": "binary",
+      "sha256": "974D5DFE74B0CF902C230EBFA1A3EDBA244A639572C0D653150EB7EA11337D03"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.perfume_extract.png",
+      "hashMode": "binary",
+      "sha256": "541BA3C34BE2531EBCEEC93D7742B7F360D18300AB82AF37D4F8A0A0AE4B6C6A"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.perfume_mixer.png",
+      "hashMode": "binary",
+      "sha256": "E44B3C03B625F557FF5A7B97B13B666B4F3D7CAA48A178F197C205AC6CC5D8E0"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.perfume_mixer_blue.png",
+      "hashMode": "binary",
+      "sha256": "CC92A922B891AF6373ADC57680EB27BC2D123BDFEE2CF24FCC44C4F6B86585E9"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.perfume_mixer_red.png",
+      "hashMode": "binary",
+      "sha256": "76483A1C26965FEF5155E806C661C48335AD796921C129489D5A6DF2D456E0CA"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.perfume_oil_extractor.png",
+      "hashMode": "binary",
+      "sha256": "D559AAED2534BC355FD90726F4136D3269F1FD949551465BAF50AE867DB69777"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.perfume_oil_extractor_running.png",
+      "hashMode": "binary",
+      "sha256": "CCCCE26B73096C7518009724CA9A3E11128869DD6B4FE92721E7926118E8166F"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.solana_candle.png",
+      "hashMode": "binary",
+      "sha256": "4B4BA84A5CB74E571A088385CC5E5DADC45FD3B1A517EDB042697758D5018F99"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.solana_candle_lit.png",
+      "hashMode": "binary",
+      "sha256": "E9DE1855A27DFC82453A4FD69F7B412233D4883FA6E40AFAC4C3E038E947C2AA"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.solana_elixir.png",
+      "hashMode": "binary",
+      "sha256": "C5C9FB31454E19B346C58598C369A4EA138C248B77D9BACB331FAC615502021B"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.solana.solana_mask.png",
+      "hashMode": "binary",
+      "sha256": "1D8AD60578491907A0B3BAC89266AA2002891D42B9A7C4117AA55A2182EDD74F"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.spacer.anchor_cell.png",
+      "hashMode": "binary",
+      "sha256": "A0FBD232CC05E4670D4E8400A739FC44FD91EFA5A03065CA4BA3EE8573F69DF0"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.spacer.anchor_cell_empty.png",
+      "hashMode": "binary",
+      "sha256": "5D1776BE306A184AB22B06CD649050040A3FA382E625F0FF33198DE49331B543"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.spacer.anchor_cell_half.png",
+      "hashMode": "binary",
+      "sha256": "DD6D175545350AB85ED62542EAD232E636944D183CE7A2C792E3F14BB058BEBC"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.spacer.banner.png",
+      "hashMode": "binary",
+      "sha256": "D992FE63851B3310D764925C53BC1F2D4EF08A4E66526ECA7832B8B6E067892C"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.spacer.crate.png",
+      "hashMode": "binary",
+      "sha256": "96298FA30F011C17EB7382F62FDE4A90EAD8D4BCBE914C0AB9A9BA2DF8D0E02B"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.spacer.freedom_walkman.png",
+      "hashMode": "binary",
+      "sha256": "6937049C42DF2E312D9B07EFF2E31E4BE11F793357CC896E65BEE8994B46E3FD"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.spacer.mutual_medkit.png",
+      "hashMode": "binary",
+      "sha256": "BF830743E5DBA0E0339063F7ECB54DBAE6601921B3BD2E1026193F1DF4C2A5F4"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.spacer.zhuoyue_battery.png",
+      "hashMode": "binary",
+      "sha256": "7B9E6558F70C17187A104ED11EED17BFB39DFD177FBE5A4EE1995B5DDA9DCC04"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.spacer.zhuoyue_battery_empty.png",
+      "hashMode": "binary",
+      "sha256": "7F7B3F16D0F8E0E0AB3827526901129459079B5188004809689F4F86745E39BB"
+    },
+    {
+      "path": "src/Assets/CorpPresence.art.spacer.zhuoyue_battery_half.png",
+      "hashMode": "binary",
+      "sha256": "258DCE0AF03B3830F68B0052BA68555C1E3E87583DCC93B897579FC46CEB3F6E"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.carmicheal_isa_2x.png",
+      "hashMode": "binary",
+      "sha256": "84D8D5E49C6DA583F8B284394924B328925E4DC394ADEC4D4B8805BEFB1CAC5D"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.carmicheal_isa_3x.png",
+      "hashMode": "binary",
+      "sha256": "0779D7F1FE7F8A9E38FA955CB1BAA1FF29A790A796DA4DA159CE1D855AC26016"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.carmicheal_isa_n1x.png",
+      "hashMode": "binary",
+      "sha256": "1376C72A75244F85E5B3F7EB3C854637F3C5BC7D17CB99401A6F6ADF5DBE2861"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.carmicheal_isa_n2x.png",
+      "hashMode": "binary",
+      "sha256": "708E1FBA29F17A77D260A1327AD6F4E1158FDC099C59C5962DBB5B6A63099162"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.carmicheal_isa_n3x.png",
+      "hashMode": "binary",
+      "sha256": "AFF85218B3B313E87A74892EF7C55E20088FCDA0C43629DF558E1D3FEDDACA12"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.carmicheal_isa_s1x.png",
+      "hashMode": "binary",
+      "sha256": "C405DAB5AE7B25077F29F642ABF5D2CD3858AAA8A3E48462C086A313A5F84E50"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.carmicheal_isa_s2x.png",
+      "hashMode": "binary",
+      "sha256": "15334EA1C28620BCF26CCF33F0A900BA8F34643F096C1D2FBCA9126BFE7CD55D"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.carmicheal_isa_s3x.png",
+      "hashMode": "binary",
+      "sha256": "B3AB4CD52EF4D43F8D3404FEBCF9BB9A964D0FE1DE903397EABC0ED84132368F"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.cartel_shizuka_s1x.png",
+      "hashMode": "binary",
+      "sha256": "09B52EEB86D37B634A0DE56F5E289AC11A0575D9B05592E0A52756816D2A49E4"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.cartel_shizuka_s2x.png",
+      "hashMode": "binary",
+      "sha256": "8D707BDF51B18C3B0403B5D8131DDA44045A42FA4502C683B8223056670EC616"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.cartel_shizuka_s3x.png",
+      "hashMode": "binary",
+      "sha256": "A30BC91C4A5A0FD02164A97B28ED24A4097D4B588FF4ACBABEAEBFDAC519FA07"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.davre_doreen_2x.png",
+      "hashMode": "binary",
+      "sha256": "30B0CF072A371E6B2CECC3CA65529B5782CB3DBC38C361CCFF1DB70FBC9A8B5F"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.davre_doreen_3x.png",
+      "hashMode": "binary",
+      "sha256": "569DBC84979D01F0C32B3A2AFA853C51A7409EF5C0C6BAD4197BF314F61F9C45"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.davre_doreen_n1x.png",
+      "hashMode": "binary",
+      "sha256": "5B9BD64488C926AF6587C857189419AAD2C1033B92332BFEF838A9CA477F173F"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.davre_doreen_n2x.png",
+      "hashMode": "binary",
+      "sha256": "D8CC5AC12DDF6FF15E1EFF3E514BCD1FA9FB00CD88FF790D98E6B0F23DCD2495"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.davre_doreen_n3x.png",
+      "hashMode": "binary",
+      "sha256": "9EAE745B6BE463C334A5923CB20DEFE82639262BCA4749303AFD01322B6E37F2"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.davre_doreen_s1x.png",
+      "hashMode": "binary",
+      "sha256": "07C8809E4A7190E007091923F7FBE87CE062CFD09DD9ACF4FD7C73DAAFF1DEDE"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.davre_doreen_s2x.png",
+      "hashMode": "binary",
+      "sha256": "F700E829D05D73885D9E21C0898D8988F5452E6162FEBA6789B738FDA26D828E"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.davre_doreen_s3x.png",
+      "hashMode": "binary",
+      "sha256": "B7B78459523DDA7ED44DA167E06C86BADE2E4BB3ACD58DFC73886CAB25B0E626"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.lower_machinist_s1x.png",
+      "hashMode": "binary",
+      "sha256": "7EDBF617EB052BA027D553AD80C363AF987BD906B4D83F17A7A25ED102DB1400"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.lower_machinist_s2x.png",
+      "hashMode": "binary",
+      "sha256": "DCCB7192FE9F48D886837DB8134CD8AF3166C226ACC1E4A01696863462F6F868"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.lower_machinist_s3x.png",
+      "hashMode": "binary",
+      "sha256": "A3B082C8D891B3FFA837D6DAE33BB23AB809DB2D1B62890C6388C70296DF8A99"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.malice_envoy_n1x.png",
+      "hashMode": "binary",
+      "sha256": "805D00F1DFDEEF309992125BF4C5F32A44E4A63D283B5056EA9500981A614F15"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.malice_envoy_n2x.png",
+      "hashMode": "binary",
+      "sha256": "5115CFED49BF384746ABE25476D0C85A6AF85DDDE468E6B148D0B8CD73E7318A"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.malice_envoy_n3x.png",
+      "hashMode": "binary",
+      "sha256": "4E159CE827C3BCB0B74E43E248E2B1DD6CEC65ED85C646DCD7AA243CF467697B"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.malice_envoy_s1x.png",
+      "hashMode": "binary",
+      "sha256": "372AA169EB5FB7240655D0BA30867DAEA15D24514533F2A222A89EA7770F970C"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.malice_envoy_s2x.png",
+      "hashMode": "binary",
+      "sha256": "476BDBC3E18402286CA2347E03F579450F2F9289FE99E00A3352025922970875"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.malice_envoy_s3x.png",
+      "hashMode": "binary",
+      "sha256": "56E49E19B9BEBE611302CD1B93328C57FA04F903BF475326C6972FAD5C7B5263"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.meridian_rosen_2x.png",
+      "hashMode": "binary",
+      "sha256": "969C604BD3BAA7089245CB2964A36E64B3153BC640AE845BCC7878E9A7FEE3BA"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.meridian_rosen_3x.png",
+      "hashMode": "binary",
+      "sha256": "92945941A933EB445E279AE90E189CC69E193AC1F523B4A1E40ABBDA4877BC4E"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.meridian_rosen_n1x.png",
+      "hashMode": "binary",
+      "sha256": "E90B483280017B41A999ED9FF59D6E6A87D5F85A277DB1375906CB59DD506137"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.meridian_rosen_n2x.png",
+      "hashMode": "binary",
+      "sha256": "D8CEF084F3880B2E07F66624DB75F86929F4D050FF74C11AB0F92C6D0F99A4E0"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.meridian_rosen_n3x.png",
+      "hashMode": "binary",
+      "sha256": "254FF54256062C6ADA2B949ABF65DF0D659F6B9F4E1AD932D7FFB6FC56E918BD"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.meridian_rosen_s1x.png",
+      "hashMode": "binary",
+      "sha256": "DCEF4801F31B18D4B1D618476B8339D456EF7740F274AC084E723D7C795B17DE"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.meridian_rosen_s2x.png",
+      "hashMode": "binary",
+      "sha256": "D9EAD2A701B06431A8749DF97A17570F86353DB44517DEDE147988B2A9C4A630"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.meridian_rosen_s3x.png",
+      "hashMode": "binary",
+      "sha256": "6510C4EDBA94094A8AF31C80290E104C731311C3558CB92EBC1B57D1B3FC4546"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.pastel_milo_2x.png",
+      "hashMode": "binary",
+      "sha256": "98799134839AA705889553AF23A7C981C73C63607122B0FA78C68F1E07B643B7"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.pastel_milo_3x.png",
+      "hashMode": "binary",
+      "sha256": "93EADE5749F8B210C25AD6C68DC2FB7C09579CD2347234BFE40C87C34ADC9AB9"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.pastel_milo_hemingway_2x.png",
+      "hashMode": "binary",
+      "sha256": "EDA71979F995CA9379F1403064E82D434CB24D88420A593D35DE3C53151D2D9F"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.pastel_milo_hemingway_3x.png",
+      "hashMode": "binary",
+      "sha256": "A48763773E810AA7F51D9848E7678CB3950B525E843867A6255B2F737B2DFB70"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.pastel_milo_hemingway_n1x.png",
+      "hashMode": "binary",
+      "sha256": "85C34BF3AE45BD53BBA0C607B460071B84088531B8418E899CE41F2638584A06"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.pastel_milo_hemingway_n2x.png",
+      "hashMode": "binary",
+      "sha256": "8897B02077155502FA2AD04F0379814EAF958289018E835F7F558FAFAF08D942"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.pastel_milo_hemingway_n3x.png",
+      "hashMode": "binary",
+      "sha256": "717C0258D39DE565FFD26CD65F9184F0B89EFCB6CAF4E05F8125D271C06F1C19"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.pastel_milo_hemingway_s1x.png",
+      "hashMode": "binary",
+      "sha256": "0084DD0E6CD1A27BFABF49B3F94003FDCD562386C3063CCCF2A486FE8AFC6FD8"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.pastel_milo_hemingway_s2x.png",
+      "hashMode": "binary",
+      "sha256": "BA87F5BF8B9B321FE81347EF1327B396429FC7730CA636C2DF2418ED18CFA6A4"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.pastel_milo_hemingway_s3x.png",
+      "hashMode": "binary",
+      "sha256": "65C2E18978267794358EC7D7155DD0284A50E61F70F8F8C21B6EB223C9D00A7A"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.pastel_milo_n1x.png",
+      "hashMode": "binary",
+      "sha256": "CF9145CBEF4F82FDD855B07DEDF19C791481493A04F35B0703C7F8DE7D66C467"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.pastel_milo_n2x.png",
+      "hashMode": "binary",
+      "sha256": "F3A017BEB0CE484E5CDDD77716A24AC8CDCB044593CB9AD7E5A39AAE8A6204E9"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.pastel_milo_n3x.png",
+      "hashMode": "binary",
+      "sha256": "5E34A11900DE91731FFB9D87AEE3F5D2AD74B3BB01E6E34714D86A5C997F6585"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.pastel_milo_s1x.png",
+      "hashMode": "binary",
+      "sha256": "86D29326E94F06C0B0A1F3EE48AE93B9A661F83411722BB95739240B1BB9DEAF"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.pastel_milo_s2x.png",
+      "hashMode": "binary",
+      "sha256": "9978B3DF9EB2263A996C12D49A42D91CA5D919969FD7D44DFA28D7B24EC85093"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.pastel_milo_s3x.png",
+      "hashMode": "binary",
+      "sha256": "C6C677FD5D1CA0EE46E9120E765DEB9C06768A14FC9FC8258AFCDFBD15386DBC"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.solana_seline_2x.png",
+      "hashMode": "binary",
+      "sha256": "B0D2CC4E2EB1AFBE1C79C8E6085643737295CE25088B6A04774D285A9301F222"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.solana_seline_3x.png",
+      "hashMode": "binary",
+      "sha256": "74D2AD7EE133B314E183307E1A3411DE7EA9478340E12395BBE78FDF16BD5E47"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.solana_seline_n1x.png",
+      "hashMode": "binary",
+      "sha256": "EAA66E13021939FF9B1A35A9486F5B963B9B0E04A82519533C28F549FF6F3F19"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.solana_seline_n2x.png",
+      "hashMode": "binary",
+      "sha256": "B159F016787E81F3BA4A312136699A417B8DFCD234F05BE2BB6E3EAA36800BCF"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.solana_seline_n3x.png",
+      "hashMode": "binary",
+      "sha256": "C2ED8277B29B57648070E8727831BC30C4F96517AE6A3FBE7241B198D531D8CF"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.solana_seline_s1x.png",
+      "hashMode": "binary",
+      "sha256": "0EE6CBF6F22446FBD170C4D97FE6230328C5346E6D996F7582331CD99031358E"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.solana_seline_s2x.png",
+      "hashMode": "binary",
+      "sha256": "A0750099266BE1904E73BE74BC0C17272F2D4A6A018C6A99ECBA32ABF46F9ABF"
+    },
+    {
+      "path": "src/Assets/CorpPresence.portraits.solana_seline_s3x.png",
+      "hashMode": "binary",
+      "sha256": "4DA3F2C483524EE257F34D2A9311A479DAF90E8BD78288B98C84982EE686CE57"
+    },
+    {
+      "path": "src/BuildIdentity.targets",
+      "hashMode": "utf8-lf",
+      "sha256": "4C4EA8A49F7A1118E03975FFE4C694A8C2D22965B408FAFF2226D62445B4B983"
+    },
+    {
+      "path": "src/CorpPresence.csproj",
+      "hashMode": "utf8-lf",
+      "sha256": "3440B22EA6E644193A8B892509F3D2DA82CE6E355D8FD6CF510E310BD88AB4CC"
+    },
+    {
+      "path": "src/CorpPresence/Characters/CartelShizuka.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "67932B4A5A7A14AC9ABEFC98FF19BC8B2583FE79C4109BDF1E4A43C7A8CE3431"
+    },
+    {
+      "path": "src/CorpPresence/Characters/Character.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "2AB1CDE5F32B011C64E2E4033C495D25530C41DA457E58B60D5823C77B0F9B05"
+    },
+    {
+      "path": "src/CorpPresence/Characters/CharacterState.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "D5BD35326BE7166C5C22A677CD0F41937730BCF32863003B1586E641CA777143"
+    },
+    {
+      "path": "src/CorpPresence/Characters/CharacterVisitSession.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "B6A51349C72D48EB046E4D1F408E5086271E8B59A3DC923CEC3E4228CAE22471"
+    },
+    {
+      "path": "src/CorpPresence/Characters/Choice.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "8847B2267FE28A89ED3067858DE4D0B4F43712C3331F33D263892D2A6A8AEF64"
+    },
+    {
+      "path": "src/CorpPresence/Characters/Doreen.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "AE4B414E237A1B969664D10BD15330ED09C506512E49D776474E94AE5B87232F"
+    },
+    {
+      "path": "src/CorpPresence/Characters/Engine.Dialogues.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "27B7AB2358E4F70B358D0651318367B39097823404A0AC70714F85B435794982"
+    },
+    {
+      "path": "src/CorpPresence/Characters/Engine.Scheduling.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "415EAEEA7B71C0470173EAA22E7B8DD30D289EB2F7EA9B1E4C3D43DFE7C146F5"
+    },
+    {
+      "path": "src/CorpPresence/Characters/Engine.Trading.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "7B909F418AEAD2356A635493DDDE96F6A28018F06C0D0773E88820DD5E68E95D"
+    },
+    {
+      "path": "src/CorpPresence/Characters/Engine.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "95AF8D7FF60F61930232A035500A264F294E5EF6EEFB5D6B4D6BCD3E870E9997"
+    },
+    {
+      "path": "src/CorpPresence/Characters/FufuDollGift.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "262D5C0AE421AF3E078C5E1EE0690B23C8A0E81C30DC62DB7FB6260B2C42695D"
+    },
+    {
+      "path": "src/CorpPresence/Characters/GiftDeliveryGate.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "D4E3D1768AF7C6C323D068C54ECE00FF78563A66896BF74EFE82B2C32E7AB72D"
+    },
+    {
+      "path": "src/CorpPresence/Characters/Isa.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "1F43F718CE111E1059480BEA22D987C11B63814173A2294CADB0C2E028034B86"
+    },
+    {
+      "path": "src/CorpPresence/Characters/LowerMachinist.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "C0C2153D6F2BC179B02FF61202D520A35F466EF3D4B047082DF3BD38791A7540"
+    },
+    {
+      "path": "src/CorpPresence/Characters/MangoGift.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "EDCE3172ABA1FC58868C793D31636745B01535A45D3D29DC6F7443F74E3CDF2C"
+    },
+    {
+      "path": "src/CorpPresence/Characters/Mentor.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "A9F41D6756900CD4315426522CD1A571970691869C1A6F69B1CCA09FFA6BEBAC"
+    },
+    {
+      "path": "src/CorpPresence/Characters/Milo.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "01E642341F513CC920D071A419F7B04A75039639F0191434B40D4479DB19D42A"
+    },
+    {
+      "path": "src/CorpPresence/Characters/Rosen.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "438EAC15B6A2FE698FCEFDE0EB3DFFB46BE9537B8FC884227A685DA481AEDB90"
+    },
+    {
+      "path": "src/CorpPresence/Characters/Seline.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "771B39BD562F82740060615EC43452351EFEBB539045D6959CB3F5A8CD9855C8"
+    },
+    {
+      "path": "src/CorpPresence/Characters/SelineStock.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "0BA1E3C9BFB4678FA81938735EAF70648CD593B3FD6A9C0646559AC6CFA48E26"
+    },
+    {
+      "path": "src/CorpPresence/Characters/UfoBackpackGift.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "ECA677D486968EC6EAB5B4DA8056EF14E7FE75ED7DFDBA62545CF3E7719D314B"
+    },
+    {
+      "path": "src/CorpPresence/Characters/Visit.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "07F89721DD7EA7B37AF764B32EB69AB1B87CE7B98E465E3B878A47E49C576149"
+    },
+    {
+      "path": "src/CorpPresence/Characters/WasteBatteryGift.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "E959B60141520031FA1E5A0D641DBC21E9D6057C89FF14C2AD551FB6741C26C3"
+    },
+    {
+      "path": "src/CorpPresence/Companies/Brand.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "8DC7EE179574A6DC268A81287093E3E2BE58750D487DA06D0987CA4582B34106"
+    },
+    {
+      "path": "src/CorpPresence/Companies/CarmichaelCo.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "F38B2594A1EAAF818AB9940655A14FC5FD315DA5CE513946BA04E2E1130E9F0C"
+    },
+    {
+      "path": "src/CorpPresence/Companies/CatalogEntry.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "D7A572070A62C5572A37CA52184E70CBC026DFE513B1463F5730E22763D5AF38"
+    },
+    {
+      "path": "src/CorpPresence/Companies/CatalogPricing.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "18F318C282A5E39A5AF4DE5F64AD9D7E00169664A0D8D72042B300B255AAF995"
+    },
+    {
+      "path": "src/CorpPresence/Companies/CenContact.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "79866F71FD9847449F01DB9A3EE1CBAB193F286E6412FC30AF2E8BE207DF0FF6"
+    },
+    {
+      "path": "src/CorpPresence/Companies/CenFeederTrial.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "E5ED66824A4C1E81EBCE1031EB289C88CFB0C4E4725527813BF60C377325F24D"
+    },
+    {
+      "path": "src/CorpPresence/Companies/CenStarterKit.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "9B889402AF7C584988D73A8C0B9F3B12C3B4A6ECB5D58A0BE7DA811A3DCF97DB"
+    },
+    {
+      "path": "src/CorpPresence/Companies/CenSupplies.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "9DA52FA1A07C8F06B96BFB909F0F60F28DEA74FA1E4ED2BA650199296C868652"
+    },
+    {
+      "path": "src/CorpPresence/Companies/Companies.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "71CFCB6B813A96C96B27D32C1CF33A7FF9CEC15F18418C4035C2418D0EB8A8A9"
+    },
+    {
+      "path": "src/CorpPresence/Companies/Company.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "C57D3CDFCEC7F242AA57DB5099C78A0114A3B12B893A13AB8519E652551CF8B1"
+    },
+    {
+      "path": "src/CorpPresence/Companies/CompanyMoney.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "7C0A5A1D1D25B4CE0682279DCE03880966726982A81228A8BA077406506E710B"
+    },
+    {
+      "path": "src/CorpPresence/Companies/CompanyState.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "9E9FFCBB2077F4DAE2A6C5BD3C6730125B697E28FE0F39FABE6AE4D4C4E4DBCF"
+    },
+    {
+      "path": "src/CorpPresence/Companies/CompanyTransaction.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "3AA301A72A72C27D946216BFEFA830A02A603E46B312A78BEC1B1F5E3A80700E"
+    },
+    {
+      "path": "src/CorpPresence/Companies/CompanyVisitors.Deliveries.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "258627E84B12D32ECD9FB2F6730581113E1578795720B5420C579DB2B6037FCA"
+    },
+    {
+      "path": "src/CorpPresence/Companies/CompanyVisitors.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "6ABC31742A66BD8078AD95262FC1635712D669F5F4363BA99E083B9611821524"
+    },
+    {
+      "path": "src/CorpPresence/Companies/DavreCo.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "6CC52B6F42345E76B5B19176D7F17C84F25408158A86C194B823B14FE3117EC9"
+    },
+    {
+      "path": "src/CorpPresence/Companies/EscapeePlacement.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "C87BA1AD9ECF6A2551467D012CB96B87ABA7E3840A6347302E7DF34CF63589BA"
+    },
+    {
+      "path": "src/CorpPresence/Companies/FirstOverhaulQuote.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "568E04DD10D6BA8FE7476349905C1BB10E14C5DA2E7F50504E06E48AB9768890"
+    },
+    {
+      "path": "src/CorpPresence/Companies/JacksonContact.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "93877728F1B4D35C6AAF78112EBEF502880E308B6669FD7E4C0E1CAC92FE88B2"
+    },
+    {
+      "path": "src/CorpPresence/Companies/JointWaterWork.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "49BA8375C56ED55057B55F2B08FBC9BB0EF3845DEE0BE147859BE40706570C23"
+    },
+    {
+      "path": "src/CorpPresence/Companies/MeridianCo.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "D8D2B88EB889291D117FBD56DA1E7972A3BCFA8F7A52900B72FC20DC8474BFD9"
+    },
+    {
+      "path": "src/CorpPresence/Companies/MeridianCoreIntake.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "2EA2232DDAA2853CB4F29C44D35C351FE1B7AA98779D3DF9C6A89688ED65659D"
+    },
+    {
+      "path": "src/CorpPresence/Companies/MeridianFrameDelivery.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "2DF0A36E7124D98754EE4C8974F9A253DE398CA3898F80EA38B73FEEADC59FDB"
+    },
+    {
+      "path": "src/CorpPresence/Companies/MeridianIndustrial.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "C7E42FECF52EED7B0777FA251A0B76DF094A2AE27035CECB691AA28D56E84F6D"
+    },
+    {
+      "path": "src/CorpPresence/Companies/NightSettlement.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "0B35F1D0ABCAF17BAB73261996EEEAC152BC489A464C2F03E1E088D762E07D2E"
+    },
+    {
+      "path": "src/CorpPresence/Companies/Order.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "FE9099AB2AF798047F4FC27ADE43CD7FB5BD00B01C970A5FF7940F9FD3B8F3B8"
+    },
+    {
+      "path": "src/CorpPresence/Companies/OrderAmounts.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "1D3A81DE4B283173B8CEA9C6EAD7068E7FD4032657EC14CB1FBDAA45E465A60B"
+    },
+    {
+      "path": "src/CorpPresence/Companies/OrderContents.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "6658B028AF477B9D755212A35B8C820468EBC824AFFC485FCDF8014F4D16B325"
+    },
+    {
+      "path": "src/CorpPresence/Companies/OverhaulWorkshopStock.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "42DDC8F63B0F1DFC9B848058C2DE1E7ABCA294623FB4C17B44689FFD1C65735E"
+    },
+    {
+      "path": "src/CorpPresence/Companies/PastelCo.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "19647DDC59CE00DA8815F990A680ED7B9F09267BA9D554AE0F9BF40241EA9353"
+    },
+    {
+      "path": "src/CorpPresence/Companies/PhaseSite.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "7FE62290EBEC59506F3DC29672B5147796E4D42CC99C507316DF5CD8A8249DAE"
+    },
+    {
+      "path": "src/CorpPresence/Companies/QuotaCounts.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "9478D74D71A425C26CDD67DB9371EC936AF0C29621A9F8150118860158CEA1B8"
+    },
+    {
+      "path": "src/CorpPresence/Companies/RepairReturns.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "A256275DCB346A4C1E63A730F4C49227C14CA80F1BBC3B097DC1E0C67B6746E5"
+    },
+    {
+      "path": "src/CorpPresence/Companies/ServiceRetry.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "8A55AFE9D29EF9F9A76A3472B8DA2F805A242DD277D72B5D2FCD101F58D5773B"
+    },
+    {
+      "path": "src/CorpPresence/Companies/Services.BloodRecovery.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "14B026D9CA4B99E941B16CA54F57191242043BD8A75F7B5E728E2CC6B3B2792A"
+    },
+    {
+      "path": "src/CorpPresence/Companies/Services.Card.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "85E9E80822C485F4435EDFC3AE8FB49E3775B502BA699216EA486C5394E07314"
+    },
+    {
+      "path": "src/CorpPresence/Companies/Services.Nightly.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "6A3EB1E3449384F68170F0F067659C1DC751F85C7EB128D7DA7721B27182542D"
+    },
+    {
+      "path": "src/CorpPresence/Companies/Services.Orders.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "5DACE6FFB315728BA9114B9447013FCC4D206512F510D190B5337ABE91D9446F"
+    },
+    {
+      "path": "src/CorpPresence/Companies/Services.Payment.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "F57A30C008810FACC666738DBD1B3AAC9FBFF79777BF1F313FC2430D91EF4208"
+    },
+    {
+      "path": "src/CorpPresence/Companies/Services.Replacements.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "3392A0800AE1FDE9F71B3780340B6E150725F49E613C6C80010E08628A4436A0"
+    },
+    {
+      "path": "src/CorpPresence/Companies/Services.Special.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "A79647A86EFDE64A99E2E4F15D4619FC02DE933FC14DC21CF582A3003F991772"
+    },
+    {
+      "path": "src/CorpPresence/Companies/Services.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "A78702F55CC363B28D5A58B1A1DB3302CEC1C5564FBCCB064493633D43322B34"
+    },
+    {
+      "path": "src/CorpPresence/Companies/ShizukaContact.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "D338AB7FFBBE9B7EBA85A3F1682D71B0D4F461AA49919EC91C61EB6D90BD0E7D"
+    },
+    {
+      "path": "src/CorpPresence/Companies/ShizukaSupplies.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "FA7302A7D284FA608AE41E195AF5FBA62B3E92323F27DB9760D624BAC8D3828F"
+    },
+    {
+      "path": "src/CorpPresence/Companies/SolanaCo.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "9FBB9295D65C3007EB3754D5053CDC59AA573D975C2684351A263E649B15AA14"
+    },
+    {
+      "path": "src/CorpPresence/Companies/SpacerCo.ModValues.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "24EDAB2D86B880741AC09D66A41C3B26A890F3B179DA339C49E8AF251B66F23D"
+    },
+    {
+      "path": "src/CorpPresence/Companies/SpacerCo.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "C4BEFCFA4ED904C55EE4664E36BE2FB99352155565B43943915FBB4FD79D8B35"
+    },
+    {
+      "path": "src/CorpPresence/Companies/Visitor.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "3D4A16E0AA5CDB2ADFD67FC67C05D4AF7F7387703F47006199DAAE2871533E4F"
+    },
+    {
+      "path": "src/CorpPresence/Companies/WaterStationRepair.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "AF4DE0794EAFD6862B448A1DC129C2D7D9197F16C04B656E211188559C1F58C5"
+    },
+    {
+      "path": "src/CorpPresence/Companies/WorkshopContact.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "CCEA0C7C85F7103D601D16D4191AC20EFBC47ECAC910E18AA482D79D6F481F88"
+    },
+    {
+      "path": "src/CorpPresence/Companies/WorkshopCounter.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "733E3168121326E334E083183801B0F16DD5444536D991CE602E014AF959E44E"
+    },
+    {
+      "path": "src/CorpPresence/Companies/WorkshopSales.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "2C78792ED00F573D017E553E1934A5612A26AA1B1622D87445EAD1A86F68E64D"
+    },
+    {
+      "path": "src/CorpPresence/Integration/Compat.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "9A3A9B8ABAF723593E0F02EB49408A61C87722CD50E4E878C655C8F0BC40D01B"
+    },
+    {
+      "path": "src/CorpPresence/Integration/ConfigDiagnostics.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "4638946DD6A0CB4E957586F32E143E1484666F5DFE49C19EEC0C8249C1611711"
+    },
+    {
+      "path": "src/CorpPresence/Integration/Ext.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "891493F1D235B43199D4DEBEA4FA82A88013645F90FC86329AF412E15599CC3F"
+    },
+    {
+      "path": "src/CorpPresence/Integration/ExtensionEvent.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "92B17FB581C3564301A1F3050EED8C28722686FC7FCFB8AF2CD5891B6AC2CE0E"
+    },
+    {
+      "path": "src/CorpPresence/Integration/FufuTheft.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "E0209704BB226466D790A56EDF79680E7ADE6AF682D468342263753F3095CBE9"
+    },
+    {
+      "path": "src/CorpPresence/Integration/HookGuard.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "96D2F51602BD344AC575F31892470B40BE64F33233406E98E2C22899867C6EB8"
+    },
+    {
+      "path": "src/CorpPresence/Integration/Hooks.Effects.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "B77C6243CEB200C8DFC441B534DDE0DF975235CC847932C9480179748B6EE762"
+    },
+    {
+      "path": "src/CorpPresence/Integration/Hooks.Events.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "D074E115D3DF3877FC2B613CC7DC2E38774AE0F68F0074A639DDCAD5FDD96BE4"
+    },
+    {
+      "path": "src/CorpPresence/Integration/Hooks.InventoryRestore.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "AAE7845B2F15F84EAAD8A42656C0B2F1420C1FBB0E1578E8CA403BD371972043"
+    },
+    {
+      "path": "src/CorpPresence/Integration/Hooks.Items.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "F499518F664ED2E4DFDA3BCDDBEE308B41D1ABB51C7632B9B0CAC7BAE4FD70A5"
+    },
+    {
+      "path": "src/CorpPresence/Integration/Hooks.Load.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "C3930302961CCDB717355A76B92988B66844E623301E0893ADABDB0DDFE521E6"
+    },
+    {
+      "path": "src/CorpPresence/Integration/Hooks.Phone.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "E37CB4B526C3CF4BA3F341911026D27BCF71707043B717ABEC03184BFED494A1"
+    },
+    {
+      "path": "src/CorpPresence/Integration/Hooks.Save.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "652CA61C8EB40C6A089CFAAD4100ED10CB94B521CE1AB656D22B99E91109A887"
+    },
+    {
+      "path": "src/CorpPresence/Integration/Hooks.Trade.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "6F281F622C72BC02B1EF16AA765124CA8A0FBC92543C39CECFFD502B9A6929ED"
+    },
+    {
+      "path": "src/CorpPresence/Integration/Hooks.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "CE35B6E371658EF79EE3F044381A77E495D522C631654FD5ECF36CA78BBD9657"
+    },
+    {
+      "path": "src/CorpPresence/Integration/PatchInstallation.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "CA248F45082B6BECE50A78F42FC64ABA5225FA3FAB967CA6D91564906C241DD8"
+    },
+    {
+      "path": "src/CorpPresence/Integration/ScrewdriverService.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "53CE4E20DB6A9262D206F98EAFA531A876F89ED2F795C983EE117A4AD3F2C531"
+    },
+    {
+      "path": "src/CorpPresence/Integration/ShopInventory.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "9A8C515231D9BE53704CF6E48D1037611216CBE3D50CBB07D21340CCD5DDF5B3"
+    },
+    {
+      "path": "src/CorpPresence/Integration/WaterTrace.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "766761EE7F541417E34F761FF97E525BC26A0F9B7E51A32078F1286AE54ADAEA"
+    },
+    {
+      "path": "src/CorpPresence/Items/Cards.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "1609AAF50B1B1C0184A1C00CEA674148D7DC46EBFACB6D0074A99111E1671364"
+    },
+    {
+      "path": "src/CorpPresence/Items/ClassifierGoods.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "29E208D251DE36C96E61061E8A4F80DA7DB8458EA93F85EB879DD34EC5FD70D2"
+    },
+    {
+      "path": "src/CorpPresence/Items/DefinitionSet.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "06E87AC45DBC172AFFD66AC92401F2E9C35A51853452CD94DDF0D52C61FD01A1"
+    },
+    {
+      "path": "src/CorpPresence/Items/FufuDoll.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "9912A70F22CEF49778C171E78059C14B286A2C5691FEC0CCDB2334FB3F9DB243"
+    },
+    {
+      "path": "src/CorpPresence/Items/FufuTheftChance.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "347EE345D2FA20578215783E2C69C5DC29D22C7379076BBD935E2733F057FE28"
+    },
+    {
+      "path": "src/CorpPresence/Items/Goods.Definitions.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "E4B7A2ECFDA5AF185324174CEB93F2CF35500007675138A940C231E5BB71C401"
+    },
+    {
+      "path": "src/CorpPresence/Items/Goods.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "5D89B61A66D0E070E0CD372EE7C80BBFA2775FB594406AB2C4F45CCF7F5661F9"
+    },
+    {
+      "path": "src/CorpPresence/Items/IndustrialGoods.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "B66CEF0B634850AA649F1BF191B15D7506D7417E08512739535308BD36CD53B0"
+    },
+    {
+      "path": "src/CorpPresence/Items/ItemHitArea.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "C3E62E8A292D518B1FF9EF4FCFB88F97927DD5FE82D6F422B7EBDB7F6F35C101"
+    },
+    {
+      "path": "src/CorpPresence/Items/ItemIdentity.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "FFF64F5576BC9E304ABDA5C607CC7E061FF28EFA26276C99C2301066E5FC2751"
+    },
+    {
+      "path": "src/CorpPresence/Items/ItemRegistry.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "584E42971345CD9012AF42801341DA0459D5C8A9BEFFC05DCE6B5985DBADE0F6"
+    },
+    {
+      "path": "src/CorpPresence/Items/ItemTags.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "E02E654EEEF5E503CBD2FBD9DB0FFF990D4940E618F4CB028A9A540F13D63CB2"
+    },
+    {
+      "path": "src/CorpPresence/Items/RifleMods.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "E970E49B9C4B6A9BBE2FB3C25F8917EAD73F23BE1EFCAF0549821C1EE8B204C3"
+    },
+    {
+      "path": "src/CorpPresence/Items/StorePlacement.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "80585FC00DD2933A3810676DC353A1AF3A0958E1F448A18AC0B0EC2A96901AEB"
+    },
+    {
+      "path": "src/CorpPresence/Items/UfoBackpack.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "98F75ABA93639F3DFE585EDC96516C22DB748964E68C518E34A43234BD994D3D"
+    },
+    {
+      "path": "src/CorpPresence/Items/Wilde.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "71DBF6657EE779CB3EF3ADC4B6C7D857F225EE6EAB61286549A5300FCCCACB0B"
+    },
+    {
+      "path": "src/CorpPresence/Items/WorkshopMaterials.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "1AC28532AF9FAA6AC8FCD6956AF4C71C807E6249A829783124A84E61A07180A7"
+    },
+    {
+      "path": "src/CorpPresence/Main.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "9435E519C9235F4EC34C9C43D9556C2AAF8316EC2C5E788A9D9D51B9B73A9BA6"
+    },
+    {
+      "path": "src/CorpPresence/Maintenance/MaintenanceConsole.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "B00D0E884AC18C18BB3BC25026CFF48EFE51EDD88DFE36E18A4246DEF2BBFAD7"
+    },
+    {
+      "path": "src/CorpPresence/Maintenance/MaintenanceDiagnostics.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "2B713DEAE0FF37412A3C88C8F3F7D8FACB5135E4829C09B17784F353BE542D73"
+    },
+    {
+      "path": "src/CorpPresence/Maintenance/MaintenanceFormatter.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "DBD5BA2164B0867BBB5757C4FA45684A3EABED198969975339667F86600AEF97"
+    },
+    {
+      "path": "src/CorpPresence/Maintenance/MaintenanceReport.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "5C15B4AF5C3858D480C77179454FD7354CB45304AC6C2990F175B86E1DED6F02"
+    },
+    {
+      "path": "src/CorpPresence/Maintenance/MaintenanceSnapshot.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "3A79499FB35664B8F94DA285A312C9ACA476AECB1FC88FAF042358A74431AC5C"
+    },
+    {
+      "path": "src/CorpPresence/Malice/CorpTerms.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "CF62460E6CFE77E6D7E001CF5E239362247504453367540D4606DE63086F2AB5"
+    },
+    {
+      "path": "src/CorpPresence/Malice/Envoy.Notifications.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "A784BDA1EFC69B84299BD9459576FAAFD5666F945AC8117F01462972166463BE"
+    },
+    {
+      "path": "src/CorpPresence/Malice/Envoy.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "49F479A185322012DB39769CBE07CF03EE4D702BD6C0F650B67ED42B85C8E424"
+    },
+    {
+      "path": "src/CorpPresence/Malice/EnvoyCo.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "F939C2BCB8BEDF6509CE781DC7B0EDF23214B5B0BD490661A73352860D1F9912"
+    },
+    {
+      "path": "src/CorpPresence/Malice/EnvoyState.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "15BDF159916433988A6FA1A62B6ECDAAB6B59F5D4091DFF1BFEA69CA82CDE1EF"
+    },
+    {
+      "path": "src/CorpPresence/Malice/EnvoyVisit.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "7980A3AF00D0FBFE96C088386168EECF3B58FED53A3A2A09D5C997A7BA8593BB"
+    },
+    {
+      "path": "src/CorpPresence/Malice/Malice.Install.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "AA2E75DC334C13D711297CA11EA9E39A95AEE3224C2A2800144E5C9BAE62EBC6"
+    },
+    {
+      "path": "src/CorpPresence/Malice/Malice.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "9D9CEDBED0A39A133C9129BDDFA20EFCA2D62D1B9E218D26FAE9D9DA5CEC370A"
+    },
+    {
+      "path": "src/CorpPresence/Malice/MaliceGuards.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "B1ED8093899EEEC80D222906276DA29CBE18849D22452CA1054A542C95209C46"
+    },
+    {
+      "path": "src/CorpPresence/Malice/MaliceItems.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "F7E503D2EDDE2827843A9FF6239F7FA9AB670568E625A2FF65AB2F95AD491D8F"
+    },
+    {
+      "path": "src/CorpPresence/Malice/MalicePanel.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "4238BB9D16DF2D6A863647A466DDF20F93B5732CFDFE64B25D40709B6272BCAC"
+    },
+    {
+      "path": "src/CorpPresence/Malice/MaliceState.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "C320A7B942D7B729B30DAC3633103836E78F117BBDF053F9F8D831A57B12EEF7"
+    },
+    {
+      "path": "src/CorpPresence/Malice/RebelCo.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "71EC7B6437273BEB1099B0B671B8D4EE96D9CCF485804C0636443DAEEEDC406A"
+    },
+    {
+      "path": "src/CorpPresence/Malice/RebelState.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "120DA411223FCF1D5EAE25BAE895F4B933E049C4121A179726825E266E72FD97"
+    },
+    {
+      "path": "src/CorpPresence/Malice/RebelStory.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "34E2422855E62FDE563E875947A55B2B98A947FE285617D94C25069FAF2B76DB"
+    },
+    {
+      "path": "src/CorpPresence/Malice/Rebels.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "372908D94A71A649BF4B568412F57F0C3778ADB2BC61BEDAA15B28019E6524C8"
+    },
+    {
+      "path": "src/CorpPresence/ModLog.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "233625323A8597F94240994FE514192DC7E0EB680F3C8F3298BC8A8AF574F876"
+    },
+    {
+      "path": "src/CorpPresence/Persistence/Cleanup.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "7CCBEB72C33481A720CAC2957AB64D600A3E31C91EE00E09E06518A2FD888D8F"
+    },
+    {
+      "path": "src/CorpPresence/Persistence/CorpState.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "C0EB1922771A936415D42C04EE3EC29281227F28290A2B374BAFBB8784ABACC2"
+    },
+    {
+      "path": "src/CorpPresence/Persistence/FirstOverhaulState.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "B629A3FAA7D24D95CF81E2A2D3875A3D89A9E2EDE9C799F9AABCB9C11212E54B"
+    },
+    {
+      "path": "src/CorpPresence/Persistence/Json.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "92A397892B4FCE0B69227C9E95DB01E7C7F0555ED138E7418B6AD6983CC548E8"
+    },
+    {
+      "path": "src/CorpPresence/Persistence/MedState.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "DCE50DE0CD79FF2EC0C53CB4976381FA1FA993F7AD26F6A648185D0CBC787425"
+    },
+    {
+      "path": "src/CorpPresence/Persistence/RotationContract.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "8BA45CC569ABC795FF176A57D850A1AC621C8DFCEA23961B7BA75AD54CFA525F"
+    },
+    {
+      "path": "src/CorpPresence/Persistence/SaveBinding.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "DAC6803E18506C6C7C7EC81DEAB30932C63A8AEFCEE99F063B0AEC01DDD53AF7"
+    },
+    {
+      "path": "src/CorpPresence/Persistence/SavePreparation.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "51B5F57B8A5413E65BC3655A276C69F3CE8A3A1F8DBF8D69480B5D1C81E4538D"
+    },
+    {
+      "path": "src/CorpPresence/Persistence/SaveSlot.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "B3F8BD02055CE8764FC39255A4C985A615BC906A9C1A94C2F59123E2734AF6FF"
+    },
+    {
+      "path": "src/CorpPresence/Persistence/SaveStructure.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "3388E57CF2A93924540D5BC5B090095D2416ABF05CC20B42B4A3724655CCF2FC"
+    },
+    {
+      "path": "src/CorpPresence/Persistence/StoreSession.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "3DA18B49DC75E68287106BEAB4CFB002B91B649F0175E844896889BCAE4FEEAB"
+    },
+    {
+      "path": "src/CorpPresence/Persistence/WorkshopSaleState.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "4E4595BE79365EDB66BB4F0940C3C4FD46983219628A5C4C6A9A50E5EAD6A389"
+    },
+    {
+      "path": "src/CorpPresence/Persistence/WorkshopState.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "01A8D4D1C097DEAA83D9DA9329CD3D5F68AD45D442A6241C00C241B3DC159B9D"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/CardView.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "591A1263B5DA1E89075757D26E197ACBE8B3B8E320C2B1038268EB6029E5E77C"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/CjkFallback.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "966280EF478798CEE6C2363DD1C404A7E4F8F277CB03987F3F66A28E3F715DD1"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/ConfigDisplay.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "851AAE8D6F8BE9A6D974BEDC03FFA852F4F340C3FBC5FF0647AE55D9DC864EA3"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/ConfigLocalization.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "3149B9055DDA1B0CB4133955864B256B050237045A27A98F0EBF7CCF1A02F56E"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/DialogueText.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "6E2D21E407BF2696180C445A2D268B85FDDE5993DF01271C1EBF53DC1BD8292E"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/GoodsText.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "04D36213ACB7BD880A4F8517A12F673310D14BFFA5BC0C36327364D0589C4855"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/L.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "DEF47EB48585851A0058FDBD84674F85C5CDF8DE07E21602D5FDB8560E8B0940"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/OfficialTranslations.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "B9428C3D7CC54E655B501A49E1192CC1537D82372A8451C663BD4C1145BB150D"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/Phone.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "77B653F8D69F81425C9419F9BDF0C5F2EB5D43497A670CF1B31DAC89AA78DAC1"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/PhoneDialogueLayout.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "91B25765F139A4A540447E07FD82AA138D5E5C1D7537B44CE242609F2C450AAE"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/PortraitResources.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "51A46C20F4790F57B19B42F2BB1202D22B387B0D5E2DBAC2165118E6F087829B"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/Portraits.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "C94D2D1F259FE7E22EB773A730A26BBCAF75E039AEED26FBA29BB435B7A07207"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/RodAppearance.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "324822C35279BBBF01A6E682295ECA83AD6BA1D8C233B96599AD53FF0D046746"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/RodVisual.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "8A2ADCDD04883D6963775EBEB0C05A55B188F35745F15AD55CBFF7233389034E"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/StoryGuide.Factions.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "7ABD85FAC29B3F2ADFA5627C54574451D8332B8EAA66E0813C2DF0276727D568"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/StoryGuide.Progress.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "554B35061F8B04F2C1B601D233899DEC636289F1F5002CB282D7720CF5605A31"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/StoryGuide.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "7592451C7C5FDF93920036717B0EE54947A4CDB6C5C6096A8F57F2516A5B7E4C"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/TextTranslations.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "BF799B1FFD644891F8C96036783F028D3DD1B4A43D0F858E7E088D60FF6D3081"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/TranslationFormat.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "5C986B7A59FD6CADF498B099497DE9A44AD04EF3692A94FB00E87D259CE1BF6E"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/Translations.Keys.json",
+      "hashMode": "utf8-lf",
+      "sha256": "F8671F2A0B39B7BED13AA72D39E7019C4A434246BCD260623676919127438D4E"
+    },
+    {
+      "path": "src/CorpPresence/Presentation/Translations.json",
+      "hashMode": "utf8-lf",
+      "sha256": "CD4DB56DB9B0A09A714ABA404E825061968E47B288EE8F0FCE331BD65D51A8F4"
+    },
+    {
+      "path": "src/CorpPresence/Production/AlcoholPreparationStation.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "42B409F0114739F7E20F1D3359EB436B7378611FFDD7D57C757DD8CD9AEA4F7D"
+    },
+    {
+      "path": "src/CorpPresence/Production/AlloyForms.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "D41D9D58A9A14F4972611BBE324F73051D1B50BAB5962BF6995287EC01E4C627"
+    },
+    {
+      "path": "src/CorpPresence/Production/Canning.Grinder.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "78820820A10790F39D3FC326766F3CA40C95D03A3D87373AD5DED99ED89CD612"
+    },
+    {
+      "path": "src/CorpPresence/Production/Canning.Seafood.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "2083C8FADC95EDFBB56D6D45398A8E8435686B79294D06B1032991F95A1BB8E5"
+    },
+    {
+      "path": "src/CorpPresence/Production/Canning.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "91E557E7CF5F0051867DA5604A3B424C1FD79EB6D1F56056A6D6AAF4AA365B5A"
+    },
+    {
+      "path": "src/CorpPresence/Production/CargoWarehouse.Sorting.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "0F10FE27C381078A59CB78FEFF75403E14E795DB6D66C0DC51B93F8821D55727"
+    },
+    {
+      "path": "src/CorpPresence/Production/CargoWarehouse.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "E5732D86078E3B35FE69D531887301DE032D913A5B0AF7D34C21AD7698A96576"
+    },
+    {
+      "path": "src/CorpPresence/Production/CartelBatch.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "FA68BE28FFF4FCF20C38B2F9F8D6138FAC616C1E26B08B2EF48F7E07A251BE55"
+    },
+    {
+      "path": "src/CorpPresence/Production/CartelChemistry.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "B6467412DAFA1FC3C6D24CAFCB8D86C40F12B44188C676981DC068DC14DEFFDC"
+    },
+    {
+      "path": "src/CorpPresence/Production/CartelReactor.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "DC6D7C3C58360C6D38DF3039B13BD078036AE94449897150A2EAE8E6F6BBF2EA"
+    },
+    {
+      "path": "src/CorpPresence/Production/ClassifierBatch.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "3E14E4BFE827564FAC169B9F1E492D6C879A7C210E88DE78062D8A75284B375C"
+    },
+    {
+      "path": "src/CorpPresence/Production/CoreCalibration.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "FB72FD1986721E76DAE005C5C9A4B815EF06252C816273902A518F57FA63C3C1"
+    },
+    {
+      "path": "src/CorpPresence/Production/CraftingStation.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "00E13674AB973005132DBAD13F5D8632968230F27A4182C541DE7A01E3420E5E"
+    },
+    {
+      "path": "src/CorpPresence/Production/CrateFillGate.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "53DC626A797EF0FFA61092F297833841E1EBAE1FD9D830680A6675769B3BD80A"
+    },
+    {
+      "path": "src/CorpPresence/Production/Crates.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "6C83FE3B2AAEA1C7B4F3553399D63AEE0E59567CEE617DEE1C9A1352225A68FE"
+    },
+    {
+      "path": "src/CorpPresence/Production/CropHealth.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "F31F7E0EEFD19F11E85AAD28B9DC935659BBB760F9D5D94B8A93E8124424EC56"
+    },
+    {
+      "path": "src/CorpPresence/Production/CrusherBatch.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "A803ABA5A89EA1220BC6ABADEAA887CD8DD92CB289C8AFC7EDB8CB1BC9DCC072"
+    },
+    {
+      "path": "src/CorpPresence/Production/CrusherPackedFeed.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "CD4E673A374961E4DDB882985905EE8EAE0F4E4792CBAA0581FD14D095C40E54"
+    },
+    {
+      "path": "src/CorpPresence/Production/EquipmentOrderRule.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "D3173BBCA4DE8AEE77429B778C40403E3632A4BB2D46DB50B3607BC0CE5076E5"
+    },
+    {
+      "path": "src/CorpPresence/Production/FeederAssembly.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "7E2D51220331CEEB2AFD2B71F69F8F49ECDB07C8753E1A54E73644025269AAD6"
+    },
+    {
+      "path": "src/CorpPresence/Production/FoldedFactory.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "A133A481D8FEF125F00C9FC7477201AA291FC1ABA646C86962DBA261037CA2F0"
+    },
+    {
+      "path": "src/CorpPresence/Production/Forge.Industrial.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "B5905A82AED5B31A1EC56F2449ABC41D931C5566B489A3DDB04C67C17E66F70E"
+    },
+    {
+      "path": "src/CorpPresence/Production/Forge.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "3CDFACE8C6E65A9C8F58642CEF775A495E85F024FCADBBF26EE75F44A02F1BD7"
+    },
+    {
+      "path": "src/CorpPresence/Production/FoundryLayup.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "C6203056B7A6A4791866591F2A9F9B7E19A45AF15A11EF4342CD5AFC8ACE166E"
+    },
+    {
+      "path": "src/CorpPresence/Production/FoundryPreview.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "AE8160198EC565A4D52C595B2940E4DEEA9F0D8DBC557625D92B516187F824FF"
+    },
+    {
+      "path": "src/CorpPresence/Production/IndustrialPump.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "27C9F8636ABA5E9AA04C4142717F6DEC493A5285AF07BB014BA9E903240D381B"
+    },
+    {
+      "path": "src/CorpPresence/Production/IndustrialRecipes.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "844CA2BA58F75E3E2F0F5047AF5B2A16E9967C399D41BC71FC1343D775981D95"
+    },
+    {
+      "path": "src/CorpPresence/Production/IndustrialWorkbench.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "1C6905CBF7C46F066D5F4DB36BBD33A40D1393D20D12C6038A4D6C6B2FB23248"
+    },
+    {
+      "path": "src/CorpPresence/Production/InsertRefacing.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "8D0A9524C8454C8D108230E256C835545592E4CD7525A9B725C304E3187AD066"
+    },
+    {
+      "path": "src/CorpPresence/Production/LowerFoundry.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "7462E262DE0ED81B2F875346851F850ED416EEC0409A7F773B09729B59503772"
+    },
+    {
+      "path": "src/CorpPresence/Production/LowerFoundryWindows.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "E2882BA50B21C76B69431FBF729A402869BC5E9AA2B5C94820C2CE3D3BAB3DE2"
+    },
+    {
+      "path": "src/CorpPresence/Production/MachineAppearance.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "17C32902C3AD6BC183D097DFD7BF22AE2840B22526993213DBD44CF764B86754"
+    },
+    {
+      "path": "src/CorpPresence/Production/MachineAutomation.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "DDDF31C013EABC6D68F08A4080864B6CB12D9809C307216EF1E4BB064BB6B40F"
+    },
+    {
+      "path": "src/CorpPresence/Production/MachineService.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "094186C9D5D1EC54E4F05CF8BE6F95389D7A15A2A41677CA86A6BB6308817A41"
+    },
+    {
+      "path": "src/CorpPresence/Production/MachineUpgrade.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "D485A31101E97A6BA3ABB92288D703E06156F4AF28432E5A6F14DF2DD62FCF69"
+    },
+    {
+      "path": "src/CorpPresence/Production/MineralCrusher.Feed.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "827A3DC358442BD299D334AE0D72563304C3337B61DFBE8757234FE5840F3A25"
+    },
+    {
+      "path": "src/CorpPresence/Production/MineralCrusher.Hard.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "AA7BE921E4333829EBE559966A3FA4C129704AE38BA4BCA2423956EE839B778D"
+    },
+    {
+      "path": "src/CorpPresence/Production/MineralCrusher.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "D14F514BEA5886FFA2E75A2C25FD39160BBEA72076680541C8AF7D7D6EBD9294"
+    },
+    {
+      "path": "src/CorpPresence/Production/MineralGrowthBatch.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "367D1296E54BE830253BA7D1142780CC3FEDD0757A83278BEEEFF3BF045E3A68"
+    },
+    {
+      "path": "src/CorpPresence/Production/MineralGrowthStation.Retrofit.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "4320764ADA93490FCBE203655AAFF744A3055A608694CB57691C1CF2A091F8B7"
+    },
+    {
+      "path": "src/CorpPresence/Production/MineralGrowthStation.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "28EBD05D38AEFC0ECB6DE2E61122D65C86D1C3DB08A7837A13638B31E1AEB500"
+    },
+    {
+      "path": "src/CorpPresence/Production/MineralModuleBay.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "62DDAE10BC1C0F3DE2BEDBDDED96DA0C69969B530B018767085637A1D17564A4"
+    },
+    {
+      "path": "src/CorpPresence/Production/MineralNightReport.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "794D0DADB28F60F603457E3270D934F05B281BE6375C30C8C4C69E0686CBD777"
+    },
+    {
+      "path": "src/CorpPresence/Production/OverhaulPlan.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "2A95092A21F2697B7983532D83585E1E7D4B7EA4D0B9AFDD1F84AFFBDE5CDDE1"
+    },
+    {
+      "path": "src/CorpPresence/Production/Perfume.Blood.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "7727AF96B78689722FA72E49C3E159DD94CF80302F12FC84BE164541315390D8"
+    },
+    {
+      "path": "src/CorpPresence/Production/Perfume.Chemistry.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "C7906994B6AF584AD727B81637F8A46FC4A9C602654A1C00EB7D10C87E6CCE44"
+    },
+    {
+      "path": "src/CorpPresence/Production/Perfume.Machines.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "0E6491C16DC51003888D1971E5B505ED0721729FA782271F350189EAE1E4C143"
+    },
+    {
+      "path": "src/CorpPresence/Production/Perfume.Modules.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "52BA6C5B0ECC8EB22EBE83ECC08A7BC610A42C664F112AEFB5505ACE38761EF6"
+    },
+    {
+      "path": "src/CorpPresence/Production/Perfume.Plants.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "5D4DC5A9EC5F62CED28C67455B83398943E72A8EDB8CE8D8A1B3B6DC2D848CCB"
+    },
+    {
+      "path": "src/CorpPresence/Production/Perfume.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "C473C949A2A889FB866D478C7C7087796B215C41BB60C2E44FDBB30B6F7DF53B"
+    },
+    {
+      "path": "src/CorpPresence/Production/PhaseRecoveryStation.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "80E2008DEC3FCDFAAFC61CA7550175BFF4AF46B41699C47CD55E7B94961DCFB2"
+    },
+    {
+      "path": "src/CorpPresence/Production/PowderBox.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "1316B1BABB604C25C1E253B3F9FCB4B290787753AECAFC9A5868D9489AFECAEF"
+    },
+    {
+      "path": "src/CorpPresence/Production/PowderClassification.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "EAE8BFF4D43E27C799FA99C36026191C2EB1EEBC798B1A02BDD422491202FB38"
+    },
+    {
+      "path": "src/CorpPresence/Production/PowderClassifier.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "A67BCEF86DE851A534B11EFA8BE654C4CFDA5030E8A2CE34E24872FC73EDE5D7"
+    },
+    {
+      "path": "src/CorpPresence/Production/PowderColor.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "01E84D25C96DA8E9025029DFF6B63A1E1BCCB1B03C090632DEA02C6DB17D39FC"
+    },
+    {
+      "path": "src/CorpPresence/Production/PowderPricing.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "74570D575A86BD71490499F9ED1BDDB231AC88216A5B97E3AD1634F81AB2E3EC"
+    },
+    {
+      "path": "src/CorpPresence/Production/PowderSieve.Mixing.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "807117EE585EA707EF6121870F1BF8A8E060E949883822DB9EBB29F8DED0014E"
+    },
+    {
+      "path": "src/CorpPresence/Production/PowderSieve.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "D8000DFE1F83CBC1BF009DC1055E02CBC943067332E7569DF7BB21E40A8F9561"
+    },
+    {
+      "path": "src/CorpPresence/Production/PowderSieveRules.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "21B5B47C9E7C8B68F645E4DD46E8CA3F14B7CA04200DA2E2BE332E70D5D05B76"
+    },
+    {
+      "path": "src/CorpPresence/Production/PowderTransfer.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "777E7450B5208CB08BCE22A04CB7055DD5C1BED97166531F1D18DE9948970134"
+    },
+    {
+      "path": "src/CorpPresence/Production/ProductRates.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "5B42779366D7A29B36817E28776E47D639D09726AE476E98C80401A53745DF74"
+    },
+    {
+      "path": "src/CorpPresence/Production/ProductionCompatibility.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "54AB019DE67953CB419C2241A5997C0A706C1DFD77260FE2BD699ABF0535ECBF"
+    },
+    {
+      "path": "src/CorpPresence/Production/ProductionOutput.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "41969DACC076174B69F19C8E68149CCABAC91DF4917E360B2BA7830130DFCD2F"
+    },
+    {
+      "path": "src/CorpPresence/Production/ProductionStaging.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "50F37A6F4535BCCE699AA001E806AD58065CD86B5C3A3BE32AA03A0B480ADE54"
+    },
+    {
+      "path": "src/CorpPresence/Production/ProductionTraySize.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "4CFAEFF78CD8B8F1C6939EB64DDC096024C4A5266C50FB2BD6FC11E6F646A59E"
+    },
+    {
+      "path": "src/CorpPresence/Production/ProductionWorkBay.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "FB1B6F21AAE8F4AF75495EC96B6A0A70B48B8CFDB6D4DA8030BBF1D00D983F8A"
+    },
+    {
+      "path": "src/CorpPresence/Production/RatWheelCapacity.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "779DF06315CC52F134399A78044C7BCB2F652F2A76967511D54DC00E41EF9DB5"
+    },
+    {
+      "path": "src/CorpPresence/Production/RatWheelGenerator.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "7A7640662B5F38D23DFEE6DCEFC1FD47DCE318D32E2408CF44293F89238380DD"
+    },
+    {
+      "path": "src/CorpPresence/Production/RodCladding.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "13CD24E879982EC44B7AFA693737BC79753878A46EC9C9FA54BC84CBDBEFD8F4"
+    },
+    {
+      "path": "src/CorpPresence/Production/RodCondition.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "9B72142A24B2E3A2BB8CD9622CC40AB23B4F76039C0D7B15B839B80E992692A6"
+    },
+    {
+      "path": "src/CorpPresence/Production/RodMaterial.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "CFBFE35AE948899DD7251E69FAC7ACC15E5F194EE928D0199B51534D8D72211E"
+    },
+    {
+      "path": "src/CorpPresence/Production/RodTreatmentJob.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "0A607313E49887D54896ACEC0F40AF5CF8A2C80A4699B414403F5A90D2ECFC7A"
+    },
+    {
+      "path": "src/CorpPresence/Production/SilverBlood.Aquaculture.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "CC68C07059C7083A4D66AA620525B593B6DAA1B417ABBA7D4E88661B4B2AA478"
+    },
+    {
+      "path": "src/CorpPresence/Production/SilverBlood.BloodDrawing.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "D676A25A6606B2FF805DA0E5F2520DA85CE40C9E030873763D0302C4D4631922"
+    },
+    {
+      "path": "src/CorpPresence/Production/SilverBlood.Liquids.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "F308B73DC9AC60A14250D517C8C09762AC2A8DC09D2B0BCEFCFD1E45FDB5C67F"
+    },
+    {
+      "path": "src/CorpPresence/Production/SilverBlood.Medicines.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "8B061E7CB20D9248F7D5F22E0C7BB47A8172BF08A130C7FA9655993A1BCC470B"
+    },
+    {
+      "path": "src/CorpPresence/Production/SilverBlood.Reactor.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "8BB090FBB6E60946C0723AE58063669A9FB6F3548AA7C517EECC941D09726922"
+    },
+    {
+      "path": "src/CorpPresence/Production/SilverBlood.Rewards.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "390A4E397F9EF7E2B851E871000F5C5175CFE2ED998D4520FD3E5BE7461C4247"
+    },
+    {
+      "path": "src/CorpPresence/Production/SilverBlood.Tooltip.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "E879B942E7763FCAA97B12E144B7A8D82AE46BA27E463B36B70C8369A9F2F76D"
+    },
+    {
+      "path": "src/CorpPresence/Production/SilverBlood.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "61C956A3266AD2A93361FAC322ECCE33E6B504194053C3A556B71FC9AC858F5B"
+    },
+    {
+      "path": "src/CorpPresence/Production/SilverBloodFlow.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "61A903D5C4C81906D47F773452B6899D0BBC604C3E64191F3475DAFE21B1EC82"
+    },
+    {
+      "path": "src/CorpPresence/Production/SinteringBatch.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "15364D5516759934493961D9B885DBB65FC8467E9693F8D48BB8C931445EAB9E"
+    },
+    {
+      "path": "src/CorpPresence/Production/SinteringRecipes.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "9DF926B9546CFC5A146453BEAED5D1F43D2B449FAC0763C4A284AEE48741ADD6"
+    },
+    {
+      "path": "src/CorpPresence/Production/SinteringStation.Treatment.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "60AEFA8D5F9AC11102B81908596209B2AEB1E69776712A402BB31A51F69FFC19"
+    },
+    {
+      "path": "src/CorpPresence/Production/SinteringStation.Trial.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "876A08911C2B6AAF8CB8CB8846CD9FCD7E07029A7174874AD7F62BD5F570D81A"
+    },
+    {
+      "path": "src/CorpPresence/Production/SinteringStation.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "F8A5B5F7E81E1BAEE866BA7265359532AABA15FF6A8E788926F0DBE0A98C5AB6"
+    },
+    {
+      "path": "src/CorpPresence/Production/SleepMoss.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "B13662552A5DF6D92B3C6E181EC1D4E8D36CAF3C0948F2A37E0C7F2E2E98802B"
+    },
+    {
+      "path": "src/CorpPresence/Production/SleepMossRules.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "7042280A8DCA3C02D771663A29B3D537BEA23AD3E1FE250B849DC515292C01D5"
+    },
+    {
+      "path": "src/CorpPresence/Production/SleeveOiling.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "0AD7EE08762E1915AF21B1124324F030451371A9A15E47D2131999046FFF935D"
+    },
+    {
+      "path": "src/CorpPresence/Production/Tobacco.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "5CC77164B0072F4AAEA16425F54A975B4E3DCE8FBE6CCF041B1BF364522963D7"
+    },
+    {
+      "path": "src/CorpPresence/Production/TrialAlloy.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "021287F319CF9F2C602AA53679031686B1AD1FF640B9C844FE82DBAA7F896367"
+    },
+    {
+      "path": "src/CorpPresence/Production/UpgradeTargeting.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "76C232F630439FE1F9F680BABCCE0A9A6D6A71722A456D379D12F2C1A97142EA"
+    },
+    {
+      "path": "src/CorpPresence/Production/WasteBattery.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "CF0AE887E2C83C7D8C024C6859349D5607F2A89E386D6C6B66FEAF4B7FC205BF"
+    },
+    {
+      "path": "src/CorpPresence/Production/WetPumpContact.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "6592A2278249B0A28F607C350CDA7B3EFC46C76BB3FB385BFF2824BE462FAA48"
+    },
+    {
+      "path": "src/CorpPresence/Production/WorkshopCycle.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "2DAF5A7E6508FE8D6321204E22DA6338D5BA857458C8DE2F7FB03167CACF2135"
+    },
+    {
+      "path": "src/CorpPresence/Runtime/GameResources.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "C3C6C342562BFAECDE2061BF1E2D465912136D1D3F1B9F7CA5046FAA9148E9B5"
+    },
+    {
+      "path": "src/CorpPresence/Runtime/Host.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "18A3C90C601F22B1F8675F37B9F8A360F8968566FEB5C9532F4427CE46DE7E9E"
+    },
+    {
+      "path": "src/CorpPresence/Runtime/LoadedItemRepair.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "B0337EC3DFC3B8D9F8638EBB92207F3BBE1C72C5ECF7DCAE06F553100608B8C0"
+    },
+    {
+      "path": "src/CorpPresence/Runtime/LocalTestFunds.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "6A973A91C81260E6CF203DCC505101EB2E70A4E8031687BD562605E18A0CC928"
+    },
+    {
+      "path": "src/CorpPresence/Runtime/LocalTestSpecimen.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "DB5E225B77C6587B6A5499008A5592C3AD7F55DF598C23C91FEDD441FCFB9A51"
+    },
+    {
+      "path": "src/CorpPresence/Runtime/OwnedCallbacks.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "56D76E78ACD746CD0DB230DFE1300675AE41DF878E15CAF4505E80F59FB66DCC"
+    },
+    {
+      "path": "src/CorpPresence/Runtime/PlaytestStoryKeys.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "F98CFEAF55933E2705B4BA340457DE21D6CDDDD8AC08C3E7D7C9AF0543075FD8"
+    },
+    {
+      "path": "src/CorpPresence/Runtime/ResourceBootstrap.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "F30E2795DB9F3234AC598BCE4E168851B56596F44505DF0E2EA0EC8772222BDC"
+    },
+    {
+      "path": "src/CorpPresence/Runtime/RollbackNotice.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "C1B5CF2BF2FE89341ED24A48BFF7E18B82E072C31B162858069BA07C077C41A7"
+    },
+    {
+      "path": "src/CorpPresence/Runtime/RuntimeLifetime.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "B2DB5A2F1C40DBF7945F1F30460560CFFD85DC9DA0B92BA793E8CAE4633D9357"
+    },
+    {
+      "path": "src/CorpPresence/Runtime/RuntimeTask.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "E4C6FA0E4936EADC08487E174DCB941084B4802CA7DC231E78D3EB879D4B77BD"
+    },
+    {
+      "path": "src/CorpPresence/Runtime/RuntimeUpdates.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "9C60299CAF141D68CE089ED5E2C6B5E0E9ECB10C246491202D8E9186526C1839"
+    },
+    {
+      "path": "src/CorpPresence/Runtime/TestKit.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "D2263FAAF4CCB6581027C92B05B7AB63B61885F480F25BDFAF7F29939542DA03"
+    },
+    {
+      "path": "src/CorpPresence/Runtime/WorkshopTestPack.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "806E467F4EAF9BF43CFB2FBC5F016B2E047607285F8DA5A85B1E682D40549DDC"
+    },
+    {
+      "path": "src/CorpPresence/Settings.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "CFC1EA6CE802BCD4C0F21CF436FFE7DA827967D07C25B363C339E88266B13128"
+    },
+    {
+      "path": "src/CorpPresence/UI/ArtResource.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "3D2E7D0A31D63CADCE8085288FBF7807C8C9C6E2602536C80ADDDA7AB384ED6E"
+    },
+    {
+      "path": "src/CorpPresence/UI/CargoSortWindow.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "1FD8EC65F6D005006DB18222A98B61208DAE5CF60917BCE2E2B44D704D5A3972"
+    },
+    {
+      "path": "src/CorpPresence/UI/CargoTabRename.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "3DDF7C20E8FA25C6872AC04338A86E2B814BDE57189CAC9F035E5A4F50629C97"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.Carmichael.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "C75A2BFB2F2879F2378D0D1FB73B00189D96FF900F4EB3C2057D45010DCCA445"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.Catalog.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "4C64B2932F1671469415E3D61B0DC1187EF6C8D608679380F19C0AF037D95431"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.Cen.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "0E30C47BC5440F8C36632FB7874A14AA287D24EB617FE1B3DF878783642F7D75"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.Davre.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "5DE437ADB194C7977B1A7FD4225AE4CB5DFCC860A38B09A412EF4BA1637EDCCC"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.Jackson.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "E5F4C48DBA5D32BEE2441B12E793C1B2138DD43A2883585E3816B0B8EE22027F"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.Malice.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "36826122CEE68D7B3726E3FBFE21129051017ADF1BFC47A1363706555B8165A7"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.Meridian.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "810955485F2FCD1E7E3D384C687300F96526F2B87AD979AE9F053D1C4807D48D"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.Overhaul.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "DEBCAAC5D34A8FF16DDEF53E766F248776EC8B7C7455E9F620398166B184BC50"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.OverhaulPreparation.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "4ECAC0FDE64D11E6CB7A5771B54B27E308C4286F6E93FAC58FAC963ADE2C816A"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.Pastel.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "ED1F754716CE6DE3F19F12E45E3BE1FAF7D0072E833AD102F7D4D0BA88970A34"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.PumpRepair.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "7E3D06A0F1257A61413C1AEB2E0CC7B3E7600B769DEA666474954C06C05FCB26"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.RodInspection.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "A5A9D849F865F98141E229B3ADC3C4C8B6574542C401F6CF967D9E30E55E3AD2"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.Rotation.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "9EF87917929145C5533A6068D069089271F938CC8460D3F60EAA344794B08163"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.Shizuka.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "6513C65AF4DD849BD2DEE925E13DB36D4D3D11D28C58F2A4E8434C01150F0505"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.Solana.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "365EAB19E2703ECE601EBB2FBCBD4649AD5251D054E632CFEA1F6E57A760378C"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.Spacer.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "1F2011277F7D59809072482DFC79D16FA9DC0DD3330EE49C6200BEEC0B6E6896"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.StoryGuide.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "DA2EFD76F794DC749C936518B9FAC44F494B8A8C6C401536776AA3B3BF7D380D"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.WorkshopCharts.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "767B7E526B7AD0F250F69CD7E83E4FCCCD5539C832C7213E146C9D38594FBD83"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.WorkshopSales.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "8BD92EB9406398617ACC6377468241EE2AA6A4572BFEB6FC31723699D8F0B1C3"
+    },
+    {
+      "path": "src/CorpPresence/UI/CompanyWindow.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "81E5A502B8A39E6CA1554820E3B3BE0DBFC0A407CBE821DB030F6BB33213814A"
+    },
+    {
+      "path": "src/CorpPresence/UI/InputShield.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "BB928AD78540FB8333109858127CE883239C30A5105F4D66D47DAC36396329A3"
+    },
+    {
+      "path": "src/CorpPresence/UI/Lay.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "897F810848EB3E838D2946DF4277503A5119CDABB2D5EAB1145777A08EC68FE5"
+    },
+    {
+      "path": "src/CorpPresence/UI/MenuLabels.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "1040790EA99EEA453261ABAD2AE2E6B33A5A3702C048851BBBF6700A87517D84"
+    },
+    {
+      "path": "src/CorpPresence/UI/Notebook.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "A0D8AC12373C2E287FA64E8F245F7D938A1D925B9AC392CE6F4DA43B97589252"
+    },
+    {
+      "path": "src/CorpPresence/UI/OrderPageState.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "275424202D17494C1BD15E458CDAE2A799054ECBFCD25CAEA2D1CFF3CDB610E3"
+    },
+    {
+      "path": "src/CorpPresence/UI/PanelCatalogState.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "CEEA74B1C409C977A5A98792D9E8C5FBF3C0BE3A64092891EE54AD32072A4984"
+    },
+    {
+      "path": "src/CorpPresence/UI/PanelPlaytest.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "9E2672BFBA40C711A278950CA8E9C944DE58F8DE22647458B1D842F7A2AA5970"
+    },
+    {
+      "path": "src/CorpPresence/UI/Pointer.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "F80FA1F6E9B1307E049CBD6A6F770A436479441DFDEA46D865E4759337F611E9"
+    },
+    {
+      "path": "src/CorpPresence/UI/ServicePageState.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "F339E095ADFC10165337A1BCA179277DF27636627ECE056855AE7B3C0E915452"
+    },
+    {
+      "path": "src/CorpPresence/UI/Tex.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "9A18DFE51C64ABA1091FE9F3D062E8851E783E57B6F15CE23519D752807B0446"
+    },
+    {
+      "path": "src/CorpPresence/UI/Theme.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "15D72B703D1A0A7764FFF0BC5AF0E2689AFFEECDE9959D1A8D8EA4DBA8056102"
+    },
+    {
+      "path": "src/CorpPresence/UI/Ui.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "5A3CC8C93C71D90A3BB04D1278DD66D64F059825FCA38B4666B894813401755D"
+    },
+    {
+      "path": "src/CorpPresence/assets/Draw-FrontElevatedMachines.ps1",
+      "hashMode": "utf8-lf",
+      "sha256": "30475EC072C61340E42149E32FA194A63E73BED180BABDEE38360393AE6CEB08"
+    },
+    {
+      "path": "src/CorpPresence/assets/Draw-MachineRunningStates.ps1",
+      "hashMode": "utf8-lf",
+      "sha256": "4F92CDB2F7858A8A000560D2FC97EA43D182CF35CC80884AD13C9F7F805DB726"
+    },
+    {
+      "path": "src/CorpPresence/assets/Draw-ObliqueMachines.ps1",
+      "hashMode": "utf8-lf",
+      "sha256": "8683414A15482393EE7E2CED3D32B763957EA784355777645B1E7E12615EB35C"
+    },
+    {
+      "path": "src/CorpPresence/assets/Draw-OriginalStyleMachines.ps1",
+      "hashMode": "utf8-lf",
+      "sha256": "CE1FFFEFC5C838ECC3D02ED5407688771D1BFB8C29D829073AB2FBEB117FB960"
+    },
+    {
+      "path": "src/CorpPresence/assets/Draw-RedesignedMachines.ps1",
+      "hashMode": "utf8-lf",
+      "sha256": "D9FD8CAD245B9518A696F1794608D6766F6C55EA8B01FCB914A5AD8A4A415D7B"
+    },
+    {
+      "path": "src/CorpPresence/assets/Draw-RedrawnMachines.ps1",
+      "hashMode": "utf8-lf",
+      "sha256": "68E0A1DBD684A60F669EA53E8575A26259130AA216E3E19B589F552288235247"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/Draw-HydroponicSleepMoss.ps1",
+      "hashMode": "utf8-lf",
+      "sha256": "E4A2813EF78E6849049A49A36382ABC6E340FD91D25953FFA8CB58ACB49CCE51"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/Draw-SleepMossSeed.ps1",
+      "hashMode": "utf8-lf",
+      "sha256": "33EDC8178F11BD998F2831C32DEDB1A93791EAB0415B542FC2571C0F3FFF76C4"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/Draw-Sprites.ps1",
+      "hashMode": "utf8-lf",
+      "sha256": "ED5C35863BAB1A8D9539C9EB33697414930CF76F03D07FB7D567BD152F236FF0"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/alcohol-preparation-station-front-elevated.png",
+      "hashMode": "binary",
+      "sha256": "1BBC913CBB1061E8812F5A4BE08BF74DB11B25D9FC520D17E2B650D95F307995"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/alcohol-preparation-station-oblique.png",
+      "hashMode": "binary",
+      "sha256": "0DDA7B97D4DABC507DE4EF5E42F38111979A5C4214DDE203306DA638BBD59FDE"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/alcohol-preparation-station-original-style.png",
+      "hashMode": "binary",
+      "sha256": "6A1F256F8062AF2027BE4102EAB6AEF3727EB8E037FD3C3CAFF116774957DDAE"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/alcohol-preparation-station-redesign.png",
+      "hashMode": "binary",
+      "sha256": "D72B9731209CB70FA4EEEA65028E244E0B7545787304905E1CCBA7CF86D5A227"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/alcohol-preparation-station-redrawn.png",
+      "hashMode": "binary",
+      "sha256": "46BA593DDD13B183B935CE7107AA494DBFCF5198ED4AF29757467B0401DF9EC6"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/alcohol-preparation-station-running.png",
+      "hashMode": "binary",
+      "sha256": "61D5D74A8633A1E65AE65A0C5E8F4D01ADDA730439562D71991261F4CA566351"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/alcohol-preparation-station.png",
+      "hashMode": "binary",
+      "sha256": "52E5A18FFF51D2FDC24F0A177C4DDEBA220655A017EF4D3A60717247D03D167A"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/blue-shell-resin.png",
+      "hashMode": "binary",
+      "sha256": "5CE2C05463E9D3DCA08D1F98603ABD93A2B3E95866AFDB8021A54DDBA2AC823D"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/hand-pump-reclaimer.png",
+      "hashMode": "binary",
+      "sha256": "0EEEC02BB509761B95D4B1989C657B0B0660DAA0FA2537943221E9EB437B5751"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/ice-shard-pouch.png",
+      "hashMode": "binary",
+      "sha256": "0D358C300735DA0CC22CC6313876DEBCFECAAFC6B39E04C50E9EB4BECCFDB5D8"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/light-salt-core.png",
+      "hashMode": "binary",
+      "sha256": "47F29FF1B43ADCAB3FC0243899A0E57A157D8C4159D3A333F110504657795D4C"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/light-salt-grit.png",
+      "hashMode": "binary",
+      "sha256": "0F0212BF1303379FE95156BC8041C7727AF8874A3B6D3CF8E5FF70C37CB19D3A"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/light-salt-precipitate.png",
+      "hashMode": "binary",
+      "sha256": "229D2320497091D0523CF3D7B36A492EBC64E661458BD02AA37691F36A1A93FD"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/nicotine-tin.png",
+      "hashMode": "binary",
+      "sha256": "A4EAD32B3924F94C75AF9379D403B19B0A9EEFBD0487E7EC37210D13F47F653B"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/sleep-moss-block.png",
+      "hashMode": "binary",
+      "sha256": "68F8DDD1AAFB285AD7F518FE5291AD0411FE619F7776F1ABEED3485FA03514E8"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/sleep-moss-gel.png",
+      "hashMode": "binary",
+      "sha256": "D0CF3AC78F6C9349B314A4E3544E1025D1578A3147D6CF551AD93015694CA921"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/sleep-moss-hydroponic-harvestable.png",
+      "hashMode": "binary",
+      "sha256": "01A93A9E261BA475588E572406AB1A8DC014FBEB3D86C0228F8C23EBE2EC6971"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/sleep-moss-hydroponic-inoculated.png",
+      "hashMode": "binary",
+      "sha256": "846E587C94140B4F5E5EC3E68638CFA541A368357F07DF8BA89F8828CB3BBC18"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/sleep-moss-hydroponic-spreading.png",
+      "hashMode": "binary",
+      "sha256": "93FD3B94A4E56BB691E4BFA50200DDB340542C0595576A9AD1486E906979B3CF"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/sleep-moss-seed.png",
+      "hashMode": "binary",
+      "sha256": "7290F34E079633728FB1EE3BEDC41F2A9D4FB864E4140C0B27355420BE3AD7A2"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/twin-vessel-reactor-front-elevated.png",
+      "hashMode": "binary",
+      "sha256": "BEFE84F4FF8E6C90D9D5840A679AB8FAF866BD28D23FC56CCE30CED96393C11C"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/twin-vessel-reactor-oblique.png",
+      "hashMode": "binary",
+      "sha256": "459E6F3DD74784617433822424B165FBEEA52196EEDF8B02D23ABF63ABB08FE2"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/twin-vessel-reactor-original-style.png",
+      "hashMode": "binary",
+      "sha256": "202B8AF1FF98CD927818602B2E36FC5CB0B5D3344D5424D62401424B287F45D2"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/twin-vessel-reactor-redesign.png",
+      "hashMode": "binary",
+      "sha256": "8F1BC00C7C9EF3989213CD782709B06EAB2684383D588116ADE1E70CE80D72FE"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/twin-vessel-reactor-redrawn.png",
+      "hashMode": "binary",
+      "sha256": "6B52392503F3331CB44B0D0D1E941790C08DDAE03E7FD272B28541790BD7F6E7"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/twin-vessel-reactor-running-blue.png",
+      "hashMode": "binary",
+      "sha256": "F3BD9C1E2A29B1022D6A8C9F16BC6983BA03A9F7523094DEEF8227459CC0E3DC"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/twin-vessel-reactor-running-both.png",
+      "hashMode": "binary",
+      "sha256": "27544FDF9AB25371D875F1D3774E611599F45EC52B9178BCA23179DEF2678BED"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/twin-vessel-reactor-running-white.png",
+      "hashMode": "binary",
+      "sha256": "4167242C155C09A4BEE1E5D133748A736411C6D17515B1BCEC91949139DAF975"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/twin-vessel-reactor-running.png",
+      "hashMode": "binary",
+      "sha256": "BEAED4135124C1FCD3CEF7E7A4C90ED83B925082BF00BCEC6C66327B7F733D99"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/twin-vessel-reactor.png",
+      "hashMode": "binary",
+      "sha256": "A063031CCFD5706997F830F740873AF76D64225BC12847FC2FC91D4F91524C2B"
+    },
+    {
+      "path": "src/CorpPresence/assets/cartel-production/zol-tablets.png",
+      "hashMode": "binary",
+      "sha256": "1CFAA01F55948960799DD9BC5F9478E9AF8BF12696ACBC7072A9BCD7691F6433"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113-clean/alcohol-preparation-station.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "3CF9B018C8F6066ED5725F04066941B6F5656C1A30BA517378C180AB67478EBB"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113-clean/alcohol-preparation-station.png",
+      "hashMode": "binary",
+      "sha256": "D52BD6C2AB14F0557D42DB7694EFDF682E630D6C354C4E8738633E726071913C"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113-clean/mineral-crusher.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "522B7FEE038892D56E0DC335AC14FB65D7473252D0139C87E0A1F24EE13F1DE0"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113-clean/mineral-crusher.png",
+      "hashMode": "binary",
+      "sha256": "DEE095805D1F4CE9E31E3308A4A8D5CF7CF67B4C8E185AB9AC44CE445324EDB7"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113-clean/mineral-growth-station.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "81179E01F366E4E73033F2F2F43BDBDA5D698B7D1A5C46C758BCA560650AAAAA"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113-clean/mineral-growth-station.png",
+      "hashMode": "binary",
+      "sha256": "C0F5206DD66A21E9C8EFDCB21952F76BAF192AE64FCBC648E37D2FE9C05229EF"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113-clean/powder-sieve.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "9D05B97EAFFD03F1E820409B84DDFC235EFFFD989699125A44D327CF95CEEFD9"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113-clean/powder-sieve.png",
+      "hashMode": "binary",
+      "sha256": "5E84F7A0D3283B5BEB870A5D59672F079FE54FA0BCDB6B42281CCC2D30C76212"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113-clean/sintering-station.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "11DA134582C6F85E64040147D6166C7140F80471768C30DB056EB9294F85D90B"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113-clean/sintering-station.png",
+      "hashMode": "binary",
+      "sha256": "0839F66F137CC54E14B2263B5B39C9C682C80A581BA051AD966DAE3C93DD3086"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113-clean/twin-vessel-reactor.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "069067983286BB4E433FCFFA04BA38C09549B909E5B3B15C48BBEE21540F9FC1"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113-clean/twin-vessel-reactor.png",
+      "hashMode": "binary",
+      "sha256": "A20379A10D92C219B6136AAE89FFB5548097AEA38D04F309E8BA9F904F0EEACA"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113-clean/validation.json",
+      "hashMode": "utf8-lf",
+      "sha256": "A2042BE9F69546303C214C765596C6C8A7556E9F8D7977B8451AADDBFE0B353D"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113/README.md",
+      "hashMode": "utf8-lf",
+      "sha256": "82C18C3743C5757A3850859BFA0BCA0A648460FF2A950DC90E0E0B5A1AE31778"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113/alcohol-preparation-station.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "69F15B86A7619690C7DA2A42897B9B6262B31ACA68E5ABCBBC8054B7C5358405"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113/alcohol-preparation-station.png",
+      "hashMode": "binary",
+      "sha256": "D2D53A6E8E8613F167A880F0FA767BCDF5E358A92DE62CFCE189A796FE39B35E"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113/mineral-crusher.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "D52373AA89D24F5CBA3D69A79A02AC329139770720F17B65B9D6B75BEF0AF13F"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113/mineral-crusher.png",
+      "hashMode": "binary",
+      "sha256": "657C5F453EB728FFDAFB7579AEA04FFE357605042557E2B60089FD44EDFF6AD3"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113/mineral-growth-station.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "031E44042C7C9413D580F98E4D9E1E0CF1CA9B4B2FE79C1B0028DC7D1462FE66"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113/mineral-growth-station.png",
+      "hashMode": "binary",
+      "sha256": "51A29ECFAF613918625978B0F0FAC14FAD9CCEE3B50BCE197300F469AE93CA88"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113/powder-sieve.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "CEB40C6C30C4191071B00E067EA3C84CDE6A8B92B175954772DDCB605BFC4203"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113/powder-sieve.png",
+      "hashMode": "binary",
+      "sha256": "D2F445B4C119C9E9D539377E044DFCD8A93DB8D48208ACE93F2C1F2245EF4CC6"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113/sintering-station.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "D4CEC2EABDBD3390DA0862878122CE95FC8BCFDAF17C17CCC7EA6AC75B02AA8A"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113/sintering-station.png",
+      "hashMode": "binary",
+      "sha256": "407E33C75F2E6985392D9968C757B5E5051C0A86F53CCE84AC37317CE80596DB"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113/sprite-specs.json",
+      "hashMode": "utf8-lf",
+      "sha256": "974B7C2851E3352540EF9EC1552B02E680937703B095273E87676A054B9C27E9"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113/twin-vessel-reactor.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "CFF05FFF4ACBA9C18F06826D35CAFF7798F6532B7821225539543073FBAB8020"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113/twin-vessel-reactor.png",
+      "hashMode": "binary",
+      "sha256": "50A06F74C4DBDEA9B171CDAD4119299F250E22B25C36C4E8EDEBAF2F1E152CA9"
+    },
+    {
+      "path": "src/CorpPresence/assets/machine-redesign-20261113/validation.json",
+      "hashMode": "utf8-lf",
+      "sha256": "68F37F8B1B2B1B20BDC71077DD507592A45B8B1614B8E37888828A27889D24BD"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113-clean/light-salt-core-growing.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "472FD1B316AE7A1B0F74428CB2263A24DB14CD4B34602146248A0F8E340464E0"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113-clean/light-salt-core-growing.png",
+      "hashMode": "binary",
+      "sha256": "72FB2C430E4C934BFCBD40343784AA649885D295F77E94AFC4C736D3346FC3D8"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113-clean/light-salt-core-mature.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "001B12D6B31605B4C8115E1E68E6E4B8AF1187C5853957D5957039C0C3E4E6BF"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113-clean/light-salt-core-mature.png",
+      "hashMode": "binary",
+      "sha256": "280C2DC54E506550050D2822A5F756D6EB4D43C412452E2035B8B1B40AA61D2C"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113-clean/mineral-growth-station-running.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "920E620CB581D8A5F5D3732CC15597AE5FF07923DB9191167A309AFC425C3F46"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113-clean/mineral-growth-station-running.png",
+      "hashMode": "binary",
+      "sha256": "D73B0C21253F0B9E801A29E8C62E50FFCDE525C07938CF04884577835B85E2AC"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113-clean/ore-growing.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "04EAAC1EBDDE22056319F90C60A03A063232B8065CEF6AB7EEB7A55E21F3B881"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113-clean/ore-growing.png",
+      "hashMode": "binary",
+      "sha256": "D40A1F955C930E5E867D110D02C455AE8397D559EBBBECFB0339E2F85BDE246E"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113-clean/ore-mature.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "589506ABDC2F35679170F11676A9D60913898B43CCCB5742B7BC8F7BA1E81B2B"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113-clean/ore-mature.png",
+      "hashMode": "binary",
+      "sha256": "BE00B44C1D24590E037CAA9F919D01DF14132CBC23FF9CB77B859B35896596CE"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113-clean/validation.json",
+      "hashMode": "utf8-lf",
+      "sha256": "1ED48398D9FCA41C9FF067A45A682012DA5DFECB6642FC5DCD8559820A567EB7"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113/README.md",
+      "hashMode": "utf8-lf",
+      "sha256": "15817488F780AF1CD0779E75BE9B0A65AD9F1550D6FB2157104A2234187B84A8"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113/layout.json",
+      "hashMode": "utf8-lf",
+      "sha256": "84D823F7082AE0B619EA8883616FE901FA95C1D74EE0ECA2FDD2D14519A54625"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113/light-salt-core-growing.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "472FD1B316AE7A1B0F74428CB2263A24DB14CD4B34602146248A0F8E340464E0"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113/light-salt-core-growing.png",
+      "hashMode": "binary",
+      "sha256": "72FB2C430E4C934BFCBD40343784AA649885D295F77E94AFC4C736D3346FC3D8"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113/light-salt-core-mature.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "001B12D6B31605B4C8115E1E68E6E4B8AF1187C5853957D5957039C0C3E4E6BF"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113/light-salt-core-mature.png",
+      "hashMode": "binary",
+      "sha256": "280C2DC54E506550050D2822A5F756D6EB4D43C412452E2035B8B1B40AA61D2C"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113/mineral-growth-station-running.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "A62B0A8434C2B0070934DE2F940D81DE555F0FC985507B6208CFC384DF3D2A35"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113/mineral-growth-station-running.png",
+      "hashMode": "binary",
+      "sha256": "CDABFFB98729CC85EA3FB2FCBE5ECE9376750009E54C67C7163F7D0389276C66"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113/ore-growing.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "F2595EDA4801711B7D0282B2CAB49375D7FE7A7B1970C2784EF6FE3D46B3DEA9"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113/ore-growing.png",
+      "hashMode": "binary",
+      "sha256": "A4C258F14364448758020A97592444FBEE937D13E52F6042542EB5AB15E354FF"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113/ore-mature.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "7D308142C8D384A399832C201274A965666F8DC8CC9B37516C4B95CD871A5E9C"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113/ore-mature.png",
+      "hashMode": "binary",
+      "sha256": "1AED40A2C798463C9D67D6C14AF3F95124C3314B7F365166568EC302A8EF585A"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-growth-stages-20261113/validation.json",
+      "hashMode": "utf8-lf",
+      "sha256": "100D7BBB3834EEF8C474B52CF9C23B4B22C66CCFC1E05C6779B520B7A1C4A99B"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/Draw-PowderBox.ps1",
+      "hashMode": "utf8-lf",
+      "sha256": "8331823C392FA21CF38F22F9C5A8D84F0BB118B16F183CEBBD37E5D88AB6582C"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/Draw-ProductionMachines.ps1",
+      "hashMode": "utf8-lf",
+      "sha256": "35E1AE6DF69220D6571307651ED9AF23AF85E47398434749ADDC613DE9069C83"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/Draw-SinteringStation.ps1",
+      "hashMode": "utf8-lf",
+      "sha256": "D490AF8DC111E10776F7CE56A43132D7F4F6026F34C5E56DF45FC4120A52DE24"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/alloy-offcut.png",
+      "hashMode": "binary",
+      "sha256": "2AA56D4CF1CF14DB0D1BACA6DABD4B99D1FFE3653B2CB905CE46279CE5707929"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/alloy-rod-align.png",
+      "hashMode": "binary",
+      "sha256": "FBD144AD1E5D36A01073134A83AFCE95529A0361EF149A64BB234EE1E782463B"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/alloy-rod-densify.png",
+      "hashMode": "binary",
+      "sha256": "8CB432FEA6E76D6F7002F34D6220CF153360F519CCB118536ED1FEE66A07629C"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/alloy-rod-harden.png",
+      "hashMode": "binary",
+      "sha256": "21B8BE2644B104686978670A2EEFAAC036D774063C530F35F3695D8AAD28066D"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/alloy-rod-short-align.png",
+      "hashMode": "binary",
+      "sha256": "2B08458C52709268FF58D98CE0882C5FD3D8CC37D43370000A5C39F912214C21"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/alloy-rod-short-densify.png",
+      "hashMode": "binary",
+      "sha256": "E75AFAB212BCFA25F856592A3EB425D29E1DD64AD326E2CB02919E09FF8AAC3B"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/alloy-rod-short-harden.png",
+      "hashMode": "binary",
+      "sha256": "500E39F813CAC3018C5F92B2B4D148AC25F04988BB4AD5F4A00F8E9913EDCC86"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/alloy-rod-short-temper.png",
+      "hashMode": "binary",
+      "sha256": "C23A4E07D5A45F3AC306CE04678E305DF8E917D21A218B19F7647BCCE5038BB0"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/alloy-rod-short.png",
+      "hashMode": "binary",
+      "sha256": "61D8D377A5FC87160B9AE896FB136F0EFB1DC6456B314C8D17EBE6B5FB8E5268"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/alloy-rod-temper.png",
+      "hashMode": "binary",
+      "sha256": "F397D106BB3ECF64C532FE1623843E5A1DDE61BFE0D530E95DC67E514C07878D"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/alloy-rod.png",
+      "hashMode": "binary",
+      "sha256": "B5205A50F833E412EA6199D3368A1664572B3D800DCC9CA848F7F7206A679679"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/axial-lead.png",
+      "hashMode": "binary",
+      "sha256": "1813CBF1E53C1C6D32AC8FFC351F8FF32328D9E1EAF2E78D390DA8DF5C8C3A3D"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/cen-feeder.png",
+      "hashMode": "binary",
+      "sha256": "F9C4B4CA01ECFC29EABDC9B346CF13FEE048F9ADE458CB43C64C816F77BC5FC0"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/classifier-support.png",
+      "hashMode": "binary",
+      "sha256": "13106503D9F0ABC493C21334D7B4313A7BBC6F5211F700B2269FA3E035E0E9A4"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/cleaned-filter-shell.png",
+      "hashMode": "binary",
+      "sha256": "7C16F0E540FECF498067F55324D98DDFB902129F59EC2264E3DA665230C4658C"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/coarse-silica-grit.png",
+      "hashMode": "binary",
+      "sha256": "542BD5E18DB409CFBD92CEBF43DB67DF8E24EFA799AAB0DC52EEA652B8DEFF5E"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/conductive-blend.png",
+      "hashMode": "binary",
+      "sha256": "B7268E6FC2C678C2E03D54E5312542BC4ADBFF74CBDAEFD988ACFF11E07E0B89"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/core-calibration-bench.png",
+      "hashMode": "binary",
+      "sha256": "B84DDB829F662DD3F870B1E97E10E45CD314E5442648F93C7F67B6FD34AD8C05"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/crafting-station-running.png",
+      "hashMode": "binary",
+      "sha256": "17D76355C3DA378C1556CBD4CCA8B3D56258A619F13F995D94D5A54A17A9F49D"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/crafting-station.png",
+      "hashMode": "binary",
+      "sha256": "E24996952AC3973E057EC1849C535BFC8BF70BBD661E2023A4EE7812772CA5AB"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/crusher-tooth-roller.png",
+      "hashMode": "binary",
+      "sha256": "A241AE25D403198AE843592A0E3118BFA9900A6D5E21860F4FF30580944BE414"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/crystal-grinding-sleeve.png",
+      "hashMode": "binary",
+      "sha256": "CB1361BA0307C587CD80E9142791432013F18C57C8275C58287D56789206E5E3"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/dense-trial-die.png",
+      "hashMode": "binary",
+      "sha256": "6F4A2CCED01DD4828E7A020493D055623156099007F541CE6F77F07524F28A4F"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/drawn-wire-blank.png",
+      "hashMode": "binary",
+      "sha256": "591DFC77C5DFFB96D7CCD47830F8835D7DEF3AB0A1E714B0D6AD147AB1C35E64"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/electronic-blueprint.png",
+      "hashMode": "binary",
+      "sha256": "86558E57CDE782BCA5FB8AE3EE28EBB2B1AAC09155AF2BAACC543A969401E358"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/electronic-substrate.png",
+      "hashMode": "binary",
+      "sha256": "8495679DA46BF4968E5CD59BC4E465A332710FF9B5E05A19EF4D786976B219F9"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/feed-shaft.png",
+      "hashMode": "binary",
+      "sha256": "9BCDCDAD8D2B3C9B6EA40344692A5B33E1FDFAE63B50834B9A397F814D9E641D"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/feed-sleeve.png",
+      "hashMode": "binary",
+      "sha256": "661F04204A0A7394166D25BE84CA67F84282AE0058C5C9BB349BB304E90AC4EE"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/filter-blank.png",
+      "hashMode": "binary",
+      "sha256": "0D33C35821CA61E350DE58827DE696A6E0D09D1420BEF41C62B9094A7D5F766E"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/filter-unit.png",
+      "hashMode": "binary",
+      "sha256": "B7C5B466EE98846D5415089F3662D193FCD1C477D9160820243AC00DC0C26AC5"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/fine-screen.png",
+      "hashMode": "binary",
+      "sha256": "32ED28964327BD174DC667BB7469391CEE4AC4CDD2D0B665216C0366F020014B"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/fine-silica-grit.png",
+      "hashMode": "binary",
+      "sha256": "7ECEE3DE5E15BF45638B6A3F27760D65D1F0B7EEDC23355D0C9BE9394BB99805"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/folded-factory.png",
+      "hashMode": "binary",
+      "sha256": "2B2225D373B8ACA0B68D9E54D88916C5CF162549D5197462568E1CF37913149B"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/hearth-tile.png",
+      "hashMode": "binary",
+      "sha256": "E43CC0A58F0FF913B4BBDA01E4020B24B4D31437DB180FB9FBA71EEA6B5BC03C"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/heavy-screen-pad.png",
+      "hashMode": "binary",
+      "sha256": "DF43521ACA8653790AAC9B42BF5CBAEDD086D39C10870F6EB78D56A41A73BC4E"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/industrial-coil.png",
+      "hashMode": "binary",
+      "sha256": "8606A784AD785A17BE3FBA4EE6925F3F493D2A0E76765AA6150E864A532202B7"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/industrial-frame.png",
+      "hashMode": "binary",
+      "sha256": "FF1D57B422732D6DA3148045AC7AF865474380925D1414B974608B32C8BD26FD"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/industrial-liner.png",
+      "hashMode": "binary",
+      "sha256": "1F70D7DF93E90C80157CA5C9BD504FDFA21FEF4B2F34946B0DE1EA558B578FCD"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/industrial-pump.png",
+      "hashMode": "binary",
+      "sha256": "C1CE8CE0F73A213114D660BE3260E6F4A05B2A63582FB004BF9617A29E8741C5"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/light-salt-blueprint.png",
+      "hashMode": "binary",
+      "sha256": "BB32D571DA8EF367E7201FD29188B4F977E013A557FD4019992D324328FA66AB"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mechanical-lubricant.png",
+      "hashMode": "binary",
+      "sha256": "A9D835F9DBE91613B61560041F0EE8C966D1CA5321826EE0DF7D20D2EAEE46D1"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-crusher-front-elevated.png",
+      "hashMode": "binary",
+      "sha256": "A34109521EAB42C024A4BDAAAAD9758816E74316B11FA621CD7251DC1288FA36"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-crusher-oblique.png",
+      "hashMode": "binary",
+      "sha256": "C2074E409BDFC34DF85E53951992C0A1E46CF9F71C76A23B73A88E0903AA11D5"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-crusher-original-style.png",
+      "hashMode": "binary",
+      "sha256": "496934CFF31888582959D6EE9B60FB6E0653243108C49F59201CB1F617F54744"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-crusher-redesign.png",
+      "hashMode": "binary",
+      "sha256": "52EF4A12223A1567C985F083A99717B052F00CE2D24857D089DE052D82C4A1CF"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-crusher-redrawn.png",
+      "hashMode": "binary",
+      "sha256": "E8443E7ED31EB20123396FAE67AF6901275C04D4AD25D9DA04C54A3F90090929"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-crusher-running.png",
+      "hashMode": "binary",
+      "sha256": "C94B9F3DA64FDFCBE2911978710D759CC4A2E08857CAEA9549AA69646D71029D"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-crusher.png",
+      "hashMode": "binary",
+      "sha256": "D7FAD4FF9F74871B46851826526CF052C831238746CE28379B03BF53A8B44D26"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-growth-guide.png",
+      "hashMode": "binary",
+      "sha256": "640536D40D43E040546250D5DB2F5010BFCF1A6B2A4650585D94CE76D31458BB"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-growth-light-salt-core-growing.png",
+      "hashMode": "binary",
+      "sha256": "AAECEE9FFB2FF9E13462AE9F377A7F64A6694D98F0706F7D783E49E6A8CAEA1C"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-growth-light-salt-core-mature.png",
+      "hashMode": "binary",
+      "sha256": "298A0BF919DC244B406C98A34E554239C217CB319FEB91FC7E5E849F237329B1"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-growth-ore-growing.png",
+      "hashMode": "binary",
+      "sha256": "FCA03FC157F673BED3CA59081BA566F23CCE9433AFB820B406B8DEBA790C56AD"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-growth-ore-mature.png",
+      "hashMode": "binary",
+      "sha256": "3504E56E9A17B7EE87383A01A7F2A1290DA40CA8ABB24198D2078A10F2E2AE48"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-growth-station-front-elevated.png",
+      "hashMode": "binary",
+      "sha256": "493F5E9BFA3923247BE93EDEFC411EBA665D47238FA3666BC8543D3E4233F6FC"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-growth-station-oblique.png",
+      "hashMode": "binary",
+      "sha256": "7AFBAFA37B243806D16C51666CB961943B38AD56D223A6B03434C6FE33AA3795"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-growth-station-original-style.png",
+      "hashMode": "binary",
+      "sha256": "7AE18EC0910312CF9DA565C4AFDB5499623091C26343313094705F67B208C62E"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-growth-station-redesign.png",
+      "hashMode": "binary",
+      "sha256": "BAD6952EE1A76E258948FC6A75DBD738230C0DD7647234FE4AAFD3D67C072B50"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-growth-station-redrawn.png",
+      "hashMode": "binary",
+      "sha256": "AAFA34A53B53D9D2C88FF268BBE1AA21F58720E952951F01FFEEBD49F573297C"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-growth-station-running.png",
+      "hashMode": "binary",
+      "sha256": "E41163A3D961E075CE6357CBD337128FDE478E30BDEAA66F2DB75B650875BE9F"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-growth-station.png",
+      "hashMode": "binary",
+      "sha256": "CF113EB146F0E966B7C521C52CF732FD7F18AD2E84181EEB1223E77419A6E7FB"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/mineral-ore-blueprint.png",
+      "hashMode": "binary",
+      "sha256": "8934409CC9B93FA41975648BC29C749C061779877784582C6FF054463F4381E2"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/phase-conductor.png",
+      "hashMode": "binary",
+      "sha256": "04707167B15872990BBEC191CD6C256B28C0C5564A974A86F171F28D6C299392"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/phase-heavy-winch.png",
+      "hashMode": "binary",
+      "sha256": "2CC0655262BAAD6E48FA565BA03055455DDA720B57067477A32DB83CE89694F4"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/phase-recovery-station.png",
+      "hashMode": "binary",
+      "sha256": "880FB8811D713EDA59777D7CA8CD4F2FB86531EED48C05FF9F52EB4E8BCFF804"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/porous-sleeve-blank.png",
+      "hashMode": "binary",
+      "sha256": "AD06D1ABCD69FF91EB552C71F3391E13154F690FA8CAD8E571F33B3DA53B3540"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/powder-box-body.png",
+      "hashMode": "binary",
+      "sha256": "2D1470C3D60FE515FAA6A42FE3C382B25BC60110CD564E1E015B99E3D0D49530"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/powder-box-fill-20.png",
+      "hashMode": "binary",
+      "sha256": "9130FDCCE24AE350F3D9164FD2154B052C2C66D4D578B4CFC029570A0BCAE5B8"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/powder-box-fill-40.png",
+      "hashMode": "binary",
+      "sha256": "3693AC4A32A9E3934F8FA40518D9A36BDD6D18E0AA46625E2102A87A18EA13F5"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/powder-box-fill-60.png",
+      "hashMode": "binary",
+      "sha256": "C6723B73D005FDF2EF07BD9CC435B4114CD737D30BB2F0BD82763FB0A484DC25"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/powder-box-fill-80.png",
+      "hashMode": "binary",
+      "sha256": "69DE6103F882718F46D117EABD7FC194C85B9F0CF5FC0F2D498D945F8D65AC9A"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/powder-box-fill.png",
+      "hashMode": "binary",
+      "sha256": "346DC7BFC56D7C311F8A176131EC8390C83E0EC1A31775C8550C0311ABA3F93B"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/powder-classifier.png",
+      "hashMode": "binary",
+      "sha256": "F31B322367F2924B17DB86F8E57BEA69D5C802794AB350F3225B324FCA553379"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/powder-sieve-front-elevated.png",
+      "hashMode": "binary",
+      "sha256": "95E5F24127AB80C1588FC614CB11C8166FF26E64ADD081D21664897334CADDDD"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/powder-sieve-oblique.png",
+      "hashMode": "binary",
+      "sha256": "23C15B390650D0B594A93DAAB64115B5F8FCFCBC31DEF90DE2A489E75C851802"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/powder-sieve-original-style.png",
+      "hashMode": "binary",
+      "sha256": "1359E3C3AB678CEF16D9AA0DC05861D33134197355D06E3A773BCE27CEC5B9EA"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/powder-sieve-redesign.png",
+      "hashMode": "binary",
+      "sha256": "A192BEE2500F8A6D27725711CC140F027764A84CDD4A357A26DBFE09A9EB41AE"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/powder-sieve-redrawn.png",
+      "hashMode": "binary",
+      "sha256": "B9204F1C00F53A999266F16DD97584F48D970361053856C4F4D63BAD744B0A26"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/powder-sieve-running.png",
+      "hashMode": "binary",
+      "sha256": "4535B5F2A04B92A2B288280B5D9CBA4ABA6285928ED7DD0088611F2AF8E9B851"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/powder-sieve.png",
+      "hashMode": "binary",
+      "sha256": "7DB637812ADAD3BB08C402AFB5A13F2E6C759D0CCBFA1848E2578072B0EBEC91"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/pump-contact.png",
+      "hashMode": "binary",
+      "sha256": "1C5745C53C2AB7525A13A80A2CF2400A7D7620A7EB176631B61A9B5B16A669D5"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/pump-filter-basket.png",
+      "hashMode": "binary",
+      "sha256": "5F0BAD9D71E9904E2C82D59D50A9ABD13D8D3974414D309C97823063E3F85486"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/pump-pressure-shell.png",
+      "hashMode": "binary",
+      "sha256": "208680B0E66F239834F468EA6267C2907A0E8AB73A94DE20D94AEACBA8780CF9"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/retired-phase-locator.png",
+      "hashMode": "binary",
+      "sha256": "60F78517E7CC46E9EC40F68E2D5B6F5CDDB4BBD836FB65C17E0B568C32FDCBC2"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/returned-filter-shell.png",
+      "hashMode": "binary",
+      "sha256": "058A0E3173ADAD616C63DF98EC0C5685054811B1B75511F94A3501C4AE01887E"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/rolled-alloy-strip.png",
+      "hashMode": "binary",
+      "sha256": "590916D6C1D43BED327C86AEC7A23A0D02C85F20601E56090EF784185184C974"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/salvage-electronics.png",
+      "hashMode": "binary",
+      "sha256": "2E8410B37271A3ED7A8884C9D37AB40F50F0C980FD9C72119AB7480B32D2A4E4"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/sieve-return-guide.png",
+      "hashMode": "binary",
+      "sha256": "D7DE068B678F671D2784443BF2C9E898AE30BA12C6BA17E7EE7EBB369B77C69D"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/silicon-plate.png",
+      "hashMode": "binary",
+      "sha256": "7E0B204080C71CB5901CEDC2B3691F9162E7A7A8B13165F87F54888490C209F8"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/sintering-station-front-elevated.png",
+      "hashMode": "binary",
+      "sha256": "507275DA64ABACF98DF0CCC57DE7B35AFF9203D9E1F9B1DD7296051BE5B1C60B"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/sintering-station-oblique.png",
+      "hashMode": "binary",
+      "sha256": "8C8F7926AB317CABE4E85AFBB3137E8CC62E9364FD7CED4C6457E0AF0C5CFDD6"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/sintering-station-original-style.png",
+      "hashMode": "binary",
+      "sha256": "F9596C16495A0948FEE8FA3D76FA91A70D18CB3F5BA3597ABE647AD2B702C637"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/sintering-station-redesign.png",
+      "hashMode": "binary",
+      "sha256": "C4C91EAE4946E3A8B0FD7BD0234C8A8FA8B36B44B6569A443D47D47361414BAD"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/sintering-station-redrawn.png",
+      "hashMode": "binary",
+      "sha256": "25CD47DC67E1572DF6426D8BCB57520EA31DDA4F5F1AC12EB421D4CFF03D73A1"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/sintering-station-running.png",
+      "hashMode": "binary",
+      "sha256": "A82B3AE16293020789620591FAA57C1A2DA82D328C67C35E4C3C237BA28B74D0"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/sintering-station.png",
+      "hashMode": "binary",
+      "sha256": "6E06D785791DE7E8B705353927B6D69918215A676BFEC50EA5F5ED3934A4AE40"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/spent-furnace-lining.png",
+      "hashMode": "binary",
+      "sha256": "45AD077621484090976F0FED81499B0A2E798AE6A27EAF17377549EAD2DF0CFE"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/spent-pump-contact.png",
+      "hashMode": "binary",
+      "sha256": "79106FFE8A274AB1ED3633FCFE4CF9A62088DB5F04CBC61FA9A915FEBC8CAE65"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/spent-timing-controller.png",
+      "hashMode": "binary",
+      "sha256": "914EC43213FF4AEF667B520AE9C3322E7CA423E518372BEAF06D27CE9FF3585C"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/verified-phase-core.png",
+      "hashMode": "binary",
+      "sha256": "8B010AB236A77A17D549A2ED187929092A1D3C574F3CDF2321B510B29C8FCEED"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/verified-timing-core.png",
+      "hashMode": "binary",
+      "sha256": "9BA4C9FB65F1090CD7EB08F99A8F92284B756003310925F3C185D24737D8B441"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/water-service-kit.png",
+      "hashMode": "binary",
+      "sha256": "24552DB47E13081E5FF4B1F06AC0DA50476E6ACB01F7F9D568001915D920F008"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/wear-alloy-billet.png",
+      "hashMode": "binary",
+      "sha256": "B23779B80FBEECF58419C8E1DBCD17CF3F36CCE56F41FA6760BADCEF68D36259"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/wear-alloy-powder.png",
+      "hashMode": "binary",
+      "sha256": "25CFFFE6697D31ED490F26221E7F84354B870900D583DBC0E184F10860014FBF"
+    },
+    {
+      "path": "src/CorpPresence/assets/mineral-recycling/wet-pump-contact.png",
+      "hashMode": "binary",
+      "sha256": "63F8DFA5ECFFEA17DBE50F2B78700897B14FB58AD00DB0A9AFCBE0430007FC2F"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113-clean/crafting-station-running.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "C4F24662F925F6B1C00FD734B7532C0240B6B4A326D47E6F3EB33D1D854FDCF6"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113-clean/crafting-station-running.png",
+      "hashMode": "binary",
+      "sha256": "EDED45DBD6E979A7D2BABED7452EC5133DD828E7F68D43F69E9E582C6673EE9F"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113-clean/crafting-station.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "7BDABD62BC733762CA7EF7B639D790C5C40E9CBA002F6D910B75EBB7466308B0"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113-clean/crafting-station.png",
+      "hashMode": "binary",
+      "sha256": "5B24217E35EFB0086559FE5D7D2CE830AA0B83CA501CA6131FA7E642D71AC461"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113-clean/electronic-blueprint.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "D473307116A261092800771BD83B7D62DE60CFFB09B599A5AEA82C9A3A01CCAC"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113-clean/electronic-blueprint.png",
+      "hashMode": "binary",
+      "sha256": "C545D8633CF8EA3585BA2178EAC69121B7200A31C73876F4FCCF1E02EAF5B9DA"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113-clean/electronic-substrate.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "B0524FA9B41ED0EBBC9472E6C496C72D8ABF3D23E50C157E2F4DA8E7E5B1F6DF"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113-clean/electronic-substrate.png",
+      "hashMode": "binary",
+      "sha256": "EBB073DB6D8E353BC86489B4EB3A6CCF00C4C0B17B7CE4439A29E78618D14E8C"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113-clean/silicon-plate.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "FC9978ADA30EF6F8ECB4AEB8734B6A8EBB171168FFB1D413A34897410E2C926C"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113-clean/silicon-plate.png",
+      "hashMode": "binary",
+      "sha256": "367AE8BD42FB4B797DF3E98D1D985CF862401237C69BCC38AAA8335B72411BC8"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113-clean/validation.json",
+      "hashMode": "utf8-lf",
+      "sha256": "146FE93C26A652FF73A401E7B5902A13F399AD2B446563067CB7F677886AEC08"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113/README.md",
+      "hashMode": "utf8-lf",
+      "sha256": "AD8CA95A21B51F742D9F7356FD75E6B08ED2C02E3B2BD89944C892A0F5AF47AB"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113/crafting-station-running.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "7F3C10DD627DFD49210EAB1742C6C8E704AB789594EAC836868F46AD4EDA6294"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113/crafting-station-running.png",
+      "hashMode": "binary",
+      "sha256": "BF46B7ED61A99985D1FE3E1B2601B08CFC4D3243DCCA23A372CAB623839DB039"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113/crafting-station.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "D53C45E15182E1B4E4684D0F95E893355AC0B715284DE9ED12770DD91E5A4F50"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113/crafting-station.png",
+      "hashMode": "binary",
+      "sha256": "3AC1B6A448BF31A42FA05E2945DB1C9039140C5A9853F91D7DB3363F2A48C725"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113/electronic-blueprint.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "0C8AE9BB10283B5A206AAF8339604B5044ADA13A03EB4A3746F0796737974A36"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113/electronic-blueprint.png",
+      "hashMode": "binary",
+      "sha256": "35577D89B79201449631963C13E520CF5639FB6E44A2A46A676EC23632C41AC8"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113/electronic-substrate.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "8FDF2313946F4CB9CB4557013EC90F4E40B698512774E341EBA64054571414A6"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113/electronic-substrate.png",
+      "hashMode": "binary",
+      "sha256": "8936E4F6B3CC26B4CBC1A3354F9480E354CA005AE7C655A931F1C09A245B7253"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113/silicon-plate.pixels.json",
+      "hashMode": "utf8-lf",
+      "sha256": "F8CA4F3F6273AF73EF679F0D95C4E41F85B52F1A82E5374736710ABBC240876A"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113/silicon-plate.png",
+      "hashMode": "binary",
+      "sha256": "DF2F87246AC1D5C80B11E49942B024DB7247762E868C48D32A19E7BBE4F27124"
+    },
+    {
+      "path": "src/CorpPresence/assets/powder-crafting-20261113/validation.json",
+      "hashMode": "utf8-lf",
+      "sha256": "370ED6F9C6D792BBFBF732D929CA9EEB5FA63A55B80FD0FC8A0C2F40B9B8449C"
+    },
+    {
+      "path": "src/Properties/AssemblyInfo.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "210AB2B0952E91E01483F30BAECDF00DFC6BAF66CD66AA6C3F620479A6DC0ACD"
+    },
+    {
+      "path": "src/System/Runtime/CompilerServices/IsExternalInit.cs",
+      "hashMode": "utf8-lf",
+      "sha256": "CBE76793568B3333810959FB74071BC9ABDB564ABD6EA4485A06DC273947D573"
+    }
+  ]
+}
