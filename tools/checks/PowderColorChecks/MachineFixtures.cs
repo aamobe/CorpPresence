@@ -6,6 +6,7 @@ using System.Linq;
 // target and consumes the incoming unit without parenting it (SlotMarker.StackItemUnchecked).
 internal sealed class GameItem
 {
+    public long unitValue;
     internal string identifier = "wire";
     internal int unitCount = 1;
     internal void Destroy() { parentInventory?.childItems.Remove(this); parentInventory = null; unitCount = 0; }

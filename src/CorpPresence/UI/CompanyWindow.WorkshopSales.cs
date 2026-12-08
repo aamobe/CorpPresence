@@ -49,7 +49,7 @@ internal static partial class CompanyWindow
         {
             GUI.Label(new Rect(r.x, y, r.width, row), L.K("workshop.sales.products", "成品小单 · 每营业日任选一份", "Finished goods · one order per business day"), _theme.Body);
             if (WorkshopSaleQuote.Unlocked(WorkshopSaleOffer.RepairContacts, CorpState.Current) && Ui.Button(new Rect(r.xMax - 310, y, 310, 32),
-                L.K("workshop.overhaul.repairSale", "机修日单 · 2 触片换 76 元", "Repair desk daily · 2 contacts for 76"),_theme.BtnStyle))
+                L.F("workshop.overhaul.repairSale", "机修日单 · 2 触片换 {0} 元", "Repair desk daily · 2 contacts for {0}", WorkshopSaleOffer.RepairContacts.Price),_theme.BtnStyle))
                 _saleQuote = new WorkshopSaleQuote(WorkshopSaleOffer.RepairContacts);
             y += row;
             for (int i = 0; i < 3; i++) SaleOfferButton(r.x + i * r.width / 3f, y, r.width / 3f - 4f, WorkshopSaleOffer.All[i]);

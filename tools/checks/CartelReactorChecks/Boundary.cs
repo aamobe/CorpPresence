@@ -59,7 +59,8 @@ namespace CorpPresence
         internal Action<GameItem, GameInventory, SlotMarker> onSlotRemoveItemFunc;
         internal Action<GameItem, GameInventory, object> onCycleEndSlotItemFunc;
         internal Action<GameItem> onLoaded;
-        internal GameItem(string id = null) { identifier = id; }
+        public long unitValue;
+    internal GameItem(string id = null) { identifier = id; }
         internal GameItem SetContentWindow(PixelWindow w) { contentWindow = w; return this; }
         internal void EnableTag(string key) => ModifyTag(key, t => t.SetInt(1));
         internal bool IsTag(string key) => GetTagReadonly(key).GetBool();

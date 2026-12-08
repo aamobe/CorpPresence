@@ -19,6 +19,6 @@ internal static class PowderPricing
             PowderGrade.Pure => 120,
             _ => 100
         };
-        return EmptyBoxValue + (weightedPoints * percent + 5000) / 10000;
+        return EmptyBoxValue + ProductRates.Price((weightedPoints * percent + 5000) / 10000, ProductRates.Basic);
     }
 }

@@ -49,20 +49,20 @@ internal static class LowerFoundryInsertSales
         LowerFoundry.SetRemaining(first, 11);
         Check(worn.Submit() == SaleStatus.Changed && !WorkshopSaleQuote.Eligible(first, standard));
         var single = new WorkshopSaleQuote(standard, other);
-        Check(single.Amount == 76 && single.Submit() == SaleStatus.Paid && other.unitCount == 0
-            && first.unitCount == 1 && SaveSlot.CurrentStore.GetCash() == cash + 76);
+        Check(single.Amount == 150 && single.Submit() == SaleStatus.Paid && other.unitCount == 0
+            && first.unitCount == 1 && SaveSlot.CurrentStore.GetCash() == cash + 150);
         var expired = new WorkshopSaleQuote(precision, high);
         Check(expired.Check() == SaleStatus.DailyLimit);
         StoreStation.Day++;
         Check(expired.Submit() == SaleStatus.Unavailable && high.unitCount == 1);
         var premium = new WorkshopSaleQuote(precision, high);
-        Check(premium.Amount == 116 && premium.Submit() == SaleStatus.Paid && high.unitCount == 0);
+        Check(premium.Amount == 230 && premium.Submit() == SaleStatus.Paid && high.unitCount == 0);
         var saved = JsonSerializer.Deserialize<WorkshopState>(JsonSerializer.Serialize(root.Workshop));
-        Check(saved.Valid() && saved.Sales.Rods.Offer == precision.Id && saved.Sales.Rods.Paid == 116);
+        Check(saved.Valid() && saved.Sales.Rods.Offer == precision.Id && saved.Sales.Rods.Paid == 230);
         root.Workshop = saved;
         Check(premium.Submit() == SaleStatus.Unavailable && new WorkshopSaleQuote(precision).Submit() == SaleStatus.DailyLimit
-            && SaveSlot.CurrentStore.GetCash() == cash + 192 && light.unitCount == 1 && first.unitCount == 1);
-        Console.WriteLine("PASS preview counter insert orders: 76 and 116 actually paid on separate days; selected stock, wear, tier gates and receipt reload verified.");
+            && SaveSlot.CurrentStore.GetCash() == cash + 380 && light.unitCount == 1 && first.unitCount == 1);
+        Console.WriteLine("PASS preview counter insert orders: 150 and 230 actually paid on separate days; selected stock, wear, tier gates and receipt reload verified.");
         VerifyMatchedHeat(counter);
     }
 
@@ -108,12 +108,12 @@ internal static class LowerFoundryInsertSales
         var cash = SaveSlot.CurrentStore.GetCash();
         StoreStation.Day++;
         Check(new WorkshopSaleQuote(WorkshopSaleOffer.StandardInsert, ordinary).Submit() == SaleStatus.Paid);
-        Check(SaveSlot.CurrentStore.GetCash() == cash + 76
+        Check(SaveSlot.CurrentStore.GetCash() == cash + 150
             && new WorkshopSaleQuote(WorkshopSaleOffer.PrecisionInsert, premium).Check() == SaleStatus.DailyLimit);
         StoreStation.Day++;
         Check(new WorkshopSaleQuote(WorkshopSaleOffer.PrecisionInsert, premium).Submit() == SaleStatus.Paid);
-        Check(SaveSlot.CurrentStore.GetCash() == cash + 192 && offcut.unitCount == 1);
-        Console.WriteLine("PASS matched heat economics: equivalent 25-point cores, 40-point facing consumed once, 10-point offcut, 6 charge per forming operation and separate 76/116 receipts.");
+        Check(SaveSlot.CurrentStore.GetCash() == cash + 380 && offcut.unitCount == 1);
+        Console.WriteLine("PASS matched heat economics: equivalent 25-point cores, 40-point facing consumed once, 10-point offcut, 6 charge per forming operation and separate 150/230 receipts.");
     }
 
     private static void Check(bool result, [CallerArgumentExpression(nameof(result))] string expression = null)

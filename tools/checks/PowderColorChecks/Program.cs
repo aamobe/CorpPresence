@@ -84,10 +84,10 @@ Check(PowderClassification.FromParts(new[] { 250, 250, 0, 0, 0 }).Branch == null
 Console.WriteLine("7 powder classification checks passed.");
 
 Check(PowderPricing.BoxValue(new[] { 0, 0, 0, 0, 0 }) == 20);
-Check(PowderPricing.BoxValue(new[] { 500, 0, 0, 0, 0 }) == 164);
-Check(PowderPricing.BoxValue(new[] { 495, 5, 0, 0, 0 }) == 164);
-Check(PowderPricing.BoxValue(new[] { 494, 6, 0, 0, 0 }) == 140);
-Check(PowderPricing.BoxValue(new[] { 400, 100, 0, 0, 0 }) == 106);
+Check(PowderPricing.BoxValue(new[] { 500, 0, 0, 0, 0 }) == 230);
+Check(PowderPricing.BoxValue(new[] { 495, 5, 0, 0, 0 }) == 230);
+Check(PowderPricing.BoxValue(new[] { 494, 6, 0, 0, 0 }) == 190);
+Check(PowderPricing.BoxValue(new[] { 400, 100, 0, 0, 0 }) == 150);
 Console.WriteLine("5 powder pricing checks passed.");
 
 Check(SinteringBatch.GetIngotGrade(80, 100) == SinteringIngotGrade.None);

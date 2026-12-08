@@ -8,6 +8,7 @@ internal static partial class Canning
 }
 internal class GameItem(string id)
 {
+    public long unitValue;
     public string identifier = id;
     public System.Func<GameItem, GameItem, bool> mayStackItemFunc { get; set; }
 
@@ -125,9 +126,9 @@ internal static class Goods
         public Func<GameItem> Shell;
         public Action<GameItem> Setup;
     }
-    public static string IdOf(GameItem item) => item?.identifier; public static GameItem Make(string id) => id is "fish_can" or "crab_stick" ? new(id) { owned = false } : null;
+    public static string IdOf(GameItem item) => item?.identifier; public static GameItem Make(string id) => id is "fish_can" or "crab_stick" ? new("corp_presence_" + id) { owned = false, unitValue = id == "crab_stick" ? 195 : 125 } : null;
 }
-internal static class ItemRegistry { public static GameItem Create(string id) => id == "galaxy_blend" ? new(id) { owned = false } : null; }
+internal static class ItemRegistry { public static GameItem Create(string id) => id == "galaxy_blend" ? new(id) { owned = false, unitValue = 132 } : null; }
 internal static class AudioHelper { public static void InitCannedFood(GameItem item) {} public static void InitFoodAudio(GameItem item) {} }
 internal static class FoodItemHelper { public static void InitFoodItem(GameItem item,int kcal,bool isCanned,bool isMeat) {} }
 internal static class ModLog { public static void Info(string text) {} public static void Warn(string text) => Console.WriteLine(text); }

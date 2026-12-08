@@ -43,7 +43,7 @@ partial class Program
         Check(fired != null && fired.Used.Single() && fired.Remaining.Single().Sum() == 0 && transfer.SourceAfter[residue] == 20,
             "firing the measured box leaves twenty points in the sieve");
         var tile = Stock(recipe.Product, 1);
-        Check(Quote(recipe.Id).Submit() == SaleStatus.Paid && tile.Dead && Cash == 24,
+        Check(Quote(recipe.Id).Submit() == SaleStatus.Paid && tile.Dead && Cash == 40,
             "Cen buys the sintering product before the second visit for 24");
     }
 }

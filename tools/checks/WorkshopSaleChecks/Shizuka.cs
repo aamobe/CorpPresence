@@ -19,26 +19,26 @@ partial class Program
         CartelShizuka.HasBlueprint = LowerMachinist.Advanced = false;
         Check(Quote("cartel_precipitate").Submit() == SaleStatus.Unavailable && Quote("cartel_fine_grit").Submit() == SaleStatus.Unavailable, "stock order progression gates");
         var trial = Quote("first_gel");
-        Check(Quote("cartel_gel").Submit() == SaleStatus.Paid && gel.unitCount == 2 && Cash == 65, "two gel stock order before trial");
+        Check(Quote("cartel_gel").Submit() == SaleStatus.Paid && gel.unitCount == 2 && Cash == 110, "two gel stock order before trial");
         Check(trial.Submit() == SaleStatus.Changed, "stock sold invalidates open trial quote");
         SaveSlot.CurrentStore.Pay = amount => { SaveSlot.CurrentStore.Cash += 19; throw new Exception("partial credit"); };
-        Check(Quote("first_gel").Submit() == SaleStatus.Partial && Cash == 84 && gel.unitCount == 1, "trial consumes one and records actual credit");
+        Check(Quote("first_gel").Submit() == SaleStatus.Partial && Cash == 129 && gel.unitCount == 1, "trial consumes one and records actual credit");
         Check(!WorkshopSaleOffer.GelOrderSettled(CorpState.Current), "partial payment keeps alcohol station locked");
         Reload();
         StoreStation.Day++;
         SaveSlot.CurrentStore.Pay = amount => { SaveSlot.CurrentStore.Cash += amount; throw new Exception("after credit"); };
-        Check(Quote("first_gel").Submit() == SaleStatus.Paid && Cash == 120 && gel.unitCount == 1, "pay remaining 36 on next day with no new gel");
+        Check(Quote("first_gel").Submit() == SaleStatus.Paid && Cash == 210 && gel.unitCount == 1, "pay remaining 81 on next day with no new gel");
         Reload();
         Check(WorkshopSaleOffer.GelOrderSettled(CorpState.Current) && Quote("first_gel").Check() != SaleStatus.Ready, "alcohol station stays unlocked after reload");
         CartelShizuka.HasBlueprint = true;
-        Check(Quote("cartel_precipitate").Submit() == SaleStatus.Paid && crystal.Dead && Cash == 212, "blueprint opens precipitate order");
+        Check(Quote("cartel_precipitate").Submit() == SaleStatus.Paid && crystal.Dead && Cash == 370, "blueprint opens precipitate order");
         LowerMachinist.Advanced = true;
         Check(Quote("cartel_fine_grit").Submit() == SaleStatus.DailyLimit, "cartel stock choices share one daily slot");
         StoreStation.Day++;
-        Check(Quote("cartel_fine_grit").Submit() == SaleStatus.Paid && grit.Dead && Cash == 287, "classifier catalog opens grit cash order");
+        Check(Quote("cartel_fine_grit").Submit() == SaleStatus.Paid && grit.Dead && Cash == 480, "classifier catalog opens grit cash order");
         Stock("wire", 2);
-        Check(Quote("wire").Submit() == SaleStatus.Paid && Cash == 351, "Cen and cartel daily quotas independent");
-        Check(Quote("first_gel").Submit() != SaleStatus.Paid && gel.unitCount == 1 && Cash == 351, "trial cannot recur on a later day");
+        Check(Quote("wire").Submit() == SaleStatus.Paid && Cash == 544, "Cen and cartel daily quotas independent");
+        Check(Quote("first_gel").Submit() != SaleStatus.Paid && gel.unitCount == 1 && Cash == 544, "trial cannot recur on a later day");
         var workshop = CorpState.Current.Workshop;
         Check(workshop.GelOrder.ValidForFirstGel() && workshop.CartelDaily.ValidForCartelDaily()
             && !workshop.GelOrder.ValidForCartelDaily() && !workshop.CartelDaily.ValidForFirstGel()
@@ -64,9 +64,9 @@ partial class Program
             snapshot = JsonSerializer.Serialize(CorpState.Current.Workshop);
             Check(Quote("first_gel").Submit() == SaleStatus.Unavailable, "reentrant trial cannot pay again");
         };
-        Check(Quote("first_gel").Submit() == SaleStatus.Paid && item.Dead && Cash == 55, "ordinary trial");
+        Check(Quote("first_gel").Submit() == SaleStatus.Paid && item.Dead && Cash == 100, "ordinary trial");
         CorpState.Current.Workshop = JsonSerializer.Deserialize<WorkshopState>(snapshot);
-        Check(Quote("first_gel").Submit() == SaleStatus.Frozen && Cash == 55
+        Check(Quote("first_gel").Submit() == SaleStatus.Frozen && Cash == 100
             && !WorkshopSaleOffer.GelOrderSettled(CorpState.Current), "ambiguous mid-credit snapshot stays frozen");
 
         var damaged = CorpState.Current.Workshop.GelOrder;
@@ -75,6 +75,6 @@ partial class Program
         SaveSlot.Writable = false;
         Check(Quote("first_gel").Check() == SaleStatus.Unavailable, "protected damaged receipt can be displayed");
         SaveSlot.Writable = true;
-        Check(Quote("first_gel").Submit() == SaleStatus.Frozen && Cash == 55, "damaged quantities cannot be resumed");
+        Check(Quote("first_gel").Submit() == SaleStatus.Frozen && Cash == 100, "damaged quantities cannot be resumed");
     }
 }

@@ -76,7 +76,7 @@ internal static class ProductionStaging
             if (!session.IsCurrent || !ShopInventory.Contains(machine)) return;
             if (bays.Finished != null && Finished(dock.Panel.role, dock.Slot.childItem)
                 && dock.Slot.childItem.MayRemove() && dock.Slot.childItem.MaxNumRemove() >= dock.Slot.childItem.unitCount)
-                ProductionOutput.TryAdd(bays.Finished, dock.Slot.childItem);
+                ProductionOutput.TryAdd(bays.Finished, dock.Slot.childItem, manufactured: false);
             if (!session.IsCurrent || dock.Slot.childItem != null) continue;
             var next = bays.Stock.childItems.FirstOrDefault(item => item != null && item.parentInventory == bays.Stock && Accepts(dock, item));
             if (next != null && GraphUtils.CanAccept(dock.Slot, next)) GraphUtils.TryAcceptAll(dock.Slot, next);

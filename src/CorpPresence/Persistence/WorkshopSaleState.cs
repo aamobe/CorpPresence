@@ -10,7 +10,10 @@ internal sealed class WorkshopSaleOffer
     internal string ItemId { get; }
     internal int Component { get; }
     internal int Quantity { get; }
-    internal int Price { get; }
+    internal int OriginalPrice { get; }
+    private int Increase => IsPowder ? ProductRates.Basic
+        : IsInsert ? ProductRates.Precision : ProductRates.Tier(ItemId);
+    internal int Price => (int)ProductRates.Price(OriginalPrice, Increase);
     internal bool IsPowder => Component >= 0;
     internal bool IsAlloy => Book is WorkshopSaleBook.Rods or WorkshopSaleBook.MeridianFeeder;
     internal WorkshopSaleBook Book { get; }
@@ -18,7 +21,7 @@ internal sealed class WorkshopSaleOffer
     private WorkshopSaleOffer(string id, string itemId, int component, int quantity, int price,
         WorkshopSaleBook book = WorkshopSaleBook.Product)
     {
-        Id = id; ItemId = itemId; Component = component; Quantity = quantity; Price = price;
+        Id = id; ItemId = itemId; Component = component; Quantity = quantity; OriginalPrice = price;
         Book = component >= 0 ? WorkshopSaleBook.Powder : book;
     }
 
@@ -42,7 +45,8 @@ internal sealed class WorkshopSaleOffer
     internal static readonly WorkshopSaleOffer ConductorRod = new("rod_conductor_stock", null, -1, 1, 46, WorkshopSaleBook.Rods);
     internal static readonly WorkshopSaleOffer MeridianFeederSpec =
         new("meridian_feeder_spec", "corp_presence_feed_shaft", -1, 1, 68, WorkshopSaleBook.MeridianFeeder);
-    internal const int FrequentStartRodQuote = 54;
+    internal const int OldFrequentStartRodQuote = 54;
+    internal static int FrequentStartRodQuote => ProductRates.Premium(OldFrequentStartRodQuote, ProductRates.Finished, FatigueRod.Price);
     internal static readonly WorkshopSaleOffer[] RodOrders = { BatchRod, FatigueRod, HardRod, ConductorRod };
     internal static readonly WorkshopSaleOffer StandardInsert = new("part_sizing_insert", "corp_presence_workshop_cutting_insert", -1, 1, 76, WorkshopSaleBook.Rods);
     internal static readonly WorkshopSaleOffer PrecisionInsert = new("part_precision_insert", "corp_presence_workshop_cutting_insert", -1, 1, 116, WorkshopSaleBook.Rods);
@@ -72,7 +76,11 @@ internal sealed class WorkshopSaleOffer
             ?? Array.Find(RodOrders, o => o.Id == id) ?? Array.Find(PartOrders, o => o.Id == id);
     internal static bool GelOrderSettled(CorpState root) =>
         root?.Workshop?.GelOrder is { Complete: true } receipt && receipt.ValidForFirstGel();
-    internal int PremiumPrice => Price * 5 / 4;
+    internal int OriginalPremium => OriginalPrice * 5 / 4;
+    internal int PremiumPrice => ProductRates.Premium(OriginalPremium, Increase, Price);
+    internal bool ValidAmount(int amount) => amount == Price || amount == OriginalPrice
+        || IsPowder && (amount == PremiumPrice || amount == OriginalPremium)
+        || this == FatigueRod && (amount == FrequentStartRodQuote || amount == OldFrequentStartRodQuote);
 }
 
 internal sealed class WorkshopSaleState
@@ -114,8 +122,7 @@ internal sealed class WorkshopSaleReceipt
     {
         var offer = WorkshopSaleOffer.Find(Offer);
         return Day >= 0 && offer?.Book == book
-            && (Amount == offer.Price || offer.IsPowder && Amount == offer.PremiumPrice
-                || offer == WorkshopSaleOffer.FatigueRod && Amount == WorkshopSaleOffer.FrequentStartRodQuote)
+            && offer.ValidAmount(Amount)
             && Received >= 0 && Received <= offer.Quantity && Paid >= 0 && Paid <= Amount
             && (CompletedDay == null || (Complete && CompletedDay >= Day))
             && (book is WorkshopSaleBook.Product or WorkshopSaleBook.Powder || !Complete || CompletedDay.HasValue)

@@ -233,7 +233,7 @@ internal sealed class WorkshopSaleQuote
         var grade = Grade(box);
         return box.Parts.Sum(points => (long)points) <= PowderColor.Capacity
             && (int?)grade.Branch == Offer.Component && box.Parts[Offer.Component] >= Needed
-            && (!Resuming || Previous.Amount == Offer.Price || grade.Grade == PowderGrade.Pure);
+            && (!Resuming || Previous.Amount == Offer.Price || Previous.Amount == Offer.OriginalPrice || grade.Grade == PowderGrade.Pure);
     }
 
     internal int[] RemainingParts()

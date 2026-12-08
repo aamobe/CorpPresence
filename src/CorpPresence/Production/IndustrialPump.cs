@@ -76,7 +76,7 @@ internal static class IndustrialPump
             var part = MakeRecoveredPart(i);
             if (part == null) return false;
             staged.Add(part);
-            if (!ProductionOutput.TryAddSeparate(pump.Parts[i], part)) return false;
+            if (!ProductionOutput.TryAddSeparate(pump.Parts[i], part, manufactured: false)) return false;
         }
         return true;
     }

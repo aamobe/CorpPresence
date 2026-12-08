@@ -17,6 +17,7 @@ internal static partial class Hooks
 		Type typeFromHandle = typeof(Hooks);
 		Type typeFromHandle2 = typeof(ItemRegistry);
 		RatWheelGenerator.Install(h);
+        Patch<GameItem>(h, nameof(GameItem.MayStack), typeof(ProductionOutput), postfix: nameof(ProductionOutput.AfterMayStack), args: new[] { typeof(GameItem) });
         FufuTheft.Install(h);
 		Patch<SaveManager>(h, "DecodeNodes", typeFromHandle2, "BeforeDecode", null, new Type[1] { typeof(List<SaveItemNode>) });
 		Patch<SaveManager>(h, "DecodeNodes", typeof(ItemTags), null, "AfterDecode", new Type[1] { typeof(List<SaveItemNode>) });

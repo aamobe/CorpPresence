@@ -43,6 +43,12 @@ partial class Program
 
     static void Main()
     {
+        Reset();
+        Sales.Product = new WorkshopSaleReceipt { Day = 0, Offer = "hearth_tile", Amount = 24, Received = 1, Paid = 14 };
+        Check(Quote("hearth_tile").Amount == 24 && Quote("hearth_tile").Submit() == SaleStatus.Paid && Cash == 10,
+            "Old partly paid tile order settles only its original balance");
+        Check(Quote("hearth_tile").Submit() != SaleStatus.Paid && Cash == 10, "Old order cannot be paid twice");
+
         CheckRodSales();
         foreach (var insertOrder in new[] { WorkshopSaleOffer.StandardInsert, WorkshopSaleOffer.PrecisionInsert })
         {
@@ -76,7 +82,7 @@ partial class Program
         LowerMachinist.Advanced=false;
         Check(Quote("pump_contact").Check()==SaleStatus.Unavailable,"repair desk requires Cen's second sale");
         LowerMachinist.Advanced=true;
-        Check(Quote("pump_contact").Submit()==SaleStatus.Paid && Cash==76,"two pump contacts sell for 76");
+        Check(Quote("pump_contact").Submit()==SaleStatus.Paid && Cash==130,"two pump contacts sell for 130");
         Reload();
         Stock("wire",2);
         Check(Quote("pump_contact").Submit()==SaleStatus.DailyLimit && Quote("wire").Submit()==SaleStatus.Paid,
@@ -92,8 +98,8 @@ partial class Program
         Check(quote.Submit() == SaleStatus.Paid && wire.unitCount == 1 && Cash == 64, "wire stack and payment");
         Check(quote.Submit() != SaleStatus.Paid && Quote("hearth_tile").Submit() == SaleStatus.DailyLimit, "shared product limit");
         quote = Quote("silica");
-        Check(quote.Amount == 18 && quote.RemainingParts().SequenceEqual(new[] { 0,25,0,0,15 }), "powder preview");
-        Check(quote.Submit() == SaleStatus.Paid && !glass.Dead && glass.Parts.SequenceEqual(new[] { 0,25,0,0,15 }) && Cash == 82, "independent powder order only deducts silica");
+        Check(quote.Amount == 30 && quote.RemainingParts().SequenceEqual(new[] { 0,25,0,0,15 }), "powder preview");
+        Check(quote.Submit() == SaleStatus.Paid && !glass.Dead && glass.Parts.SequenceEqual(new[] { 0,25,0,0,15 }) && Cash == 94, "independent powder order only deducts silica");
         Reload();
         Check(Quote("metal").Submit() == SaleStatus.DailyLimit && Quote("wire").Submit() == SaleStatus.DailyLimit, "same day survives reload");
         StoreStation.Day++;
@@ -109,10 +115,10 @@ partial class Program
         Stock("box", 1, 81,19,0,0,0);
         var pure = Stock("box", 1, 99,1,0,0,0);
         quote = Quote("metal");
-        Check(quote.Stock.Count == 2 && quote.Amount == 22, "81 percent base rate");
+        Check(quote.Stock.Count == 2 && quote.Amount == 40, "81 percent base rate");
         quote.Sources[0] = 1;
-        Check(quote.Amount == 27 && quote.Submit() == SaleStatus.Paid && pure.Parts[0] == 39 && Cash == 27, "99 percent premium rounds down");
-        foreach (var pair in new[] { ("rare", 2, 10, 20), ("conductive", 3, 20, 20), ("residue", 4, 40, 15) })
+        Check(quote.Amount == 50 && quote.Submit() == SaleStatus.Paid && pure.Parts[0] == 39 && Cash == 50, "99 percent premium exceeds the ordinary quote");
+        foreach (var pair in new[] { ("rare", 2, 10, 40), ("conductive", 3, 20, 40), ("residue", 4, 40, 30) })
         {
             StoreStation.Day++;
             var parts = new int[5]; parts[pair.Item2] = pair.Item3;
@@ -140,7 +146,7 @@ partial class Program
         Reload();
         Check(Sales.Product.CompletedDay == 2 && Quote("silicon_plate").Check() == SaleStatus.DailyLimit, "cross-day settlement uses payment day's quota");
         Stock("box", 1, 60,0,0,0,0);
-        Check(Quote("metal").Submit() == SaleStatus.Paid && Cash == 91, "cross-day product payment leaves powder quota");
+        Check(Quote("metal").Submit() == SaleStatus.Paid && Cash == 114, "cross-day product payment leaves powder quota");
         StoreStation.Day++;
         Check(Quote("wire").Check() == SaleStatus.Short, "day after settlement reopens quota");
 
@@ -192,10 +198,10 @@ partial class Program
                 && normalSave == null, "native save deferred during settlement");
             Check(Quote("hearth_tile").Submit() == SaleStatus.Unavailable, "nested settlement rejected");
         };
-        Check(Quote("hearth_tile").Submit() == SaleStatus.Paid && Cash == 24, "normal completion after snapshot");
+        Check(Quote("hearth_tile").Submit() == SaleStatus.Paid && Cash == 40, "normal completion after snapshot");
         Check(JsonSerializer.Deserialize<WorkshopSaleState>(normalSave).Product.Complete, "deferred native save sees the completed receipt");
         CorpState.Current.Workshop.Sales = JsonSerializer.Deserialize<WorkshopSaleState>(interruptedSnapshot);
-        Check(Sales.Valid() && Quote("hearth_tile").Submit() == SaleStatus.Frozen && Cash == 24, "ambiguous snapshot never recredits");
+        Check(Sales.Valid() && Quote("hearth_tile").Submit() == SaleStatus.Frozen && Cash == 40, "ambiguous snapshot never recredits");
         Sales.Product.Amount = 900;
         Check(!Sales.Valid(), "corrupt receipt rejects load");
         Console.WriteLine($"WorkshopSaleChecks passed ({checks} assertions).");
@@ -212,7 +218,7 @@ partial class Program
         new RodMaterial(64, 18, 8, 8, 2).Write(chosen);
         RodCondition.Evaluate(RodMaterial.Read(first), RodProcess.Temper).WriteProcess(first);
         RodCondition.Evaluate(RodMaterial.Read(chosen), RodProcess.Temper).WriteProcess(chosen);
-        Check(new WorkshopSaleQuote(offer, first).Amount == 50, "Fatigue base quote");
+        Check(new WorkshopSaleQuote(offer, first).Amount == 90, "Fatigue base quote");
         Check(new WorkshopSaleQuote(offer, unknown).Check() == SaleStatus.Short, "Unknown rod record cannot enter a spec order");
         Check(new WorkshopSaleQuote(offer).Check() == SaleStatus.Short, "Unselected rods are never taken from stock");
         var stale = new WorkshopSaleQuote(offer, chosen);
@@ -221,16 +227,16 @@ partial class Program
         new RodMaterial(64, 18, 8, 8, 2).Write(chosen);
         SaveSlot.CurrentStore.Pay = _ => SaveSlot.CurrentStore.Cash += 19;
         var quote = new WorkshopSaleQuote(offer, chosen);
-        Check(quote.Amount == 54 && quote.Submit() == SaleStatus.Partial
+        Check(quote.Amount == 100 && quote.Submit() == SaleStatus.Partial
             && !first.Dead && chosen.Dead && Cash == 19 && Sales.Rods.Received == 1, "Premium consumes only the selected physical rod");
         Reload();
         Check(new WorkshopSaleQuote(WorkshopSaleOffer.HardRod, first).Check() == SaleStatus.Outstanding, "Unpaid rod receipt has priority");
         SaveSlot.CurrentStore.Pay = due => SaveSlot.CurrentStore.Cash += due;
-        Check(new WorkshopSaleQuote(offer).Submit() == SaleStatus.Paid && Cash == 54 && !first.Dead, "Payment resumes without any rod");
+        Check(new WorkshopSaleQuote(offer).Submit() == SaleStatus.Paid && Cash == 100 && !first.Dead, "Payment resumes without any rod");
         Reload();
-        Check(new WorkshopSaleQuote(offer, first).Check() == SaleStatus.DailyLimit && Cash == 54, "Same-day reload cannot pay twice");
+        Check(new WorkshopSaleQuote(offer, first).Check() == SaleStatus.DailyLimit && Cash == 100, "Same-day reload cannot pay twice");
         Stock("wire", 2);
-        Check(Quote("wire").Submit() == SaleStatus.Paid && Cash == 118, "Rod quota is independent of workshop products");
+        Check(Quote("wire").Submit() == SaleStatus.Paid && Cash == 164, "Rod quota is independent of workshop products");
         StoreStation.Day++;
         var hard = Stock("corp_presence_trial_alloy_rod", 1);
         new RodMaterial(60, 27, 7, 4, 2).Write(hard);
@@ -245,7 +251,7 @@ partial class Program
         RodCondition.Evaluate(shaftAssay, RodProcess.Temper).WriteProcess(shaft);
         Check(new WorkshopSaleQuote(WorkshopSaleOffer.BatchRod, shaft).Check() == SaleStatus.Short, "A finished shaft is not wholesale bar stock");
         Check(new WorkshopSaleQuote(shaftOrder, shaft).Submit() == SaleStatus.Paid
-            && Cash == 186 && shaft.Dead && !hard.Dead, "The fatigue shaft pays 68 without taking the inspected loose bar");
+            && Cash == 284 && shaft.Dead && !hard.Dead, "The fatigue shaft pays 120 without taking the inspected loose bar");
         Reload();
         Check(new WorkshopSaleQuote(WorkshopSaleOffer.HardRod, hard).Check() == SaleStatus.DailyLimit,
             "Parts and bars share the new daily category after reload");

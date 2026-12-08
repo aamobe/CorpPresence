@@ -356,10 +356,10 @@ internal static class FoldedFactory
         {
             if (!current()) break;
             if (item.parentInventory != source || !item.MayRemove() || item.MaxNumRemove() < item.unitCount || !selected(item)) continue;
-            ProductionOutput.TryAddSeparate(target, item);
+            ProductionOutput.TryAddSeparate(target, item, manufactured: false);
             if (item.parentInventory == target && target.childItems.Contains(item)) moved++;
             else if (item.parentInventory == null && !StorePlacement.Destroyed(item))
-                ProductionOutput.TryAddSeparate(source, item);
+                ProductionOutput.TryAddSeparate(source, item, manufactured: false);
         }
         return moved;
     }

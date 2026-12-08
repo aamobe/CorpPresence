@@ -220,10 +220,10 @@ internal static class LowerFoundryChecks
         shop.ListedOutput.Put(box);
         int cash = SaveSlot.CurrentStore.GetCash();
         var quote = new WorkshopSaleQuote(offer);
-        Check(quote.Amount == 22 && quote.Submit() == SaleStatus.Paid);
-        Check(box.Parts.SequenceEqual(new[] { 0, 59, 0, 0, 0 }) && SaveSlot.CurrentStore.GetCash() == cash + 22);
+        Check(quote.Amount == 40 && quote.Submit() == SaleStatus.Paid);
+        Check(box.Parts.SequenceEqual(new[] { 0, 59, 0, 0, 0 }) && SaveSlot.CurrentStore.GetCash() == cash + 40);
         root.Workshop = JsonSerializer.Deserialize<WorkshopState>(JsonSerializer.Serialize(root.Workshop));
-        Check(new WorkshopSaleQuote(offer).Submit() == SaleStatus.DailyLimit && SaveSlot.CurrentStore.GetCash() == cash + 22);
+        Check(new WorkshopSaleQuote(offer).Submit() == SaleStatus.DailyLimit && SaveSlot.CurrentStore.GetCash() == cash + 40);
 
         root.Workshop.CenKit = WorkshopState.FoundryKit;
         root.Workshop.CenKitRemaining = 0;
@@ -232,7 +232,7 @@ internal static class LowerFoundryChecks
         shop.ListedOutput.Put(bar);
         Check(WorkshopSaleQuote.Unlocked(WorkshopSaleOffer.BatchRod, root));
         Check(new WorkshopSaleQuote(WorkshopSaleOffer.FatigueRod, bar).Submit() == SaleStatus.Paid);
-        Check(bar.parentInventory == null && SaveSlot.CurrentStore.GetCash() == cash + 72 && box.Parts[1] == 59);
+        Check(bar.parentInventory == null && SaveSlot.CurrentStore.GetCash() == cash + 130 && box.Parts[1] == 59);
         Console.WriteLine("PASS preview market: starter powder sale, independent middle-tier alloy quote and no repeated payout after reload.");
     }
 
@@ -274,10 +274,10 @@ internal static class LowerFoundryChecks
         shop.Put(tooLight);
         Check(new WorkshopSaleQuote(offer, tooLight).Check() == SaleStatus.Short);
         Check(new WorkshopSaleQuote(offer, shaft).Submit() == SaleStatus.Paid);
-        Check(trial.Handbook && shaft.parentInventory == null && SaveSlot.CurrentStore.GetCash() == cash + 68);
+        Check(trial.Handbook && shaft.parentInventory == null && SaveSlot.CurrentStore.GetCash() == cash + 120);
         root.Workshop = JsonSerializer.Deserialize<WorkshopState>(JsonSerializer.Serialize(root.Workshop));
         Check(root.Workshop.FeederTrial.Handbook && new WorkshopSaleQuote(offer, shaft).Submit() == SaleStatus.TrialSettled);
-        Check(SaveSlot.CurrentStore.GetCash() == cash + 68 && tooLight.parentInventory == shop);
+        Check(SaveSlot.CurrentStore.GetCash() == cash + 120 && tooLight.parentInventory == shop);
         Console.WriteLine("PASS preview referral: returned feeder, qualified physical shaft, service handbook and one 68-credit payout across reload.");
     }
 

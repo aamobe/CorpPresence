@@ -61,7 +61,7 @@ internal sealed class CartelShizuka : Character
         Lines = new[]
         {
             L.T("黑羽静。卡尔特的人说，你这间铺子值得我亲自来一趟。", "Shizuka Kurobane. The Cartel said your shop was worth a visit."),
-            L.K("workshop.shizuka.starterVisit", "我的号码留在记事簿。来领双胆反应槽、两块菌块和两份树脂。给蓝胆装一块菌、一份树脂和至少 8 电，明早的第一份胶我出 55 元收。", "My number is in the notebook. Collect a twin-vessel reactor, two moss blocks and two portions of resin. Give the blue vessel one moss, one resin and at least 8 charge. I’ll pay 55 for the first gel tomorrow."),
+            L.F("workshop.shizuka.starterVisit", "我的号码留在记事簿。来领双胆反应槽、两块菌块和两份树脂。给蓝胆装一块菌、一份树脂和至少 8 电，明早的第一份胶我出 {0} 元收。", "My number is in the notebook. Collect a twin-vessel reactor, two moss blocks and two portions of resin. Give the blue vessel one moss, one resin and at least 8 charge. I’ll pay {0} for the first gel tomorrow.", WorkshopSaleOffer.FirstGel.Price),
             L.T("我带了一份眠苔。把接种包放进水培槽，长成了就能收菌块。", "I brought some sleep moss. Put the starter in a hydroponic tray and harvest the blocks when it matures.")
         },
         Gift = new[] { SleepMoss.SeedId },

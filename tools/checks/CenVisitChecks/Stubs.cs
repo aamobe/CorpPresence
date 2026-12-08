@@ -138,7 +138,8 @@ namespace CorpPresence
     internal static class MineralGrowthStation { internal const string Key = "mineral_growth_station"; }
     internal static class MineralGrowthBatch { internal const string OreBlueprint = "mineral_ore_blueprint", LightSaltBlueprint = "light_salt_blueprint"; }
     internal static class SleepMoss { internal const string SeedId = "corp_presence_sleep_moss_seed"; }
-    internal static class L { internal static string K(string key, string zh, string en) => zh; internal static string T(string zh, string en) => zh; }
+    internal sealed record WorkshopSaleOffer(int Price) { internal static readonly WorkshopSaleOffer FirstGel = new(100); }
+    internal static class L { internal static string F(string key, string zh, string en, params object[] args) => string.Format(zh, args); internal static string K(string key, string zh, string en) => zh; internal static string T(string zh, string en) => zh; }
     internal static class DialogueText { internal static string WithAction(string act, string line, bool show) => line; }
     internal static class ItemRegistry { internal static GameItem Create(string id) => new(id); }
     internal static class GameResources { internal static bool Ready => true; }

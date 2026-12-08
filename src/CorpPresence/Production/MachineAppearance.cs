@@ -140,6 +140,7 @@ internal static class MachineAppearance
 
     internal static bool CanFitOutput(GameInventory output, GameItem sample, int count)
     {
+        ProductionOutput.PriceNew(sample);
         var previous = output.mayInventoryAddItemFunc;
         try
         {

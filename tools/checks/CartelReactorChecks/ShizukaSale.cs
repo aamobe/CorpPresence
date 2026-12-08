@@ -18,17 +18,17 @@ internal static class ShizukaSaleCheck
         store.frontInvinvElement.Put(reactor);
         var quote = new WorkshopSaleQuote(WorkshopSaleOffer.FirstGel);
         if (!ReferenceEquals(quote.Selected(0)?.Item, gel) || quote.Submit() != SaleStatus.Paid ||
-            SaveSlot.CurrentStore.GetCash() != 55 || output.childItems.Count != 0 || gel.unitCount != 0)
-            throw new Exception("The trial must collect the actual overnight gel from the reactor and credit 55.");
+            SaveSlot.CurrentStore.GetCash() != 100 || output.childItems.Count != 0 || gel.unitCount != 0)
+            throw new Exception("The trial must collect the actual overnight gel from the reactor and credit 100.");
         var saved = JsonSerializer.Serialize(CorpState.Current.Workshop);
         CorpState.Current.Workshop = JsonSerializer.Deserialize<WorkshopState>(saved);
         StoreStation.Day++;
         if (!CorpState.Current.Workshop.Valid() || ShizukaSupplies.OrderError(station, CorpState.Current) != null ||
             ShizukaSupplies.All.Single(entry => entry.Id == station).FixedListValue != 300 ||
             new WorkshopSaleQuote(WorkshopSaleOffer.FirstGel).Submit() != SaleStatus.TrialSettled ||
-            SaveSlot.CurrentStore.GetCash() != 55)
+            SaveSlot.CurrentStore.GetCash() != 100)
             throw new Exception("Reload must retain the 300-credit station unlock and never pay the trial again.");
-        Console.WriteLine("PASS actual blue vessel gel sold from its output for 55; 300-credit station unlocked after reload.");
+        Console.WriteLine("PASS actual blue vessel gel sold from its output for 100; 300-credit station unlocked after reload.");
     }
 }
 

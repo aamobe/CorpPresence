@@ -289,10 +289,10 @@ internal static partial class CompanyWindow
 			return;
 		}
 		GUI.Label(new Rect(r.x, r.y, r.width, 64), FoundryPreview.Enabled
-			? L.T("交 1 件至少 18 点的给料轴 · 承力 ≥50、耐磨 ≥40、脆裂 ≤10。结清 68 元后取得检修图册。",
-				"Deliver one feed shaft of at least 18 points. Load ≥50, wear ≥40, brittleness ≤10. Payment of 68 credits issues the service handbook.")
-			: L.T("交给料轴 1 件 · 承力 ≥50，耐磨 ≥40，脆裂 ≤10。工钱 68 元，结清后开放旧机检修图册。",
-				"Deliver one feed shaft. Load ≥50, wear resistance ≥40, brittleness ≤10. Pays 68 credits and unlocks the service handbook."), _theme.Wrap);
+			? L.T($"交 1 件至少 18 点的给料轴 · 承力 ≥50、耐磨 ≥40、脆裂 ≤10。结清 {offer.Price} 元后取得检修图册。",
+				$"Deliver one feed shaft of at least 18 points. Load ≥50, wear ≥40, brittleness ≤10. Payment of {offer.Price} credits issues the service handbook.")
+			: L.T($"交给料轴 1 件 · 承力 ≥50，耐磨 ≥40，脆裂 ≤10。工钱 {offer.Price} 元，结清后开放旧机检修图册。",
+				$"Deliver one feed shaft. Load ≥50, wear resistance ≥40, brittleness ≤10. Pays {offer.Price} credits and unlocks the service handbook."), _theme.Wrap);
 		float y = r.y + 68;
 		if (trial.Spec is { Received: 1 } receipt)
 		{
