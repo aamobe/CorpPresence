@@ -18,6 +18,7 @@ internal static partial class Hooks
 		if (!_gameplayHooksInstalled)
 		{
 			ModHook.OnCreateTooltipLate += SilverBlood.AppendBloodProgress;
+			ModHook.OnCreateTooltipLate += PowderBox.AppendClassification;
 			ModHook.OnGenerateCustomerVeryLate += OnGenerateCustomer;
 			_gameplayHooksInstalled = true;
 		}
@@ -36,6 +37,7 @@ internal static partial class Hooks
 		if (_gameplayHooksInstalled)
 		{
 			ModHook.OnCreateTooltipLate -= SilverBlood.AppendBloodProgress;
+			ModHook.OnCreateTooltipLate -= PowderBox.AppendClassification;
 			ModHook.OnGenerateCustomerVeryLate -= OnGenerateCustomer;
 			_gameplayHooksInstalled = false;
 		}

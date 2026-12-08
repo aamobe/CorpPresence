@@ -142,6 +142,8 @@ namespace CorpPresence
         internal static CorpState Current;
         internal string RunId => _store?.runID;
         internal bool IsBoundTo(PlayerStore store) => ReferenceEquals(_store, store);
+        internal static void BeginNewRun() { }
+        internal static void EndNewRun() { }
         internal static CorpState Get() => Current ??= new CorpState();
         internal static void Save() { }
     }

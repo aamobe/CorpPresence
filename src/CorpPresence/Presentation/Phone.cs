@@ -90,7 +90,8 @@ internal static class Phone
 	}
 
 	public static bool Available(Company c) =>
-		c.Active && (c is JacksonContact || (Companies.StateOf(c)?.CardGiven ?? false));
+		c.Active && (c is JacksonContact or WorkshopContact || (Companies.StateOf(c)?.CardGiven ?? false)
+			|| c is MeridianCo && MeridianIndustrial.Referred(CorpState.Get()));
 
 	private static void Sync(Company c, StorePhoneClient client)
 	{
@@ -191,6 +192,12 @@ internal static class Phone
 		string[] frontDesk = c.FrontDesk;
 		string text = frontDesk[new Random().Next(frontDesk.Length)];
 		string text2 = (string.IsNullOrEmpty(c.DeskAsk) ? text : (text + "\n" + c.DeskAsk));
+		if (c is MeridianCo && MeridianIndustrial.Referred(CorpState.Get()) && Companies.StateOf(c)?.CardGiven != true)
+		{
+			deskName = L.T("罗森 · 子午线工坊", "Rosen · Meridian workshop");
+			text2 = L.T("阿岑把借机记录给我了。把试制的给料轴带到规格单，我来验收。",
+				"Cen sent me your feeder trial record. Bring a feed shaft to the service desk for inspection.");
+		}
 		Dialogue dialogue2 = new Dialogue().SetText(deskName, text2);
 		string browse = c is JacksonContact ? L.K("presentation.phone.callDialog.machinesParts", "看看机器和配件", "Machines and parts") : L.K("presentation.phone.callDialog.browseServices", "浏览服务", "Browse services");
 		Dialogue dialogue3 = new Dialogue().SetText("PLAYER", browse);

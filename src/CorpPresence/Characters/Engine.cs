@@ -7,15 +7,20 @@ namespace CorpPresence;
 
 internal static partial class Engine
 {
-	public static readonly Character[] All = new Character[6]
+	internal static readonly Character[] Registered = new Character[]
 	{
 		new Isa(),
 		new Milo(),
 		new Seline(),
 		new Rosen(),
 		new Doreen(),
-		new Mentor()
+		new Mentor(),
+		new CartelShizuka(),
+		new LowerMachinist()
 	};
+
+	private static readonly Character[] StandardRoster = Array.FindAll(Registered, c => c is not (LowerMachinist or CartelShizuka));
+	public static Character[] All => FoundryPreview.Enabled ? Registered : StandardRoster;
 
 	public static volatile bool BuyActive;
 

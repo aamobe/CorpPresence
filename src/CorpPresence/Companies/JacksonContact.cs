@@ -15,6 +15,7 @@ internal sealed class JacksonContact : Company
     private static readonly CatalogEntry[] Equipment =
     {
         new() { Id = "@" + RatWheelGenerator.GoodsKey, MinTier = 0 },
+        new() { Id = "@" + MachineAutomation.Key, MinTier = 0, FixedListValue = MachineAutomation.Price },
         new() { Id = ProductionWorkBay.OrderId, MinTier = 0, FixedListValue = ProductionWorkBay.Price },
         new() { Id = "animal_cage", MinTier = 0 },
         new() { Id = "livestock_feed_dispenser", MinTier = 0 },

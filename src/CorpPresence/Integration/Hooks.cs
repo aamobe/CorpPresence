@@ -17,6 +17,7 @@ internal static partial class Hooks
 		Type typeFromHandle = typeof(Hooks);
 		Type typeFromHandle2 = typeof(ItemRegistry);
 		RatWheelGenerator.Install(h);
+        Patch<GameItem>(h, nameof(GameItem.MayStack), typeof(ProductionOutput), postfix: nameof(ProductionOutput.AfterMayStack), args: new[] { typeof(GameItem) });
         FufuTheft.Install(h);
 		Patch<SaveManager>(h, "DecodeNodes", typeFromHandle2, "BeforeDecode", null, new Type[1] { typeof(List<SaveItemNode>) });
 		Patch<SaveManager>(h, "DecodeNodes", typeof(ItemTags), null, "AfterDecode", new Type[1] { typeof(List<SaveItemNode>) });
@@ -85,7 +86,14 @@ internal static partial class Hooks
 	{
 		Type typeFromHandle = typeof(Hooks);
 		Patch<PlayerStore>(h, "BeginDay", typeFromHandle, null, nameof(AfterBeginDay));
+		Patch<ToolDirectory>(h, "CreateScrewdriver", typeof(ScrewdriverService), postfix: nameof(ScrewdriverService.AfterCreate));
+		var compactor = ModReflect.FindType("MaterialCompactorHelper");
+		if (compactor != null)
+			Patch(h, ModReflect.Target(compactor, "CreateTool", new[] { typeof(string) }) as MethodInfo,
+				"MaterialCompactorHelper.CreateTool", typeof(ScrewdriverService),
+				postfix: nameof(ScrewdriverService.AfterCreatePackingTool));
 		Patch<PlayerStore>(h, "GetNextClient", typeFromHandle, nameof(BeforeNextClient));
+		Patch<MachineHydroponic>(h, nameof(MachineHydroponic.Hydroponic), typeof(SleepMoss), postfix: nameof(SleepMoss.AddStageOverlay));
 		Patch<HydroponicHelper>(h, nameof(HydroponicHelper.ContinueGrowing), typeof(CropHealth),
 			postfix: nameof(CropHealth.AfterContinueGrowing), args: new[] { typeof(GameItem), typeof(int), typeof(GameItem) });
 		Patch<GameItem>(h, "GetNegociatedValue", typeFromHandle, null, nameof(AfterNegociatedValue));
@@ -157,6 +165,7 @@ internal static partial class Hooks
 		Patch(h, AccessTools.Method(typeof(ChemicalHelper), "HandleTemperatureReaction", new Type[1] { typeof(GameItem) }), "ChemicalHelper.HandleTemperatureReaction.Perfume", typeof(Perfume), null, "AfterTemperatureReaction");
 		Patch<MaterialDirectory>(h, "MetalIngot", typeof(MachineUpgrade), null, "AfterMakeIngot");
 		Patch<MaterialDirectory>(h, "Junk", typeof(WasteBattery), null, nameof(WasteBattery.AfterMakeJunk));
+		Patch<MachineHelper>(h, nameof(MachineHelper.GetBatterySlot), typeof(CartelReactor), null, nameof(CartelReactor.AfterGetBatterySlot), new[] { typeof(GameItem) });
 		Patch<MachineHelper>(h, nameof(MachineHelper.GetBodyStorage), typeof(Canning), null, nameof(Canning.AfterMachineBodyStorage),
 			new[] { typeof(GameItem), typeof(int) });
 		Patch<MaterialDirectory>(h, "Electronic", typeof(MachineUpgrade), null, "AfterMakeElectronic");
@@ -231,6 +240,9 @@ internal static partial class Hooks
 
 	public static void InstallResources(Harmony h)
 	{
+		Patch<MachineChemFinisher>(h, nameof(MachineChemFinisher.CanOutput), typeof(CartelChemistry), postfix: nameof(CartelChemistry.CheckOutputSpace), args: new[] { typeof(GameItem), typeof(GameSlotInventory) });
+		Patch<ChemicalHelper>(h, nameof(ChemicalHelper.HandleTemperatureReaction), typeof(CartelChemistry), postfix: nameof(CartelChemistry.ReactIce), args: new[] { typeof(GameItem) });
+		Patch<ChemFinisherRecipe>(h, nameof(ChemFinisherRecipe.CanOutput), typeof(CartelChemistry), postfix: nameof(CartelChemistry.CheckIngredients), args: new[] { typeof(GameItem) });
 		if (!GameResources.Ready) throw new InvalidOperationException("液体补丁资源尚未就绪");
 		InstallGameplay(h);
 #if WATER_TRACE

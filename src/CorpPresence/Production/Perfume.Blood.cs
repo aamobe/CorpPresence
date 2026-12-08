@@ -30,7 +30,7 @@ internal static partial class Perfume
     private static GameItem BuildCollector()
     {
         var battery = new GameSlotInventory();
-        var output = new GameGridInventory(4, 3);
+        var output = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height);
         var note = new GameSlotInventory();
         var modules = new GameGridInventory("10000010001000001110000010001000001", 7);
         var button = new MachineryButton(L.K("production.perfume.blood.buildCollector.drawBlood", "采血", "Draw Blood"));
@@ -50,7 +50,7 @@ internal static partial class Perfume
         MachineUpgrade.Attach(machine, 2, output);
         output.mayInventoryAddItemFunc = (_, _) => false;
         check.SetCallback(() => Tell(DrawProblem(machine, battery) ?? L.K("production.perfume.blood.buildCollector.readyFirstDailyDrawNo", "可以采血。每日第一次无伤，第二次轻伤，第三次重伤。", "Ready. First daily draw: no injury; second: minor wound; third: major wound.")));
-        button.SetCallback(() => DrawBlood(machine, battery, output, modules));
+        MachineAutomation.Bind(machine, button, "draw", () => DrawBlood(machine, battery, output, modules));
         // Perfume artwork ships in Release too; do not depend on PREVIEW_ART's
         // conditional WatchOutput/SpriteOverride hooks for this machine.
         void RefreshAppearance()

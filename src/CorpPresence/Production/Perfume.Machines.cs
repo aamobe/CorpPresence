@@ -13,9 +13,9 @@ internal static partial class Perfume
         internal int Kind;
         internal GameSlotInventory Battery = new();
         internal GameGridInventory Modules = new("10000010001000001110000010001000001", 7);
-        internal GameGridInventory Input = new(4, 4);
+        internal GameGridInventory Input = new(ProductionTraySize.Width, ProductionTraySize.Height);
         internal GameSlotInventory Liquid = new();
-        internal GameGridInventory Output = new(6, 4);
+        internal GameGridInventory Output = new(ProductionTraySize.Width, ProductionTraySize.Height);
         internal MachineryPanel InputPanel;
         internal MachineryPanel LiquidPanel;
         internal bool OutputDirty = true;

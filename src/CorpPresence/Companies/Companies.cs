@@ -5,7 +5,7 @@ namespace CorpPresence;
 
 internal static class Companies
 {
-	public static readonly Company[] All = new Company[9]
+	private static readonly Company[] Registered =
 	{
 		new PastelCo(),
 		new SolanaCo(),
@@ -15,8 +15,13 @@ internal static class Companies
 		new DavreCo(),
 		new RebelCo(),
 		new EnvoyCo(),
-		new JacksonContact()
+		new JacksonContact(),
+		new CenContact(),
+		new ShizukaContact()
 	};
+
+	private static readonly Company[] StandardRoster = System.Array.FindAll(Registered, c => c is not WorkshopContact);
+	public static Company[] All => FoundryPreview.Enabled ? Registered : StandardRoster;
 
 	public static Company Find(string id)
 	{

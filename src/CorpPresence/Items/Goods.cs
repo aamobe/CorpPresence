@@ -188,7 +188,17 @@ internal static partial class Goods
 	{
 		try
 		{
-			item.SetName(d.LName);
+			string name = d.LName;
+			if (item.identifier == "corp_presence_" + IndustrialPump.Key)
+			{
+				if (!string.IsNullOrEmpty(item.GetTagReadonly(WaterStationRepair.LoanTag).GetString()))
+					name = L.K("workshop.pumpRepair.loanName", "水站旧泵（返修）", "Water Station Pump (Repair)");
+				else if (!string.IsNullOrEmpty(item.GetTagReadonly(PhaseSite.RecoveredTag).GetString()))
+					name = L.K("workshop.phase.recoveredName", "运输井回收泵", "Recovered Shaft Pump");
+			}
+			if (FoldedFactory.HasFoldedStamp(item))
+				name = L.K("workshop.joint.foldedPlate", "折叠硅板", "Folded Silicon Plate");
+			item.SetName(name);
 		}
 		catch
 		{
@@ -202,7 +212,7 @@ internal static partial class Goods
 		}
 		try
 		{
-			item.shortDescription = d.LDesc + MachineUpgrade.Status(item);
+			item.shortDescription = d.LDesc + MachineUpgrade.Status(item) + MachineAutomation.Status(item);
 		}
 		catch
 		{
@@ -217,6 +227,8 @@ internal static partial class Goods
 			if (value.Manual.Zh != null) Tobacco.RefreshManual(item, value);
 		}
 	}
+
+	internal static string NameOf(string id) => Defs[id].LName;
 
 	public static long ValueOf(string id)
 	{
@@ -297,6 +309,7 @@ internal static partial class Goods
 			return null;
 		}
 		gameItem.identifier = entry.Id;
+		ProductionStaging.Attach(gameItem, entry.Goods);
 		ApplyText(gameItem, value);
 		try
 		{
@@ -449,7 +462,7 @@ internal static partial class Goods
 		foreach (GameItem item in store.GetAllItems())
 		{
 			string key = IdOf(item);
-			if (key is "stamina" or "forge_furnace") RestoreFixedFootprint(item, Defs[key]);
+			if (key is "stamina" or "forge_furnace" or CartelReactor.Salt) RestoreFixedFootprint(item, Defs[key]);
 			if (key == CargoWarehouse.GoodsKey && item.shape.width == 3 && item.shape.height == 3)
 				RestoreFixedFootprint(item, Defs[key]);
 			if (key == ProductionWorkBay.GoodsKey && item.spritePath == "machine_bay_ext" &&
@@ -764,6 +777,13 @@ internal static partial class Goods
 		{
 			ModLog.Warn("物品重画失败：" + ex.Message);
 		}
+	}
+
+	internal static void RefreshRodSprite(GameItem item)
+	{
+		if (!RodMaterial.IsRod(item.identifier) && !RodMaterial.IsShortRod(item.identifier)) return;
+		item.SetSprite(item.spriteAtlasPath, item.spritePath);
+		Redraw(item);
 	}
 
 	public static void RefreshBattery(GameItem item)
@@ -1142,4 +1162,3 @@ internal static partial class Goods
 		m.CandleUntil = -1;
 	}
 }
-

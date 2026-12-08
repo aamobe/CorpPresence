@@ -62,7 +62,10 @@ internal static partial class Engine
 		}
 	}
 
-	private static void ApplyDailyCap(CorpState state, int tomorrow)
+	private static bool CanQueue(Character c, CharacterState s, CorpState root) =>
+        c is not CartelShizuka || s.PendingKind != "ch2" || CartelShizuka.MineralizerUnlocked(root);
+
+    private static void ApplyDailyCap(CorpState state, int tomorrow)
 	{
 		int dailyCap = Settings.DailyCap;
 		if (dailyCap <= 0)
@@ -71,7 +74,7 @@ internal static partial class Engine
 		}
 		foreach (var item in (from c in All
 			select (c: c, s: state.Of(c.Id)) into x
-			where x.s.PendingDay == tomorrow
+			where x.s.PendingDay == tomorrow && CanQueue(x.c, x.s, state)
 			orderby (!(x.s.PendingKind?.StartsWith("ch") ?? false)) ? 1 : 0, x.s.LastVisitDay
 			select x).ToList().Skip(dailyCap))
 		{
@@ -139,8 +142,34 @@ internal static partial class Engine
 		return null;
 	}
 
+#if LOCAL_PLAYTEST || LOCAL_WORKSHOP_TEST
+	internal static string BookPlaytestStory(string id)
+	{
+		var store = SaveSlot.CurrentStore;
+		var session = StoreSession.Capture();
+		if (!session.IsCurrent || StoreSession.CompanyProgressPaused || !GameResources.Ready ||
+			store?.storeClientManager == null || !SaveSlot.CanWrite("CorpPresence"))
+			return "测试：店铺尚未就绪。";
+
+		var character = Find(id);
+		var state = CorpState.Current.Of(id);
+		int day = StoreStation.GetDayCounter();
+		if (state.QueuedDay == day && state.PendingDay >= 0)
+			return $"测试：{character.Name}今天已在来客队列。";
+		string kind = DecideStory(character, state, store.GetCash());
+		if (kind == null) return $"测试：{character.Name}没有符合条件的下一段剧情。";
+		Book(character, state, kind, day, store.GetCash());
+		Schedule(store.storeClientManager);
+		return state.QueuedDay == day
+			? $"测试：{character.Name}已安排今天来访。"
+			: $"测试：已预约{character.Name}，等来客队列就绪。";
+	}
+#endif
+
 	private static bool Ready(Character c, int ch, int cash)
 	{
+		if (c is CartelShizuka && ch == 2) return CartelShizuka.MineralizerUnlocked(CorpState.Current);
+		if (c is LowerMachinist && ch == 2) return LowerMachinist.HasPowder();
 		if (!c.IsBuyChapter(ch))
 		{
 			return cash > c.CashFor(ch);
@@ -182,6 +211,7 @@ internal static partial class Engine
 					state = root.Of(character.Id);
 					// 今天排过了就不再排。未到店的预约和未完成的剧情可能仍然保留。
 					if (state.PendingDay < 0 || state.PendingDay > day || state.QueuedDay == day) continue;
+					if (!CanQueue(character, state, root)) continue;
 					string prefix = character.Prefix;
 					StoreClient active = SaveSlot.CurrentStore?.currentClientInstance?.GetClientBlueprint();
 					bool present = active?.identifier?.StartsWith(prefix, StringComparison.Ordinal) == true;

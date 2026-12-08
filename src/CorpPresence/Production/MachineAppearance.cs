@@ -17,9 +17,12 @@ internal static class MachineAppearance
     {
         public GameInventory Output;
         public Func<string> ReadyProduct;
+        public Func<bool> Ready;
+        public Func<bool?> InPlaceReady;
         public Func<int> BatchSize;
         public string CheckedProduct;
         public bool Dirty = true;
+        public bool SeparateUnit;
         public bool Settling;
         public bool Running;
     }
@@ -32,9 +35,16 @@ internal static class MachineAppearance
         machine.onLoaded += _ => Refresh(machine);
     }
 
-    internal static void WatchCycle(GameItem machine, GameInventory output, Func<string> readyProduct, Func<int> batchSize = null)
+    internal static void WatchCycle(GameItem machine, GameInventory output, Func<string> readyProduct, Func<int> batchSize = null,
+        bool separateUnit = false, Func<bool?> inPlaceReady = null)
+        => WatchCycle(machine, new Cycle { Output = output, ReadyProduct = readyProduct, BatchSize = batchSize,
+            SeparateUnit = separateUnit, InPlaceReady = inPlaceReady });
+
+    internal static void WatchCycle(GameItem machine, Func<bool> ready)
+        => WatchCycle(machine, new Cycle { Ready = ready });
+
+    private static void WatchCycle(GameItem machine, Cycle cycle)
     {
-        var cycle = new Cycle { Output = output, ReadyProduct = readyProduct, BatchSize = batchSize };
         Cycles.Add(machine, cycle);
         Machines.Add(new WeakReference<GameItem>(machine));
 
@@ -66,14 +76,14 @@ internal static class MachineAppearance
         cycle.Dirty = true;
     }
 
-    internal static bool CanPowerCycle(GameItem machine, GameSlotInventory battery, string carry, int speedBonus = 0)
+    internal static bool CanPowerCycle(GameItem machine, GameSlotInventory battery, string carry, int speedBonus = 0, int? charge = null)
     {
         int speed = Math.Max(0, machine.GetTagReadonly("CURRENT_PROCESSING_SPEED_TAG").GetInt()) + speedBonus;
         if (speed + machine.GetTagReadonly(carry).GetInt() < 100) return false;
         GameItem source = battery.childItem;
         if (CurrentConverterHelper.IsCurrentConverter(source))
             return CurrentConverterHelper.IsOn(source) && !CurrentConverterHelper.IsBlackedOut() && CurrentConverterHelper.IsServiceActive();
-        return PowerHelper.CanDrawPowerSource(source, MachineryHelper.GetMachinePowerUsage(machine));
+        return PowerHelper.CanDrawPowerSource(source, charge ?? MachineryHelper.GetMachinePowerUsage(machine));
     }
 
     internal static void Tick()
@@ -96,24 +106,41 @@ internal static class MachineAppearance
 
     private static void RefreshCycle(GameItem machine, Cycle cycle)
     {
+        if (cycle.InPlaceReady?.Invoke() is bool inPlaceReady)
+        {
+            cycle.Dirty = true;
+            SetRunning(machine, cycle, inPlaceReady);
+            return;
+        }
+        if (cycle.Ready != null)
+        {
+            SetRunning(machine, cycle, cycle.Ready());
+            return;
+        }
         string product = cycle.ReadyProduct();
         if (!cycle.Dirty && product == cycle.CheckedProduct) return;
-        SetRunning(machine, cycle, product != null && CanFit(cycle.Output, product, cycle.BatchSize?.Invoke() ?? 1));
+        SetRunning(machine, cycle, product != null && CanFit(cycle.Output, product, cycle.BatchSize?.Invoke() ?? 1, cycle.SeparateUnit));
         cycle.CheckedProduct = product;
         cycle.Dirty = false;
     }
 
-    private static bool CanFit(GameInventory output, string product, int count)
+    internal static bool CanFit(GameInventory output, string product, int count = 1, bool separateUnit = false)
     {
         if (!DirectoryMaster.Has<GameItem>(product)) return false;
         var sample = DirectoryMaster.Item(product, isOwned: true);
         if (sample == null) return false;
-        try { return CanFitOutput(output, sample, count); }
+        try
+        {
+            return separateUnit
+                ? ProductionOutput.WithSeparateUnit(sample, () => CanFitOutput(output, sample, count))
+                : CanFitOutput(output, sample, count);
+        }
         finally { sample.Destroy(); }
     }
 
     internal static bool CanFitOutput(GameInventory output, GameItem sample, int count)
     {
+        ProductionOutput.PriceNew(sample);
         var previous = output.mayInventoryAddItemFunc;
         try
         {
@@ -157,6 +184,12 @@ internal static class MachineAppearance
     {
         if (item == null || item.spritePath?.StartsWith("corp_med_", System.StringComparison.Ordinal) != true)
             return null;
+        if (item.spritePath == "corp_med_" + MineralGrowthStation.Key)
+        {
+            string stage = MineralGrowthStation.Appearance(item);
+            return stage == null ? null : Goods.FindSprite(item.spritePath + stage);
+        }
+
         bool running = Outputs.TryGetValue(item, out var output)
             ? output.childItems.Any(product => product != null && product.unitCount > 0)
             : Cycles.TryGetValue(item, out var cycle) && cycle.Running;
@@ -166,7 +199,7 @@ internal static class MachineAppearance
         return running ? Goods.FindSprite(sprite) : null;
     }
 
-    private static void Refresh(GameItem machine)
+    internal static void Refresh(GameItem machine)
     {
         // Invalidate the rendered sprite while keeping the saved sprite key and shape.
         machine.SetSprite(machine.spriteAtlasPath, machine.spritePath);

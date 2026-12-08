@@ -26,6 +26,8 @@ class TestCompany : Company {
 class JacksonContact : TestCompany {}
 class SolanaCo : TestCompany {}
 class MeridianCo : TestCompany {}
+class WorkshopContact : TestCompany {}
+class CenContact : WorkshopContact {}
 class CompanyState {
  public double Cooperation; public int Coop = 50;
  public int LastOrderDay = -1;
@@ -33,8 +35,8 @@ class CompanyState {
  public List<object> Visitors = new();
  public Dictionary<string,int> LimitedBought = new();
 }
-class Order { public int Cash; public int Day; public List<string> Items = new(); }
 class CatalogEntry {
+ public string[] Contents;
  public string Id = "item";
  public int WindowDays = 7, Bundle = 1, MinTier = 1, Quota = 10;
  public int BaseValue() => 100; public int FixedValue = 100; public int Quote(double rate) => (int)Math.Round(FixedValue * rate);

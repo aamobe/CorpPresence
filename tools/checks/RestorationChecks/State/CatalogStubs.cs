@@ -1,6 +1,8 @@
 namespace CorpPresence;
 
 // Fixed-price dependencies only. Inventory construction belongs to game checks.
+static class MachineAutomation { public static void RunNight(int day, System.Func<bool> current) {} }
+
 static class Tobacco
 {
     public const int StampPrice = 400;

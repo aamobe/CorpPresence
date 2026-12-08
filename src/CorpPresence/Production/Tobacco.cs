@@ -240,8 +240,8 @@ internal static class Tobacco
 	private static GameItem BuildRoller()
 	{
 		GameSlotInventory battery = new GameSlotInventory();
-		GameGridInventory input = new GameGridInventory(4, 4);
-		GameGridInventory output = new GameGridInventory(6, 4);
+		GameGridInventory input = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height);
+		GameGridInventory output = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height);
 		GameSlotInventory gameSlotInventory = new GameSlotInventory();
 		MachineryButton machineryButton = new MachineryButton(L.K("production.tobacco.buildRoller.roll", "卷烟", "Roll"));
 		PixelWindow contentWindow = MachineHelper.CreateMachineryWindow(true, MachineHelper.PowerPanel(battery), MachineHelper.Panel(L.K("production.tobacco.buildRoller.leaves", "烟叶", "Leaves"), input, "input"), MachineHelper.Panel(L.K("production.tobacco.buildRoller.cigarettes", "散烟", "Cigarettes"), output, "output"), MachineHelper.Panel(L.K("production.tobacco.buildRoller.control", "操作", "Control"), MachineryStack.Vertical(machineryButton), "control"), MachineHelper.NotePanel(gameSlotInventory));
@@ -254,7 +254,7 @@ internal static class Tobacco
 		output.mayInventoryAddItemFunc = (GameItem _, GameInventory _) => false;
 		MachineUpgrade.Attach(machine, 1, input, output);
 		MachineAppearance.WatchOutput(machine, output);
-		machineryButton.SetCallback(() =>
+		MachineAutomation.Bind(machine, machineryButton, "roll", () =>
 		{
 			Roll(machine, battery, input, output);
 		});
@@ -316,9 +316,9 @@ internal static class Tobacco
 	{
 		GameSlotInventory battery = new GameSlotInventory();
 		GameGridInventory modules = new GameGridInventory("10000010001000001110000010001000001", 7);
-		GameGridInventory input = new GameGridInventory(6, 2);
+		GameGridInventory input = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height);
 		GameSlotInventory label = new GameSlotInventory(1, 2);
-		GameGridInventory output = new GameGridInventory(6, 4);
+		GameGridInventory output = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height);
 		GameSlotInventory gameSlotInventory = new GameSlotInventory();
 		PixelWindow contentWindow = MachineHelper.CreateMachineryWindow(true, MachineHelper.PowerPanel(battery), MachineHelper.Panel(L.K("production.tobacco.buildPacker.modules", "模组", "Modules"), modules, "module"), MachineHelper.Panel(L.K("production.tobacco.buildPacker.cigarettes", "散烟", "Cigarettes"), input, "input"), MachineHelper.Panel(L.K("production.tobacco.buildPacker.labelStamp", "标签戳", "Label stamp"), label, "input"), MachineHelper.Panel(L.K("production.tobacco.buildPacker.output", "成品", "Output"), output, "output"), MachineHelper.NotePanel(gameSlotInventory));
 		MachineHelper.SetupManualSlot(gameSlotInventory);

@@ -225,6 +225,12 @@ internal static class Settings
 	public static void Init(string modId)
 	{
 		ModConfig config = ModConfig.For(modId);
+		var industrialPreview = config.Define("IndustrialEarlyAccess", defaultValue: false, "难度 / Difficulty",
+			() => L.K("workshop.settings.earlyAccess", "工业线抢先体验（新档）", "Industrial early access (new games)"),
+			() => L.K("workshop.settings.earlyAccessHint", "开新档前开启，可从阿岑的来料一路体验配粉、锻造和设备改装。路线随档保存，改动只影响下一个新档。",
+				"Enable before starting a new game to try Cen’s supplies, powder blending, forging and machine retrofits. Each save keeps its chosen route."));
+		CorpState.PreviewForNewRun = () => industrialPreview.Value;
+		FoundryPreview.CurrentRoute = () => CorpState.Get()?.IndustrialEarlyAccess == true;
 		_cap = config.Define("DailyCap", "不限", "来访 / Visits", () => L.K("settings.init.maxCompanyCharactersPerDay", "每天最多几位公司人物", "Max company characters per day"), new string[1] { "不限" }.Concat(from n in Enumerable.Range(1, 6)
 			select n.ToString()).ToArray(), () => L.K("settings.init.extraVisitorsArePushedNext", "超出的人顺延到第二天：剧情优先，其次是最久没来的。花钱请来的客流、贵宾、实验室访客不算在内。", "Extra visitors are pushed to the next day: story first, then whoever has waited longest. Paid foot traffic, VIPs and lab buyers don't count."));
 		_limits = config.Define("OrderLimits", defaultValue: true, "订货 / Orders", () => L.K("settings.init.weeklyOrderLimits", "订货每周限量", "Weekly order limits"), () => L.K("settings.init.whenEachItemOrderedBy", "打开后，各公司电话订货的每样货每周限量，按一份的基础价值分阶：\n", "When on, each item ordered by phone has a weekly limit, tiered by its base value:\n") + L.K("settings.init.underUnderUnderUp", "50₵ 以下 20 份，200₵ 以下 10 份，300₵ 以下 5 份，300₵ 及以上 3 份。\n", "under 50₵: 20, under 200₵: 10, under 300₵: 5, 300₵ and up: 3.\n") + L.K("settings.init.exclusivesLikeHemingwayLimitedEdition", "海明威限量包装、免疫宁整箱这些独家货不管开不开都按原来的限量。", "Exclusives like Hemingway Limited Edition and the Immunivax case keep their own limits either way."));
@@ -258,7 +264,7 @@ internal static class Settings
 		catch
 		{
 		}
-		Character[] all = Engine.All;
+		Character[] all = Engine.Registered;
 		foreach (Character character in all)
 		{
 			string text;

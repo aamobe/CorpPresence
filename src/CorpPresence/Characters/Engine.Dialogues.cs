@@ -127,10 +127,36 @@ internal static partial class Engine
 				client.OnIntroduced();
 			}
 		};
-		Action endAction = () =>
+		if (c is CartelShizuka && v.Gift.Length != 0)
 		{
+			Action giveAndRecord = startTrade;
+			startTrade = () =>
+			{
+				if (!visitSession.IsCurrent || !CompanyTransaction.TryEnter(SaveSlot.CurrentStore)) return;
+				try { giveAndRecord(); }
+				finally { CompanyTransaction.Exit(); }
+			};
+		}
+		bool purchaseAttempted = false;
+		void FinishVisit()
+		{
+			if (!visitSession.IsCurrent) return;
+			if (v.TryComplete != null)
+			{
+				if (purchaseAttempted) return;
+				purchaseAttempted = true;
+				bool purchased = false;
+				try { purchased = v.TryComplete(); }
+				catch (Exception error) { WarnVisit(c.Name + "套装交付异常：" + error.Message); }
+				if (!purchased)
+				{
+					if (visitSession.TryFinish())
+						UnityEngine.Object.FindObjectOfType<DialogUIManager>()?.CurrentClientLeave();
+					return;
+				}
+			}
 			startTrade();
-			if (!done || !visitSession.TryFinish()) return;
+			if ((!done && !v.TalkOnly) || !visitSession.TryFinish()) return;
 			try
 			{
 				UnityEngine.Object.FindObjectOfType<DialogUIManager>()?.CurrentClientLeave();
@@ -139,7 +165,17 @@ internal static partial class Engine
 			{
 				WarnVisit("离开失败：" + ex.Message);
 			}
-		};
+		}
+		Action endAction = FinishVisit;
+		if (c is LowerMachinist && v.TryComplete != null)
+		{
+			endAction = () =>
+			{
+				if (!visitSession.IsCurrent || !CompanyTransaction.TryEnter(SaveSlot.CurrentStore)) return;
+				try { FinishVisit(); }
+				finally { CompanyTransaction.Exit(); }
+			};
+		}
 		bool flag2 = !string.IsNullOrEmpty(v.Ask) && v.Choices.Length != 0;
 		if (flag2)
 		{

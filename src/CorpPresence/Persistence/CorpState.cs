@@ -12,7 +12,26 @@ internal sealed class CorpState
 
 	internal bool IsBoundTo(PlayerStore store) => _binding != null && _binding.Matches(store);
 
+	// The native loader reconstructs machine inventories by index. Choose their layout once per run.
+	internal static Func<bool> PreviewForNewRun { private get; set; }
+	public bool? IndustrialEarlyAccess { get; set; }
+	private static WeakReference<PlayerStore> _newRunOwner;
+	private static bool _newRunPreview;
+
+	internal static void BeginNewRun()
+	{
+		var store = SaveSlot.CurrentStore;
+		_newRunOwner = store == null ? null : new WeakReference<PlayerStore>(store);
+		_newRunPreview = PreviewForNewRun?.Invoke() == true;
+	}
+
+	internal static void EndNewRun() => _newRunOwner = null;
+	private static bool IsNewRun(PlayerStore store) => _newRunOwner != null
+		&& _newRunOwner.TryGetTarget(out var owner) && ReferenceEquals(owner, store);
+
 	public string RunId { get; set; }
+
+	public WorkshopState Workshop { get; set; } = new();
 
 	public int MangoGiftStatus { get; set; }
 
@@ -67,7 +86,8 @@ internal sealed class CorpState
 		}
 		Current = Load(instance) ?? new CorpState
 		{
-			RunId = instance.runID
+			RunId = instance.runID,
+			IndustrialEarlyAccess = IsNewRun(instance) && _newRunPreview
 		};
 		Current._binding = new SaveBinding(instance, Key);
 		return Current;
@@ -84,7 +104,14 @@ internal sealed class CorpState
 			}
 			CorpState corpState = Json.Read<CorpState>(text);
 			if (corpState == null) throw new InvalidOperationException("公司状态 JSON 为空对象");
-			if (corpState.RunId == store.runID) SaveStructure.Validate(corpState);
+			if (corpState.RunId == store.runID)
+			{
+				SaveStructure.Validate(corpState);
+				// Earlier mainline saves had no workshop record. Development saves used the kit to identify the route.
+				if (!corpState.IndustrialEarlyAccess.HasValue)
+					corpState.IndustrialEarlyAccess = Newtonsoft.Json.Linq.JObject.Parse(text)[nameof(Workshop)] != null
+						&& (corpState.Workshop.CenKit == null || corpState.Workshop.CenKit == WorkshopState.FoundryKit);
+			}
 			SaveSlot.AcceptRead(Key);
 			return (corpState?.RunId == store.runID) ? corpState : null;
 		}
@@ -99,12 +126,15 @@ internal sealed class CorpState
 	public static void Save()
 	{
 		PlayerStore instance = SaveSlot.CurrentStore;
+		// InitialSave assigns the native run ID immediately before calling SaveGame.
+		if (IsNewRun(instance)) Get();
 		if (instance != null && Current != null && !(Current.RunId != instance.runID) && SaveSlot.CanWrite(Key))
 		{
 			if (Current._binding == null) Current._binding = new SaveBinding(instance, Key);
 			if (!Current._binding.Matches(instance)) return;
 			SaveSlot.Write("CorpPresence", Json.Write(Current));
 			Current._binding.Refresh(instance);
+			if (!string.IsNullOrEmpty(instance.runID)) EndNewRun();
 		}
 	}
 }

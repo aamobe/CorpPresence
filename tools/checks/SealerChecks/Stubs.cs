@@ -8,7 +8,10 @@ internal static partial class Canning
 }
 internal class GameItem(string id)
 {
+    public long unitValue;
     public string identifier = id;
+    public System.Func<GameItem, GameItem, bool> mayStackItemFunc { get; set; }
+
     public GameInventory parentInventory;
     public bool owned = true;
     public int unitCount = 1;
@@ -44,7 +47,7 @@ internal class GameInventory : GraphNodeStorage
 internal class GameGridInventory : GameInventory
 {
     public GameGridInventory(string mask,int width) {}
-    public GameGridInventory(int width,int height) {}
+    public GameGridInventory(int width,int height) { Capacity = width * height; }
 }
 internal class GameSlotInventory : GameInventory
 {
@@ -123,9 +126,9 @@ internal static class Goods
         public Func<GameItem> Shell;
         public Action<GameItem> Setup;
     }
-    public static string IdOf(GameItem item) => item?.identifier; public static GameItem Make(string id) => id is "fish_can" or "crab_stick" ? new(id) { owned = false } : null;
+    public static string IdOf(GameItem item) => item?.identifier; public static GameItem Make(string id) => id is "fish_can" or "crab_stick" ? new("corp_presence_" + id) { owned = false, unitValue = id == "crab_stick" ? 195 : 125 } : null;
 }
-internal static class ItemRegistry { public static GameItem Create(string id) => id == "galaxy_blend" ? new(id) { owned = false } : null; }
+internal static class ItemRegistry { public static GameItem Create(string id) => id == "galaxy_blend" ? new(id) { owned = false, unitValue = 132 } : null; }
 internal static class AudioHelper { public static void InitCannedFood(GameItem item) {} public static void InitFoodAudio(GameItem item) {} }
 internal static class FoodItemHelper { public static void InitFoodItem(GameItem item,int kcal,bool isCanned,bool isMeat) {} }
 internal static class ModLog { public static void Info(string text) {} public static void Warn(string text) => Console.WriteLine(text); }
@@ -185,3 +188,6 @@ internal static class Perfume { public const string CollectorKey = "perfume_coll
 
 
 internal static class MachineAppearance { public static void Rearm(GameItem item) {} public static void WatchCycle(GameItem item,GameGridInventory output,Func<string> ready) {} public static bool CanPowerCycle(GameItem item,GameSlotInventory battery,string carry) => true; }
+internal static class MineralCrusher { public const string Key = "mineral_crusher"; }
+internal static class SinteringStation { public const string Key = "sintering_station"; }
+internal static class MineralGrowthStation { public const string Key = "mineral_growth_station"; }

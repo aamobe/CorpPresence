@@ -38,11 +38,37 @@ static class Program
     }
     static void Main()
     {
+        Check(ProductRates.Price(80, 65) == 140 && ProductRates.Price(76, 100) == 150
+            && ProductRates.Price(3, 100) == 6, "Round up to tens within the two-times ceiling");
+        for (int price = 1; price < 2000; price++)
+        foreach (int increase in new[] { 40, 65, 100 })
+        {
+            long sale = ProductRates.Price(price, increase);
+            if (sale < price || sale > 2 * price || price >= 5 && sale % 10 != 0)
+                throw new Exception("Invalid market price for " + price);
+        }
+        var manufactured = new GameItem("corp_presence_fresh_meat_can") { unitValue = 125 };
+        var ordinary = new GameItem(manufactured.identifier) { unitValue = 125 };
+        ProductionOutput.PriceNew(manufactured);
+        ProductionOutput.PriceNew(manufactured);
+        bool canStack = true;
+        ProductionOutput.AfterMayStack(manufactured, ordinary, ref canStack);
+        Check(!canStack && manufactured.unitValue == 210 && ordinary.unitValue == 125,
+            "Fresh can gets one factory price and cannot reprice ordinary stock by stacking");
+        foreach (var native in new[] { "neuroactive_perfume", "pheromone_perfume", "wire", "metal_ingot", "wine_bottle",
+                "galaxy_blend", "processed_meat", "common_ore", "blood_bag", "packet_red_cigarette" })
+        {
+            var produced = new GameItem(native) { unitValue = 132 };
+            ProductionOutput.PriceNew(produced);
+            Check(produced.unitValue == 132 && !produced.IsTag(ProductionOutput.PricedTag),
+                native + " keeps its exact vanilla price and stacking identity");
+        }
         for (int failure = 1; failure <= 4; failure++) CheckRollback(failure);
         var machine = Build();
         var window = machine.Window;
         var inputs = (GameGridInventory)window.Panels[2].Body;
         var output = (GameGridInventory)window.Panels[4].Body;
+        Check(inputs.Capacity == 80 && output.Capacity == 80, "Unupgraded seafood sealer has 80 feed cells and 80 output cells");
         var battery = new GameItem("battery"); battery.GetTagReadonly(Power).SetInt(18);
         ((GameSlotInventory)window.Panels[0].Body).childItems.Add(battery);
         var stack = (MachineryStack)window.Panels[3].Body;
@@ -66,7 +92,7 @@ static class Program
         Check(paste.unitCount == 2 && battery.GetTagReadonly(Power).GetInt() == 18, "Full output preserves ingredients and power");
         output.Capacity = 2;
         machine.onCycleEndSlotItemFunc(machine, null, null);
-        Check(output.childItems.Single().identifier == "galaxy_blend" && output.childItems.Single().owned && paste.unitCount == 1 && fishMince.unitCount == 4 && battery.GetTagReadonly(Power).GetInt() == 12, "One paste becomes one owned vanilla Galaxy Blend, consuming only paste and 6 charge");
+        Check(output.childItems.Single().identifier == "galaxy_blend" && output.childItems.Single().unitValue == 132 && output.childItems.Single().owned && paste.unitCount == 1 && fishMince.unitCount == 4 && battery.GetTagReadonly(Power).GetInt() == 12, "One paste becomes one owned vanilla Galaxy Blend, consuming only paste and 6 charge");
         var restored = Build();
         foreach (var (key, tag) in machine.Tags) restored.Tags[key] = tag;
         restored.onLoaded(restored);
@@ -83,6 +109,6 @@ static class Program
         var water = new GameItem("water"); water.EnableTag("LIQUID_CONTAINER_TAG"); water.GetTagReadonly("water_ml").SetInt(100000);
         ((GameSlotInventory)window.Panels[1].Body).Add(water);
         machine.onCycleEndSlotItemFunc(machine, null, null);
-        Check(output.childItems.Last().identifier == "crab_stick" && paste.unitCount == 1 && inputs.childItems.Contains(plastic) == false && ((GameSlotInventory)window.Panels[5].Body).childItem == plastic && water.GetTagReadonly("water_ml").GetInt() == 0, "Crab production still uses water and preserves the reusable material");
+        Check(output.childItems.Last().identifier == "corp_presence_crab_stick" && output.childItems.Last().unitValue == 330 && paste.unitCount == 1 && inputs.childItems.Contains(plastic) == false && ((GameSlotInventory)window.Panels[5].Body).childItem == plastic && water.GetTagReadonly("water_ml").GetInt() == 0, "Crab production still uses water and preserves the reusable material");
     }
 }
