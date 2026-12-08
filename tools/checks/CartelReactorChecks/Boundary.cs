@@ -44,6 +44,8 @@ namespace CorpPresence
         internal bool Owned = true;
         internal int[] Parts = new int[5];
         internal Dictionary<string, TestTag> Tags = new();
+        internal GameItem state => this;
+        internal TestTag GetTag(string key) => Tags.GetValueOrDefault(key) ?? new();
         private Dictionary<string, TestTag> modifiedTags;
         // Opt in on a single machine to model native state writes and modifiedState reads.
         internal void SnapshotTags() => modifiedTags = Tags.ToDictionary(pair => pair.Key, pair => pair.Value.Clone());

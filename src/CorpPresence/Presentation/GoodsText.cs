@@ -138,6 +138,8 @@ internal static class GoodsText
         ["dense_trial_die"] = new Keys("workshop.sinter.die.name", null, "workshop.sinter.die.description", null, null),
         ["classifier_support"] = new Keys("workshop.mill.support.name", null, "workshop.mill.support.description", null, null),
         ["mineral_growth_guide"] = new Keys("workshop.growth.guide.name", null, "workshop.growth.guide.description", null, null),
+        ["workshop_utility_knife"] = new Keys("workshop.foundry.utilityKnife.name", null, "workshop.foundry.utilityKnife.description", null, null),
+        ["workshop_cutting_insert"] = new Keys("workshop.foundry.sizingInsert.name", null, "workshop.foundry.sizingInsert.description", null, null),
         ["pump_filter_basket"] = new Keys("workshop.industrial.filterBasket.name", null, "workshop.industrial.filterBasket.description", null, null),
         ["mechanical_lubricant"] = new Keys("workshop.industrial.lubricant.name", null, "workshop.industrial.lubricant.description", null, null),
         ["wear_alloy_powder"] = new Keys("workshop.industrial.wearAlloyPowder.name", null, "workshop.industrial.wearAlloyPowder.description", null, null),

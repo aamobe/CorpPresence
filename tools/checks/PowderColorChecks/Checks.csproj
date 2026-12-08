@@ -7,6 +7,8 @@
   <ItemGroup><Compile Include="../../../src/CorpPresence/Production/MineralGrowthBatch.cs" /><Compile Include="../../../src/CorpPresence/Production/ClassifierBatch.cs" /></ItemGroup>
   <ItemGroup>
     <Compile Include="../../../src/CorpPresence/Production/MineralCrusher.Feed.cs" />
+    <Compile Include="../../../src/CorpPresence/Production/CrusherPackedFeed.cs" />
+    <Compile Include="../CartelReactorChecks/PackedMaterialBoundary.cs" />
     <Compile Include="../../../src/CorpPresence/Production/RodMaterial.cs" />
     <Compile Include="../../../src/CorpPresence/Production/ProductionOutput.cs" />
   </ItemGroup>

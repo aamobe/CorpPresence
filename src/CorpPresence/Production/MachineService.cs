@@ -43,8 +43,11 @@ internal static class MachineService
 
     internal static bool CanOpen(GameItem tool, GameItem target) => FindCover(tool, target) != null;
 
+    internal const string PartsOrganizer = "parts_organizer";
+    private static bool IsServiceTool(GameItem tool) => tool?.identifier is "screwdriver" or PartsOrganizer;
+
     private static Cover FindCover(GameItem tool, GameItem target) =>
-        tool?.identifier == "screwdriver" && GeneralHelper.IsItemOwned(tool) && target != null
+        IsServiceTool(tool) && GeneralHelper.IsItemOwned(tool) && target != null
         && Covers.TryGetValue(target, out var cover) && cover.Unlocked() && !target.IsTag("BROKEN_MACHINE_TAG")
         && GeneralHelper.IsItemOwned(target) && ShopInventory.Contains(target)
         && !StoreSession.CompanyProgressPaused && SaveSlot.CanWrite("CorpPresence") ? cover : null;

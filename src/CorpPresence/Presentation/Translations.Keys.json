@@ -1,4 +1,8 @@
 {
+  "workshop.foundry.utilityKnife.name": ["Мастерской нож","Couteau d’atelier"],
+  "workshop.foundry.utilityKnife.description": ["Нож для разделки скота. Сохраняет сведения о материале исходного прутка.","Couteau d’atelier pour la découpe du bétail. Conserve la fiche matière de la barre d’origine."],
+  "workshop.foundry.sizingInsert.name": ["Мерная режущая вставка","Plaquette de coupe à longueur"],
+  "workshop.foundry.sizingInsert.description": ["Устанавливается отвёрткой в новый верстак. Позволяет раскраивать пруток на три мерных отрезка. Вставка из материала с высокой усталостной прочностью выдерживает больше партий.","Se monte au tournevis sur le nouvel établi. Permet de débiter la barre en trois tronçons calibrés. Un matériau résistant à la fatigue permet de traiter davantage de lots."],
   "workshop.growth.guide.name": ["Коррозионностойкий отвод минерализатора","Guide d’écoulement du minéralisateur"],
   "workshop.growth.guide.description": ["Изготовлен из уплотнённой полосы с малой пористостью. Уменьшает расход воды на 6 мл за ночь выращивания обычной руды.","Usiné dans une bande densifiée peu poreuse. Économise 6 mL d’eau par nuit de culture de minerai commun."],
   "workshop.growth.unknownRig": ["Неизвестная партия с модификацией сохранена","Lot modifié inconnu conservé"],

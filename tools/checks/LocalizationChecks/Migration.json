@@ -1,4 +1,8 @@
 {
+  "workshop.foundry.utilityKnife.name": "Workshop Utility Knife",
+  "workshop.foundry.utilityKnife.description": "A workshop butchering tool with the original rod's material record.",
+  "workshop.foundry.sizingInsert.name": "Sizing Insert",
+  "workshop.foundry.sizingInsert.description": "Fit in the preview workbench with a screwdriver. Makes three measured cuts; fatigue-rated stock lasts longer.",
   "workshop.growth.guide.name": "Mineralizer Flow Guide",
   "workshop.growth.guide.description": "Finished from low-porosity densified strip. Fit in a mineralizer to use 6 mL less water per active common ore night.",
   "workshop.growth.unknownRig": "Unrecognized retrofit batch retained",

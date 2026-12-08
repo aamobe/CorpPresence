@@ -1,6 +1,9 @@
 using System;
 using CorpPresence;
 
+ServiceToolChecks.Run();
+PackedFeedChecks.Run();
+
 if (FoundryPreview.Enabled)
 {
     LowerFoundryChecks.Run();

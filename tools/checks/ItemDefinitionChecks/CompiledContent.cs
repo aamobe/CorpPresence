@@ -132,6 +132,13 @@ internal static class CompiledContent
             if (!Accepts(2, "metal_ingot") || Accepts(0, "metal_ingot"))
                 throw new Exception("Work bay changed existing forging restrictions");
             Console.WriteLine("PASS work bay: powerblock on all five pages; invalid inputs and existing restrictions preserved");
+            var game = AssemblyLoadContext.Default.LoadFromAssemblyName(new AssemblyName("Assembly-CSharp"));
+            bool hasCompactor = game.GetType("MaterialCompactorHelper") != null;
+            var packedFeed = assembly.GetType("CorpPresence.CrusherPackedFeed");
+            var support = packedFeed?.GetProperty("IsSupported", Fields);
+            if (support == null || (bool)support.GetValue(null) != hasCompactor)
+                throw new Exception($"Crusher packed feed binding does not match the installed game (compactor present: {hasCompactor}).");
+            Console.WriteLine($"PASS crusher packed feed binding matches game (compactor present: {hasCompactor})");
             Console.WriteLine($"COMPILED CONTENT PASSED: {rows.Count} definitions, {identities.Count} identities, {extras.Length} explicit state images; no factories invoked.");
         }
         finally { AssemblyLoadContext.Default.Resolving -= Resolve; }

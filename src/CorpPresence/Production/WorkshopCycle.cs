@@ -27,15 +27,25 @@ internal static class WorkshopCycle
         if (cell == null || !session.IsCurrent || !stockIsCurrent()) return false;
         const string energy = "power_source_item_energy";
         int before = cell.GetTagReadonly(energy).GetInt();
-        bool refundable = cell.IsTag("power_source_item") && !CurrentConverterHelper.IsCurrentConverter(cell)
-            && !HypertechBatteryHelper.IsHypertechBattery(cell);
+        bool refundable = CanRefund(cell);
         if (!(machine == null ? DrawPower(slot, cost) : DrawPower(machine, slot, cost))) return false;
         if (session.IsCurrent && slot.childItem == cell && stockIsCurrent()) return true;
-        if (refundable && session.IsCurrent && cost > 0 && before >= cost
-            && cell.GetTagReadonly(energy).GetInt() == before - cost
-            && GeneralHelper.IsItemOwned(cell) && ShopInventory.Contains(cell) && !StorePlacement.Destroyed(cell))
-            HookGuard.Run("退回未开工的普通电池电量", () => PowerHelper.SetPowerSourceAt(cell, before));
+        if (refundable && session.IsCurrent) RefundUnusedCharge(cell, before, cost, 0);
         return false;
+    }
+
+    internal static bool CanRefund(GameItem cell) =>
+        cell != null && cell.IsTag("power_source_item") && !CurrentConverterHelper.IsCurrentConverter(cell)
+            && !HypertechBatteryHelper.IsHypertechBattery(cell);
+
+    internal static bool RefundUnusedCharge(GameItem cell, int before, int charged, int used)
+    {
+        if (charged == used) return true;
+        if (used < 0 || used > charged || before < charged || !CanRefund(cell)
+            || cell.GetTagReadonly("power_source_item_energy").GetInt() != before - charged
+            || !GeneralHelper.IsItemOwned(cell) || !ShopInventory.Contains(cell) || StorePlacement.Destroyed(cell)) return false;
+        HookGuard.Run("退回未开工的普通电池电量", () => PowerHelper.SetPowerSourceAt(cell, before - used));
+        return cell.GetTagReadonly("power_source_item_energy").GetInt() == before - used;
     }
 
     private static bool DrawPower(GameSlotInventory slot, int cost, Func<bool> draw)

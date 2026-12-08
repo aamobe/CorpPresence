@@ -881,15 +881,15 @@ internal static class IndustrialChecks
         tool.canThisTargetItemFunc = tool.mayThisTargetItemFunc;
         tool.onThisTargetItemFunc = (_, _) => legacyCalls++;
         ScrewdriverService.AfterCreate(tool);
-        Check(tool.mayThisTargetItemFunc(tool, machine) && tool.canThisTargetItemFunc(tool, machine)
-            && !tool.canThisTargetItemFunc(tool, ordinary),
+        Check(ServiceToolChecks.Allows(tool.mayThisTargetItemFunc, tool, machine) && ServiceToolChecks.Allows(tool.canThisTargetItemFunc, tool, machine)
+            && !ServiceToolChecks.Allows(tool.canThisTargetItemFunc, tool, ordinary),
             "Only the registered company feeder accepts the screwdriver");
         var shaftPanel = machine.contentWindow.childElement.GetPanel("shaft");
         Check(shaftPanel.Hidden, "An ordinary machine open keeps the cover hidden");
         tool.onThisTargetItemFunc(tool, machine);
         Check(!shaftPanel.Hidden && legacyCalls == 0, "Screwdriver opens the feeder service cover");
         ordinary.EnableTag("BROKEN_MACHINE_TAG");
-        Check(tool.canThisTargetItemFunc(tool, ordinary), "Native broken targets still accept the tool");
+        Check(ServiceToolChecks.Allows(tool.canThisTargetItemFunc, tool, ordinary), "Native broken targets still accept the tool");
         tool.onThisTargetItemFunc(tool, ordinary);
         Check(legacyCalls == 1, "Native broken-machine behavior still receives the action");
         var battery = Cell(machine, 16);
@@ -931,6 +931,17 @@ internal static class IndustrialChecks
         machine.Night();
         Check(feed.unitCount == 0 && battery.Charge == 0 && SleeveOiling.Oil(sleeve) == 0
             && box.Parts.SequenceEqual(new[] {0,340,0,0,60}), "Four inputs really run in two batches for 16 charge and one portion");
+        var pack = new GameItem("compacted_scrap_metal");
+        pack.EnableTag("COMPACTED_MATERIAL_TAG");
+        pack.ModifyTag("COMPACTED_MATERIAL_COUNT_INT", t => t.Enable().SetInt(6));
+        input.Put(pack);
+        sleeve.ModifyTag("CORP_SLEEVE_OIL", t => t.Enable().SetInt(1));
+        box.Parts = new int[5];
+        battery.Charge = 16;
+        machine.Night();
+        Check(pack.GetTagReadonly("COMPACTED_MATERIAL_COUNT_INT").GetInt() == 2 && battery.Charge == 0
+            && SleeveOiling.Oil(sleeve) == 0 && box.Parts.SequenceEqual(new[] {300,40,20,20,20}),
+            "One six-unit pack runs both feeder batches, retains two native units, and uses one oil portion");
         Check(MachineService.TryOpen(tool, machine), "The cover can be opened to remove parts");
         machine.contentWindow.closeCallback?.Invoke();
         Check(shaftPanel.Hidden, "Closing the window hides the cover without changing its parts");

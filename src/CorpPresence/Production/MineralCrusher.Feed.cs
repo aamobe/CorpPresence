@@ -7,8 +7,8 @@ internal static partial class MineralCrusher
 {
     private static bool IsFeed(GameItem item)
     {
-        if (item == null || item.unitCount <= 0 || !GeneralHelper.IsItemOwned(item)) return false;
-        var feed = CrusherBatch.Classify(item.identifier);
+        if (item == null || CrusherPackedFeed.Units(item) <= 0 || !GeneralHelper.IsItemOwned(item)) return false;
+        var feed = CrusherPackedFeed.Classify(item.identifier);
         return feed == CrusherFeed.AlloyOffcut ? OffcutParts(item) != null : feed != CrusherFeed.None;
     }
 
