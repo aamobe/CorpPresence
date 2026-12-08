@@ -6,7 +6,12 @@
   <Author>aamobe</Author>
   <ModVersion>1.3.4</ModVersion>
   <Description>各大公司的人物上门做买卖：伊莎、米洛、瑟琳、罗森、多琳和导师，各有章节故事和日常来访；公司目录、名片、合作度与独家商品。</Description>
-  <GameVersions />
+  <GameVersions>
+    <Version>1.0.1.2</Version>
+    <Version>1.0.0.13</Version>
+    <!-- The earlier retail Unity player reports this historical version in its Mods menu. -->
+    <Version>0.46D</Version>
+  </GameVersions>
   <Prerequisites />
   <Assemblies>
     <Assembly>CorpPresence.dll</Assembly>

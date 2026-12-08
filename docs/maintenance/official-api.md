@@ -1,5 +1,11 @@
 # 官方 Mod 接口跟踪
 
+## 正式玩法分支兼容范围
+
+玩家包使用官方 `IMod` 和零权限清单。Steam 正式版 Build `26525552` 与开放测试版 Build `27211094` 共用此分支的玩法。清单列出 `1.0.0.13` 和 `1.0.1.2`，并保留旧正式版 Unity 模组菜单使用的历史标识 `0.46D`。试玩版未纳入验证。[官方 API 变更记录](https://github.com/dragonpan2/probably-stolen-modding/blob/main/APIChanges.zh-CN.md)
+
+## 2026-11-11 历史基线
+
 核对日期为 2026-11-11，官方文档提交为 3541332ad755a07e423077659863268256ccd233。最新条目标注 100-Rev14（1.0.0.14）beta branch。实际接入前须核对目标游戏程序集及对应签名。[官方更新记录](https://github.com/dragonpan2/probably-stolen-modding/blob/3541332ad755a07e423077659863268256ccd233/APIChanges.md)
 
 | 官方变化 | 公司增强的处理 |
