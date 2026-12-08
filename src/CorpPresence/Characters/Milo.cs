@@ -50,15 +50,31 @@ internal sealed class Milo : Character
 		return 3;
 	}
 
-	public override bool SideAllowed(int chapter)
+	public override bool SideAllowed(int chapter, System.Action<bool, string> show = null)
 	{
-		return chapter switch
-		{
-			6 => Wilde.Hydroponics, 
-			7 => PastelCo.CraftDone(1) && (CorpState.Get()?.CompanyOf("pastel").LooseSold ?? 0) >= 10, 
-			8 => PastelCo.Bribed && (CorpState.Get()?.CompanyOf("pastel").PacksMade ?? 0) >= 6, 
-			_ => true, 
-		};
+        if (chapter == 6) return Wilde.Hydroponics;
+        if (chapter is not (7 or 8)) return true;
+        var root = CorpState.Get();
+        CompanyState company = null;
+        root?.Companies.TryGetValue("pastel", out company);
+        if (chapter == 7)
+        {
+            const int required = 10;
+            bool firstStage = root != null && root.Characters.TryGetValue(Id, out var milo) && milo.SideDone.Contains(6);
+            int count = company?.LooseSold ?? 0;
+            show?.Invoke(firstStage, L.K("ui.storyGuide.rolling", "已完成第一阶段卷烟工艺", "First rolling stage complete"));
+            show?.Invoke(count >= required, L.F("ui.storyGuide.looseSold", "累计售出散烟：{0} / {1} 支", "Loose cigarettes sold: {0} / {1}", count, required));
+            return firstStage && count >= required;
+        }
+        else
+        {
+            const int required = 6;
+            bool paid = company?.Bribed == true;
+            int count = company?.PacksMade ?? 0;
+            show?.Invoke(paid, L.K("ui.storyGuide.bribe", "已付打点费", "Bribe paid"));
+            show?.Invoke(count >= required, L.F("ui.storyGuide.packsMade", "累计制作烟包：{0} / {1} 包", "Cigarette packs made: {0} / {1}", count, required));
+            return paid && count >= required;
+        }
 	}
 
 	public override int CashFor(int chapter)
@@ -192,7 +208,7 @@ internal sealed class Milo : Character
 				L.K("characters.milo.chapter.pastelSAnnouncedNewSubsidy", "帕斯泰尔公布了新的补贴政策。这几件送你了。", "pastel's announced a new subsidy policy. These are yours, free of charge."),
 				L.K("characters.milo.chapter.higherUpsKnowFullWell", "上面清楚得很，日子舒坦了，我们这些“刁民”才不会闹事。", "The higher-ups know full well: keep us “troublemakers” comfortable, and we won't cause trouble.")
 			};
-			visit.Exit = L.K("characters.milo.chapter.donTTellAnyoneI", "别跟别人讲我这么说过。", "Don't tell anyone I said that.");
+			visit.Exit = DialogueText.Prefix(L.K("characters.milo.chapter.donTTellAnyoneI", "别跟别人讲我这么说过。", "Don't tell anyone I said that."), "dialogue.actions.characters.milo.chapter.lowersHisVoice", "压低声音", "lowers his voice");
 			visit.Discount = 30;
 			visit.Gift = new string[4] { "pack_condom", "pack_condom", "pack_condom", "@gloves" };
 			visit.Stock = new string[10] { "shampoo", "shampoo", "shampoo", "toothpaste", "toothpaste", "toothpaste", "box_tampon", "box_tampon", "kotton_fabric", "kotton_fabric" };
@@ -204,10 +220,10 @@ internal sealed class Milo : Character
 			visit.Lines = new string[3]
 			{
 				L.K("characters.milo.chapter.heyIGotTransferredHemingway", "嘿！我被调去海明威分部了。", "Hey! I got transferred to the Hemingway division."),
-				Settings.VanillaBuyPrices ? L.K("characters.milo.chapter.iMChargeMarketSecurity", "负责市场安全。有假烟就拿出来，我加价收。", "I'm in charge of market security. Got fake cigarettes? Bring them out. I'll pay extra.") : L.K("characters.milo.chapter.iMChargeMarketSecurity", "负责市场安全。有假烟就拿出来，我加价收。", "I'm in charge of market security. Got fake cigarettes? Bring them out. I'll pay extra."),
+				DialogueText.Prefix(Settings.VanillaBuyPrices ? L.K("characters.milo.chapter.iMChargeMarketSecurity", "负责市场安全。有假烟就拿出来，我加价收。", "I'm in charge of market security. Got fake cigarettes? Bring them out. I'll pay extra.") : L.K("characters.milo.chapter.iMChargeMarketSecurity", "负责市场安全。有假烟就拿出来，我加价收。", "I'm in charge of market security. Got fake cigarettes? Bring them out. I'll pay extra."), "dialogue.actions.characters.milo.chapter.pullsOutColorSwatch", "掏出一张色卡", "pulls out a color swatch"),
 				L.K("characters.milo.chapter.iBroughtRealStuffToo", "正品我也带了，想来点吗？给你打八折。", "I brought the real stuff too. Want some? Twenty percent off for you.")
 			};
-			visit.Exit = L.K("characters.milo.chapter.honestlyIKnowThereAre", "其实我知道，现在市场上的假烟比真的还多。", "Honestly, I know there are more fake cigarettes on the market than real ones these days.");
+			visit.Exit = DialogueText.Prefix(L.K("characters.milo.chapter.honestlyIKnowThereAre", "其实我知道，现在市场上的假烟比真的还多。", "Honestly, I know there are more fake cigarettes on the market than real ones these days."), "dialogue.actions.characters.milo.chapter.pocketsSwatch", "把色卡收回口袋", "pockets the swatch");
 			visit.Both = true;
 			visit.Discount = 20;
 			visit.Stock = new string[8] { "@hemingway_genuine", "@hemingway_genuine", "@hemingway_genuine", "@hemingway_genuine", "box_tampon", "box_tampon", "kotton_fabric", "kotton_fabric" };
@@ -220,9 +236,9 @@ internal sealed class Milo : Character
 			visit.Lines = new string[2]
 			{
 				L.K("characters.milo.chapter.thanksBusinessLowerLevelsHas", "托你的福，近期的下层区业务开展得不错，我升职了！", "Thanks to you, business in the Lower Levels has been going well lately. I got promoted!"),
-				L.K("characters.milo.chapter.genuineNoChargeMyTreat", "正品，不要钱，算我请你的。", "Genuine. No charge. My treat.")
+				DialogueText.Prefix(L.K("characters.milo.chapter.genuineNoChargeMyTreat", "正品，不要钱，算我请你的。", "Genuine. No charge. My treat."), "dialogue.actions.characters.milo.chapter.setsDownTwoPacks", "放下两包烟", "sets down two packs")
 			};
-			visit.Exit = L.K("characters.milo.chapter.seeBoss", "下次见，店长。", "See you, boss.");
+			visit.Exit = DialogueText.Prefix(L.K("characters.milo.chapter.seeBoss", "下次见，店长。", "See you, boss."), "dialogue.actions.characters.milo.chapter.glancesHisNewBadge", "看了看自己的新工牌", "glances at his new badge");
 			visit.TalkOnly = true;
 			visit.Gift = new string[2] { "@hemingway_genuine", "@hemingway_genuine" };
 			return visit;
@@ -237,7 +253,7 @@ internal sealed class Milo : Character
 			visit.Lines = new string[4]
 			{
 				L.K("characters.milo.chapter.heyPalSMeMilo", "嘿伙计，是我，米洛。", "Hey, pal. It's me, Milo."),
-				L.K("characters.milo.chapter.thisLabelStampDivisionUses", "这是分部印限量包装的标签戳，我顺了一个出来。", "This is a label stamp the division uses for Limited Edition packaging. I slipped one out."),
+				DialogueText.Prefix(L.K("characters.milo.chapter.thisLabelStampDivisionUses", "这是分部印限量包装的标签戳，我顺了一个出来。", "This is a label stamp the division uses for Limited Edition packaging. I slipped one out."), "dialogue.actions.characters.milo.chapter.glancesBehindHim", "回头看了看", "glances behind him"),
 				L.K("characters.milo.chapter.oneStampDoesEightPacks", "一个标签戳能印八包。四百块——外面买不到的。", "One stamp does eight packs. Four hundred. You can't get these outside."),
 				L.K("characters.milo.chapter.callMeAnytimeIfWant", "以后要的话随时打电话找我。内部渠道，一期最多两个。", "Call me anytime if you want more. I've got an inside source. Two per period, max.")
 			};
@@ -250,9 +266,9 @@ internal sealed class Milo : Character
 			Visit visit = new Visit();
 			visit.Lines = new string[3]
 			{
-				L.K("characters.milo.chapter.hiISetsDownBox", "嗨！", "Hi!"),
+				(DialogueText.Enabled ? L.K("dialogue.actions.characters.milo.chapter.hiISetsDownBox", "嗨！<i>（放下一个盒子）</i>", "Hi! <i>(sets down a box)</i>") : L.K("characters.milo.chapter.hiISetsDownBox", "嗨！", "Hi!")),
 				L.K("characters.milo.chapter.ohTobaccoOurMainBusiness", "哦，烟草当然是我们的主营业务。", "Oh, tobacco is our main business, of course."),
-				L.K("characters.milo.chapter.butWeActuallySellShots", "但其实我们也在卖戒瘾针。", "But we actually sell the shots that help you quit, too.")
+				(DialogueText.Enabled ? L.K("dialogue.actions.characters.milo.chapter.butWeActuallySellShots", "但其实我们也在卖戒瘾针<i>（耸肩）</i>。", "But we actually sell the shots that help you quit, too. <i>(shrugs)</i>") : L.K("characters.milo.chapter.butWeActuallySellShots", "但其实我们也在卖戒瘾针。", "But we actually sell the shots that help you quit, too."))
 			};
 			visit.Exit = L.K("characters.milo.chapter.pastelWeVeGotAll", "帕斯泰尔，应有尽有。", "pastel. We've got it all.");
 			visit.Discount = 30;
@@ -271,9 +287,9 @@ internal sealed class Milo : Character
 			{
 				L.K("characters.milo.scrapMachines.hiBoss", "嗨，店长！", "Hi, boss!"),
 				L.K("characters.milo.scrapMachines.divisionClearingOutSomeOld", "分部要处理一批旧机器，说是型号淘汰了。", "The division is clearing out some old machines. Says the model's been retired."),
-				L.K("characters.milo.scrapMachines.theyStillWorkThough", "不过其实还能用。", "They still work, though."),
+				DialogueText.Prefix(L.K("characters.milo.scrapMachines.theyStillWorkThough", "不过其实还能用。", "They still work, though."), "dialogue.actions.characters.milo.scrapMachines.lowersHisVoice", "压低声音", "lowers his voice"),
 				L.K("characters.milo.scrapMachines.soBeforeTheyGoScrapyard", "所以在拉去回收站之前，我想先问问你。", "So before they go to the scrapyard, I wanted to ask you."),
-				L.K("characters.milo.scrapMachines.withThisCigaretteRollerCan", "有了这台卷烟机，你就能自己做散烟。我会给你提供种子。", "With this cigarette roller, you can make your own loose cigarettes. I'll get you the seeds.")
+				(DialogueText.Enabled ? L.K("dialogue.actions.characters.milo.scrapMachines.withThisCigaretteRollerCan", "有了这台卷烟机，你就能自己做散烟。<i>（小声）</i>我会给你提供种子。", "With this cigarette roller, you can make your own loose cigarettes. <i>(quietly)</i> I'll get you the seeds.") : L.K("characters.milo.scrapMachines.withThisCigaretteRollerCan", "有了这台卷烟机，你就能自己做散烟。我会给你提供种子。", "With this cigarette roller, you can make your own loose cigarettes. I'll get you the seeds."))
 			},
 			Exit = L.K("characters.milo.scrapMachines.offIGo", "走了！", "Off I go!"),
 			TalkOnly = true,
@@ -297,7 +313,7 @@ internal sealed class Milo : Character
 			Lines = new string[5]
 			{
 				L.K("characters.milo.caught.sMeMilo", "是我，米洛。", "It's me, Milo."),
-				L.K("characters.milo.caught.bossIMAfraidOur", "店长，我们的香烟生意怕是要黄了。", "Boss, I'm afraid our cigarette business might be finished."),
+				DialogueText.Prefix(L.K("characters.milo.caught.bossIMAfraidOur", "店长，我们的香烟生意怕是要黄了。", "Boss, I'm afraid our cigarette business might be finished."), "dialogue.actions.characters.milo.caught.quietly", "小声", "quietly"),
 				L.K("characters.milo.caught.higherUpsHaveTracedBack", "上面追查到我这儿了。", "The higher-ups have traced it back to me."),
 				L.K("characters.milo.caught.butIKnowSupervisorThis", $"不过，我认识这片的主管。{PastelCo.Bribe}块，这事就当没发生。", (System.FormattableString)$"But I know the supervisor for this area. {PastelCo.Bribe} credits, and it's like none of this ever happened."),
 				L.K("characters.milo.caught.thereSConditionThoughCigarettes", "不过有条件，之后你的烟也得装进海明威的盒子里。", "There's a condition, though. Your cigarettes will have to go in Hemingway boxes from now on, too.")

@@ -305,6 +305,52 @@ Check("value callback changing generation fails closed", () => { Goods.Factory=(
 Check("session invalidated by raw binding replacement", () => {var s=StoreSession.Capture(); Assert(s.IsCurrent); SaveSlot.CurrentStore.modData["CorpPresence"]="new"; Assert(!s.IsCurrent);});
 Check("reset releases sample once", () => { var sample=new GameItem(); Goods.Factory=()=>sample; Entry().BaseValue(); CatalogPricing.Reset(); CatalogPricing.Reset(); Assert(sample.DestroyCount==1); });
 Check("language is resolved from current sample", () => { var e=Entry(); L.En=false; Assert(e.Name()=="中文"); L.En=true; Assert(e.Name()=="English"); });
+Check("empty crate burst drains in FIFO slices, pauses during dragging and ignores refilled crates", () =>
+{
+    Crates.Reset();
+    const int count = 1024;
+    var boxes = Enumerable.Range(0, count).Select(i => Crates.CreateShell()).ToArray();
+    var order = new List<int>();
+    for (int i = 0; i < count; i++)
+    {
+        int number = i;
+        boxes[i].OnDestroy = () => order.Add(number);
+    }
+    long allocated = GC.GetAllocatedBytesForCurrentThread();
+    foreach (var box in boxes)
+    {
+        var inv = Crates.InnerOf(box);
+        inv.onSlotRemoveItemEndFunc(null, inv, null);
+        inv.onSlotRemoveItemEndFunc(null, inv, null);
+    }
+    long queuedBytes = GC.GetAllocatedBytesForCurrentThread() - allocated;
+    var keep = Crates.InnerOf(boxes[count - 1]);
+    keep.childItems.Add(new GameItem());
+    try
+    {
+        ItemMouseDragHandler.current = new ItemMouseDragHandler { IsDraggingItem = true };
+        Crates.Tick();
+        Assert(order.Count == 0);
+        ItemMouseDragHandler.current.IsDraggingItem = false;
+        Crates.Tick();
+        int first = order.Count, peak = first, ticks = 1;
+        while (order.Count < count - 1 && ticks < count)
+        {
+            int before = order.Count;
+            Crates.Tick();
+            peak = Math.Max(peak, order.Count - before);
+            ticks++;
+        }
+        Console.WriteLine($"crate burst: first={first}, peak={peak}, ticks={ticks}, destroyed={order.Count}, enqueueBytes={queuedBytes}");
+        Assert(order.SequenceEqual(Enumerable.Range(0, count - 1)));
+        Assert(first > 0 && peak <= 8 && boxes[count - 1].DestroyCount == 0);
+        keep.childItems.Clear();
+        keep.onSlotRemoveItemEndFunc(null, keep, null);
+        Crates.Tick();
+        Assert(order.Count == count && order[count - 1] == count - 1);
+    }
+    finally { ItemMouseDragHandler.current = null; Crates.Reset(); }
+});
 Check("crate reset cancels old queued cleanup", () => { Crates.Reset(); var crate=Crates.CreateShell(); var inv=Crates.InnerOf(crate); inv.onSlotRemoveItemEndFunc(null, inv, null); Crates.Reset(); Crates.Tick(); Assert(crate.DestroyCount==0); });
 Check("crate cleanup reentry and reset preserve next crate", () => { Crates.Reset(); var a=Crates.CreateShell(); var b=Crates.CreateShell(); var ai=Crates.InnerOf(a); var bi=Crates.InnerOf(b); ai.onSlotRemoveItemEndFunc(null,ai,null); bi.onSlotRemoveItemEndFunc(null,bi,null); a.OnDestroy=()=>{Crates.Tick();Crates.Reset();}; Crates.Tick(); Assert(a.DestroyCount==1&&b.DestroyCount==0); });
 Check("crate callback cannot cross dictionary replacement", () => {Crates.Reset();var crate=Crates.CreateShell();var inv=Crates.InnerOf(crate);SaveSlot.CurrentStore.modData=new();inv.onSlotRemoveItemEndFunc(null,inv,null);Crates.Tick();Assert(crate.DestroyCount==0);});
@@ -367,7 +413,20 @@ Check("native loaded crate rebinds after state and cleanup reset", () => {Crates
 Check("postload rebind excludes retained old world crate", () => {Crates.Reset();var stale=Crates.CreateShell();stale.identifier="crate_company";stale.parentInventory=new GameInventory();var oldInventory=Crates.InnerOf(stale);SaveSlot.CurrentStore=new PlayerStore();CorpState.Current=new CorpState(SaveSlot.CurrentStore);Crates.Reset();var current=Crates.CreateShell();current.identifier="crate_company";current.parentInventory=new GameInventory();EmporiumEntry.Instance=new EmporiumEntry{OwnedItems=new(){current}};typeof(Crates).GetMethod("RebindLoaded")?.Invoke(null,null);oldInventory.onSlotRemoveItemEndFunc(null,oldInventory,null);Crates.Tick();Assert(stale.DestroyCount==0);var inv=Crates.InnerOf(current);inv.onSlotRemoveItemEndFunc(null,inv,null);Crates.Tick();Assert(current.DestroyCount==1);});
 Check("unready native shell binds once after resources complete", () => {Crates.Reset();GameResources.Ready=false;var loaded=Crates.CreateShell();loaded.identifier="crate_company";loaded.parentInventory=new GameInventory();var inv=Crates.InnerOf(loaded);CorpState.Current=null;Crates.Reset();GameResources.Ready=true;CorpState.Current=new CorpState(SaveSlot.CurrentStore);EmporiumEntry.Instance=new EmporiumEntry{OwnedItems=new(){loaded}};Crates.RebindLoaded();Crates.RebindLoaded();Assert(inv.onSlotRemoveItemEndFunc.GetInvocationList().Length==1);inv.onSlotRemoveItemEndFunc(null,inv,null);Crates.Tick();Assert(loaded.DestroyCount==1);});
 Check("stack mod cap five delivers two stacks and clears ten order entries",()=>{Crates.Reset();PlayerStore.Placed.Clear();GraphUtils.Capacity=120;GraphUtils.Stacking=true;var c=new Company();var s=new CompanyState();var o=new Order{Items=Enumerable.Repeat("a",10).ToList()};s.Orders.Add(o);CorpState.Current.Companies[c.Id]=s;CompanyVisitors.Receipt(c,s,new(){o})();Assert(PlayerStore.Placed.Count==1);var items=PlayerStore.Placed[0].Inner.childItems;Assert(items.Count==2&&items.All(x=>x.unitCount==5));Assert(o.Items.Count==0&&s.Orders.Count==0);});
-Check("merged transfer is acknowledged even if source remains alive at zero",()=>{Crates.Reset();GraphUtils.Capacity=120;GraphUtils.Stacking=true;GraphUtils.IgnoreDeclaredLimit=true;var box=Crates.CreateShell();Assert(Crates.Put(box,new GameItem()));var source=new GameItem();Assert(Crates.Put(box,source));Assert(source.unitCount==0&&source.DestroyCount==0&&box.Inner.childItems.Single().unitCount==2);});
+Check("confirmed crate merge releases only the exhausted detached source", () =>
+{
+    Crates.Reset();
+    GraphUtils.Capacity = 120;
+    GraphUtils.Stacking = true;
+    var box = Crates.CreateShell();
+    var target = new GameItemElement();
+    var source = new GameItemElement();
+    Assert(Crates.Put(box, target));
+    source.OnDestroy = () => throw new Exception("after destruction");
+    Assert(Crates.Put(box, source));
+    Assert(source.unitCount == 0 && source.DestroyCount == 1 && target.DestroyCount == 0);
+    Assert(ReferenceEquals(box.Inner.childItems.Single(), target) && target.unitCount == 2);
+});
 Check("loaded crate preserves native slot policy and existing stack",()=>{Crates.Reset();var box=Crates.CreateShell();box.identifier="crate_company";box.parentInventory=new GameInventory();var inv=box.Inner;Func<GameItem,GameInventory,SlotMarker,int> policy=(_,_,_)=>9;inv.maxSlotAmountItemFunc=policy;inv.childItems.Add(new GameItem{unitCount=5,parentInventory=inv});EmporiumEntry.Instance=new EmporiumEntry{OwnedItems=new(){box}};Crates.RebindLoaded();Assert(ReferenceEquals(inv.maxSlotAmountItemFunc,policy)&&inv.childItems.Single().unitCount==5);});
 Check("refused crate transfer preserves source quantity",()=>{Crates.Reset();GraphUtils.Capacity=0;var box=Crates.CreateShell();var source=new GameItem();Assert(!Crates.Put(box,source)&&source.unitCount==1&&box.Inner.childItems.Count==0);});
 Check("without stacking delivery retains ten individual items",()=>{Crates.Reset();PlayerStore.Placed.Clear();GraphUtils.Capacity=120;var c=new Company();var s=new CompanyState();var o=new Order{Items=Enumerable.Repeat("a",10).ToList()};s.Orders.Add(o);CorpState.Current.Companies[c.Id]=s;CompanyVisitors.Receipt(c,s,new(){o})();Assert(PlayerStore.Placed.Count==1&&PlayerStore.Placed[0].Inner.childItems.Count==10&&o.Items.Count==0);});

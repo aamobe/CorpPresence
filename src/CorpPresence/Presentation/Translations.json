@@ -5526,5 +5526,229 @@
   "Once overnight · ": [
     "Раз за ночь · ",
     "Une fois par nuit · "
+  ],
+  "Progress guide": [
+    "Ход сюжета",
+    "Guide de progression"
+  ],
+  "Current progress": [
+    "Текущий прогресс",
+    "Progression actuelle"
+  ],
+  "All chapters (spoilers)": [
+    "Все главы (спойлеры)",
+    "Tous les chapitres (spoilers)"
+  ],
+  "Back to progress": [
+    "К прогрессу",
+    "Retour à la progression"
+  ],
+  "Next objective: chapter {0}": [
+    "Следующая цель: глава {0}",
+    "Prochain objectif : chapitre {0}"
+  ],
+  "No story chapter is pending. Company services remain available by phone.": [
+    "Сейчас нет ожидающих сюжетных глав. Услуги компании доступны по телефону.",
+    "Aucun chapitre en attente. Les services de la société restent accessibles par téléphone."
+  ],
+  "Enter the shop to see progress for this save.": [
+    "Войдите в магазин, чтобы увидеть прогресс.",
+    "Entrez dans la boutique pour voir votre progression."
+  ],
+  "Story visit booked for day {0}.": [
+    "Сюжетный визит назначен на день {0}.",
+    "Visite de scénario prévue le jour {0}."
+  ],
+  "{0} reputation: {1} now, {2} required.": [
+    "Репутация ({0}): сейчас {1}, нужно {2}.",
+    "Réputation ({0}) : {1} actuellement, {2} requis."
+  ],
+  "Cash: {0} now, must exceed {1}.": [
+    "Деньги: сейчас {0}, нужно больше {1}.",
+    "Fonds : {0} actuellement, il faut dépasser {1}."
+  ],
+  "Eligible goods in the shop: {0} of {1}.": [
+    "Подходящие товары в магазине: {0} из {1}.",
+    "Articles admissibles en boutique : {0} sur {1}."
+  ],
+  "Visits are checked at closing. The daily visitor limit may delay a booking.": [
+    "Условия проверяются при закрытии. Дневной лимит посетителей может отложить визит.",
+    "Les conditions sont vérifiées à la fermeture. Le quota quotidien peut reporter une visite."
+  ],
+  "With the current story interval, the next story visit is possible from day {0}.": [
+    "При текущем интервале следующий сюжетный визит возможен с дня {0}.",
+    "Avec l’intervalle actuel, la prochaine visite de scénario est possible dès le jour {0}."
+  ],
+  "On routine visits Seline brings a scented candle after chapter {0} and adds Socialite Essence after chapter {1}. Leave room on the counter.": [
+    "После главы {0} Селин приносит ароматическую свечу при обычных визитах, после главы {1} — ещё и эссенцию. Оставьте место на прилавке.",
+    "Lors de ses visites ordinaires, Seline apporte une bougie parfumée après le chapitre {0}, puis aussi l’essence mondaine après le chapitre {1}. Laissez de la place sur le comptoir."
+  ],
+  "Open the mutual aid workshop, claim supplies, blend a rod and submit a sample shaft. Once it qualifies, borrow the feeder, complete two batches and return it for the Meridian specification.": [
+    "В мастерской взаимопомощи получите сырьё, изготовьте пруток и сдайте пробный вал. Затем испытайте питатель на двух партиях и верните его для заказа «Меридиана».",
+    "À l’atelier d’entraide, retirez les matières, fabriquez une barre et remettez un arbre témoin. Après validation, empruntez l’alimenteur, traitez deux lots puis rendez-le pour la commande Meridian."
+  ],
+  "Chapter guide": [
+    "Главы сюжета",
+    "Guide des chapitres"
+  ],
+  "Routine visit booked for day {0}.": [
+    "Обычный визит назначен на день {0}.",
+    "Visite ordinaire prévue le jour {0}."
+  ],
+  "Mutual Aid: collect your free starter basket on the workshop page.": [
+    "Взаимопомощь: заберите стартовую корзину в мастерской.",
+    "Entraide : retirez le panier de départ gratuit à l’atelier."
+  ],
+  "Mutual Aid: blend a rod from the supplies and submit a qualifying sample feed shaft.": [
+    "Взаимопомощь: изготовьте пруток из сырья и сдайте подходящий пробный вал питателя.",
+    "Entraide : fabriquez une barre avec les matières reçues et remettez un arbre témoin conforme."
+  ],
+  "Feeder trial: {0} of {1} batches passed. Collect the feeder and tools from Cen, load material and run it overnight.": [
+    "Испытание питателя: зачтено {0} из {1} партий. Заберите у Цэня питатель и инструменты, загрузите сырьё и оставьте на ночь.",
+    "Essai de l’alimenteur : {0} lots validés sur {1}. Retirez la machine et les outils chez Cen, chargez-la et laissez-la tourner la nuit."
+  ],
+  "Trial passed. Return the loaned feeder on Cen’s trial page.": [
+    "Испытание пройдено. Верните питатель на странице испытаний Цэня.",
+    "Essai réussi. Rendez l’alimenteur sur la page d’essai de Cen."
+  ],
+  "Feeder returned. Call Meridian to review and deliver the service specification.": [
+    "Питатель возвращён. Позвоните в «Меридиан» и выполните заказ по спецификации.",
+    "Alimenteur rendu. Appelez Meridian pour consulter et honorer la commande technique."
+  ],
+  "Service handbook obtained. Call Meridian and open water station engineering for the current work order.": [
+    "Справочник получен. Позвоните в «Меридиан» и откройте заказы водостанции.",
+    "Manuel technique obtenu. Appelez Meridian et consultez le chantier de la station d’eau."
+  ],
+  "All stages complete": [
+    "Все этапы завершены",
+    "Toutes les étapes sont terminées"
+  ],
+  "Met": [
+    "Выполнено",
+    "Rempli"
+  ],
+  "Not met": [
+    "Не выполнено",
+    "À remplir"
+  ],
+  "Refresh progress": [
+    "Обновить",
+    "Actualiser"
+  ],
+  "Prior chapter: {0}": [
+    "Предыдущая глава: {0}",
+    "Chapitre préalable : {0}"
+  ],
+  "Mutual Aid · Workshop handover": [
+    "Взаимопомощь · Передача мастерской",
+    "Entraide · Relève de l’atelier"
+  ],
+  "Corporate Malice mode enabled": [
+    "Режим злых корпораций включён",
+    "Mode Mégacorpos activé"
+  ],
+  "Lifetime support: {0} / {1}": [
+    "Всего очков поддержки: {0} / {1}",
+    "Soutien cumulé : {0} / {1}"
+  ],
+  "Odin met and available": [
+    "Один знаком и доступен",
+    "Odin rencontré et joignable"
+  ],
+  "Shop mortgage paid off": [
+    "Помещение магазина выкуплено",
+    "Boutique entièrement payée"
+  ],
+  "Fate Coins: {0} / 5": [
+    "Монеты судьбы: {0} / 5",
+    "Pièces du destin : {0} / 5"
+  ],
+  "Declined the envoy’s offer": [
+    "Предложение посланника отклонено",
+    "Offre de l’émissaire refusée"
+  ],
+  "Cash: {0} / {1}": [
+    "Деньги: {0} / {1}",
+    "Fonds : {0} / {1}"
+  ],
+  "This route has ended": [
+    "Эта ветка завершена",
+    "Cette voie a pris fin"
+  ],
+  "Chapter {0} complete": [
+    "Глава {0} завершена",
+    "Chapitre {0} terminé"
+  ],
+  "Cash above 3000 recorded": [
+    "Отмечена сумма свыше 3000",
+    "Seuil de 3 000 dépassé et enregistré"
+  ],
+  "Active Pastel and Carmicheal cards acquired": [
+    "Получены действующие визитки Pastel и Carmicheal",
+    "Cartes actives de Pastel et de Carmicheal obtenues"
+  ],
+  "Cash below 2500 or four days since crossing 3000": [
+    "Деньги ниже 2500 или прошло четыре дня с отметки 3000",
+    "Fonds sous 2 500 ou quatre jours écoulés depuis le seuil de 3 000"
+  ],
+  "Chapter event started": [
+    "Событие главы началось",
+    "Événement du chapitre déclenché"
+  ],
+  "Workshop handover complete. Service handbook obtained.": [
+    "Передача мастерской завершена. Руководство получено.",
+    "Relève de l’atelier terminée. Manuel de maintenance obtenu."
+  ],
+  "Meridian · Water station engineering": [
+    "Меридиан · Работы на водной станции",
+    "Méridien · Travaux à la station d’eau"
+  ],
+  "Davre cooperation: {0} / {1}": [
+    "Сотрудничество с Давре: {0} / {1}",
+    "Coopération avec Davre : {0} / {1}"
+  ],
+  "Rat husbandry unlocked (Rancher start or upgrade)": [
+    "Разведение крыс открыто (старт скотовода или улучшение)",
+    "Élevage de rats débloqué (départ éleveur ou amélioration)"
+  ],
+  "First rolling stage complete": [
+    "Первый этап скручивания завершён",
+    "Première étape de roulage terminée"
+  ],
+  "Loose cigarettes sold: {0} / {1}": [
+    "Продано сигарет поштучно: {0} / {1}",
+    "Cigarettes vendues à l’unité : {0} / {1}"
+  ],
+  "Bribe paid": [
+    "Взятка уплачена",
+    "Pot-de-vin payé"
+  ],
+  "Cigarette packs made: {0} / {1}": [
+    "Изготовлено пачек: {0} / {1}",
+    "Paquets fabriqués : {0} / {1}"
+  ],
+  "Creature received from Carmicheal": [
+    "Существо получено от Кармайкла",
+    "Créature reçue de Carmicheal"
+  ],
+  "Living adult creature in the shop": [
+    "В магазине есть живое взрослое существо",
+    "Créature adulte vivante en boutique"
+  ],
+  "Silver blood collection licensed": [
+    "Получено разрешение на забор серебряной крови",
+    "Prélèvement de sang argenté autorisé"
+  ],
+  "Blood collections: {0} / {1}": [
+    "Заборов крови: {0} / {1}",
+    "Prélèvements effectués : {0} / {1}"
+  ],
+  "Show dialogue stage directions": [
+    "Показывать ремарки в диалогах",
+    "Afficher les didascalies des dialogues"
+  ],
+  "Show the original gestures, such as nodding or handing over a card, in subsequent dialogue.": [
+    "В следующих диалогах появятся исходные ремарки, например кивок или передача визитки.",
+    "Les prochains dialogues afficheront les gestes d’origine, comme un hochement de tête ou la remise d’une carte."
   ]
 }

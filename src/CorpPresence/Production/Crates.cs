@@ -12,7 +12,8 @@ internal static class Crates
 	public const int InnerH = 10;
 	private const string NoResaleTag = "NOT_FOR_RESALE";
 
-	private static readonly List<(GameItem Item, StoreSession Session)> PendingDestroy = new List<(GameItem, StoreSession)>();
+	private const int CleanupPerTick = 8;
+	private static readonly Queue<(GameItem Item, StoreSession Session, CleanupBinding Binding)> PendingDestroy = new();
 	private static bool _cleaning;
 	private static long _cleanupGeneration;
 
@@ -23,6 +24,7 @@ internal static class Crates
 	{
 		public StoreSession Session;
 		public long Generation;
+		public long QueuedGeneration = -1;
 		public GameInventory Inventory;
 		public Action<GameItem, GameInventory, SlotMarker> Callback;
 	}
@@ -69,8 +71,11 @@ internal static class Crates
 				{
 					if (binding.Generation == _cleanupGeneration && binding.Session.IsCurrent
 						&& ReferenceEquals(box, binding.Inventory) && box.childItems.Count == 0
-						&& !PendingDestroy.Exists(entry => ReferenceEquals(entry.Item, crate)))
-						PendingDestroy.Add((crate, binding.Session));
+						&& binding.QueuedGeneration != _cleanupGeneration)
+					{
+						PendingDestroy.Enqueue((crate, binding.Session, binding));
+						binding.QueuedGeneration = _cleanupGeneration;
+					}
 				}
 				catch { }
 			};
@@ -201,7 +206,17 @@ internal static class Crates
 		// Count the goods actually received, including when a UI callback threw
 		// after native acceptance. Never treat destruction alone as delivery.
 		long received = Units(crate, identifier) - before;
-		if (received == expected) return true;
+		if (received == expected)
+		{
+			// Native stacking can leave the newly supplied source alive at zero units.
+			// Delivery has already succeeded even if its destruction callback throws.
+			if (item.unitCount == 0 && item.parentInventory == null && !Absorbed(item))
+			{
+				try { item.Destroy(); }
+				catch (Exception error) { try { ModLog.Warn("回收已并堆的空物品失败：" + error.Message); } catch { } }
+			}
+			return true;
+		}
 		ModLog.Warn($"送货箱数量核验失败：{identifier}，应入箱 {expected}，实增 {received}，源剩余 {item.unitCount}（箱内对象 {Count(crate)}）");
 		return false;
 	}
@@ -257,11 +272,11 @@ internal static class Crates
 		_cleaning = true;
 		try
 		{
-			int remaining = PendingDestroy.Count;
+			int remaining = Math.Min(PendingDestroy.Count, CleanupPerTick);
 			while (remaining-- > 0 && generation == _cleanupGeneration && PendingDestroy.Count > 0)
 			{
-				var entry = PendingDestroy[0];
-				PendingDestroy.RemoveAt(0);
+				var entry = PendingDestroy.Dequeue();
+				entry.Binding.QueuedGeneration = -1;
 				try
 				{
 					if (!entry.Session.IsCurrent || entry.Item == null || Absorbed(entry.Item)) continue;

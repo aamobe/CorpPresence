@@ -5,6 +5,7 @@ using CorpPresence;
 if (FoundryPreview.Enabled) throw new Exception("Early access must start disabled");
 FoundryPreview.CurrentRoute = () => true;
 #endif
+VisitAndUpgradeChecks.Run();
 ServiceToolChecks.Run();
 AutomationChecks.Run();
 PackedFeedChecks.Run();

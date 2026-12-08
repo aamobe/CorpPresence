@@ -82,7 +82,7 @@ internal sealed class Rosen : Character
 		L.K("characters.rosen.talk.sentinelMkIIIDoesnT", "哨兵3型不会卡壳。至少宣传上是这样。", "The Sentinel Mk. III doesn't jam. At least, that's what the ads say."),
 		L.K("characters.rosen.talk.nobodyUsesMoreThoseRubber", "就属治安部用那些橡胶头的软弹最多。报告上写着好看一点。", "Nobody uses more of those rubber-tipped rounds than Security. Looks a little better on the reports."),
 		L.K("characters.rosen.talk.aPRoundsCostMoreBuy", "穿甲弹贵一点。真用得上再买。", "AP rounds cost more. Buy them if you need them."),
-		L.K("characters.rosen.talk.backFactoryOnceYearMaintenance", "每年都得回厂保养一次。", "Back to the factory once a year for maintenance."),
+		DialogueText.Prefix(L.K("characters.rosen.talk.backFactoryOnceYearMaintenance", "每年都得回厂保养一次。", "Back to the factory once a year for maintenance."), "dialogue.actions.characters.rosen.talk.tapsHisRightArm", "敲了敲右臂", "taps his right arm"),
 		L.K("characters.rosen.talk.thisScarDrillWhoKnew", "这道疤？演习。谁知道演习上的是实弹。", "This scar? A drill. Who knew they were using live rounds?"),
 		L.K("characters.rosen.talk.meridianNeverSellsBlackMarket", "子午线可从来不卖给黑市，我们的活计只是损耗大了一点。", "Meridian never sells to the Black Market. We just lose a little more stock on the job.")
 	};
@@ -92,7 +92,7 @@ internal sealed class Rosen : Character
 		return chapter == 5;
 	}
 
-	public override bool SideAllowed(int chapter)
+	public override bool SideAllowed(int chapter, System.Action<bool, string> show = null)
 	{
 		if (chapter == 5)
 		{
@@ -191,7 +191,7 @@ internal sealed class Rosen : Character
 			visit.Lines = new string[3]
 			{
 				L.K("characters.rosen.chapter.meridianBallisticsRosen", "子午线兵工，罗森。", "Meridian Ballistics. Rosen."),
-				L.K("characters.rosen.chapter.takesOutSentinelMkIII", "这把是哨兵三型。", "This is the Sentinel Mk. III."),
+				(DialogueText.Enabled ? DialogueText.Action("dialogue.actions.characters.rosen.chapter.takesOutSentinelMkIII", "拿出一把哨兵3型给你看", "takes out a Sentinel Mk. III to show you") : L.K("characters.rosen.chapter.takesOutSentinelMkIII", "这把是哨兵三型。", "This is the Sentinel Mk. III.")),
 				round == AmmoNL
 					? L.K("characters.rosen.chapter.justHereLookAroundCheck", "今天就是过来看看，确认一下你这边的资格。看着还不错。我带了几盒橡胶弹，这个不用证。要吗？", "Just here to look around and check what you're cleared to sell. Looks good so far. I brought a couple of boxes of rubber rounds. No permit needed for those. Interested?")
 					: AmmoTerms
@@ -207,7 +207,7 @@ internal sealed class Rosen : Character
 			visit.Lines = new string[4]
 			{
 				L.K("characters.rosen.chapter.peacemakerStandardIssueShowMe", "和平使者，标准军备。枪要按证卖。", "The Peacemaker. Standard issue. Show me the permit if you want one."),
-				L.K("characters.rosen.chapter.pointsScarHisLeftCheek", "我身上绝大部分疤痕都是它留下的。", "Most of my scars came from one of these."),
+				(DialogueText.Enabled ? L.K("dialogue.actions.characters.rosen.chapter.pointsScarHisLeftCheek", "（指了指左脸那道疤）我身上绝大部分疤痕都是它留下的。", "(points at the scar on his left cheek) Most of my scars came from one of these.") : L.K("characters.rosen.chapter.pointsScarHisLeftCheek", "我身上绝大部分疤痕都是它留下的。", "Most of my scars came from one of these.")),
 				L.K("characters.rosen.chapter.soIKnowJustHow", "所以，我知道它有多好用。", "So I know just how well it works."),
 				AmmoTerms
 			};
@@ -222,7 +222,7 @@ internal sealed class Rosen : Character
 			Visit visit = new Visit();
 			visit.Lines = new string[4]
 			{
-				L.K("characters.rosen.chapter.heyIPullsOutBig", "嘿。", "Hey there."),
+				(DialogueText.Enabled ? L.K("dialogue.actions.characters.rosen.chapter.heyIPullsOutBig", "嘿。<i>（掏出一把大枪，旁人连忙退开）</i>", "Hey. <i>(pulls out a big gun, sending the bystanders scrambling back)</i>") : L.K("characters.rosen.chapter.heyIPullsOutBig", "嘿。", "Hey there.")),
 				L.K("characters.rosen.chapter.rampartDualActionShotgunOne", "「壁垒」，双动式霰弹枪！嘭的一声一切就都结束了。", "The Rampart, a dual-action shotgun! One boom and it's all over."),
 				L.K("characters.rosen.chapter.lineCanTurnOutHundreds", "产线一天能出几百把，每把都一模一样。", "The line can turn out hundreds a day. Every last one looks the same."),
 				L.K("characters.rosen.chapter.doesMakeRepairsLotEasier", "当然，我承认这使维修方便很多。", "It does make repairs a lot easier, I'll give it that.")
@@ -240,10 +240,12 @@ internal sealed class Rosen : Character
 			visit.Lines = new string[3]
 			{
 				L.K("characters.rosen.chapter.knowEveryGunCompanyMakes", "你知道吗，公司的每一把枪都有编号。", "You know, every gun the company makes has a serial number."),
-				L.K("characters.rosen.chapter.theseTwoClearlyDonT", "而这两把显然没有。左轮，猎枪，我自己做的，纯手工打造。", "These two clearly don't. A revolver and a hunting rifle. Made them myself, all by hand."),
+				DialogueText.Prefix(L.K("characters.rosen.chapter.theseTwoClearlyDonT", "而这两把显然没有。左轮，猎枪，我自己做的，纯手工打造。", "These two clearly don't. A revolver and a hunting rifle. Made them myself, all by hand."), "dialogue.actions.characters.rosen.chapter.opensOldWoodenCase", "打开一个旧木盒", "opens an old wooden case"),
 				L.K("characters.rosen.chapter.securityDoesnTDeserveThem", "治安部配不上它们。我相信你能找到配得上的人。", "Security doesn't deserve them. I trust you'll find someone who does.")
 			};
-			visit.Exit = L.K("characters.rosen.chapter.takeCareThem", "保养好它们。", "Take care of them.");
+			if (DialogueText.Enabled)
+				visit.Lines = visit.Lines.Prepend(L.K("dialogue.actions.characters.rosen.chapter.iNodsI", "<i>（点点头）</i>。", "<i>(nods)</i>")).ToArray();
+			visit.Exit = DialogueText.Prefix(L.K("characters.rosen.chapter.takeCareThem", "保养好它们。", "Take care of them."), "dialogue.actions.characters.rosen.chapter.runsHandOverWoodenCase", "摸摸木盒", "runs a hand over the wooden case");
 			visit.Discount = Disc;
 			visit.Stock = new string[2] { "@rosen_revolver", "@rosen_rifle" };
 			return LicensedOffer(visit);
@@ -270,7 +272,7 @@ internal sealed class Rosen : Character
 			Lines = new string[4]
 			{
 				L.K("characters.rosen.forgeLesson.interestedForgingBoss", "店长，对锻造有兴趣吗？", "Interested in forging, boss?"),
-				L.K("characters.rosen.forgeLesson.stickHighPurityIngotForge", "把高纯度的金属锭塞进炉子里烧一夜，出来的就是这个。", "Stick a high-purity ingot in the forge overnight and this is what comes out."),
+				DialogueText.Prefix(L.K("characters.rosen.forgeLesson.stickHighPurityIngotForge", "把高纯度的金属锭塞进炉子里烧一夜，出来的就是这个。", "Stick a high-purity ingot in the forge overnight and this is what comes out."), "dialogue.actions.characters.rosen.forgeLesson.setsSteelBilletCounter", "把一块钢坯放在柜台上", "sets a steel billet on the counter"),
 				L.K("characters.rosen.forgeLesson.iBoughtOneKitToo", "我不小心买多了一套…呃不是，我在传播这门手艺。", "I bought one kit too many by mistake… uh, I mean, I'm passing on the craft."),
 				L.K("characters.rosen.forgeLesson.wholeKitSYoursI", $"整套家伙只要{MeridianCo.ForgeFee}₵，还送你三块钢坯，练手足够用了。", (System.FormattableString)$"The whole kit's yours for {MeridianCo.ForgeFee}₵. I'll throw in three steel billets. Plenty to practice with.")
 			},
@@ -300,7 +302,7 @@ internal sealed class Rosen : Character
 	{
 		string[] options = Talk;
 		List<string> list = new List<string>();
-		list.Add(Engine.Any(L.K("characters.rosen.daily.meridianRoutineRestockIYawns", "子午线例行补货。", "Meridian. Routine restock."), L.K("characters.rosen.daily.rosenSameAsUsual", "罗森。老样子。", "Rosen. Same as usual."), L.K("characters.rosen.daily.restock", "补货。", "Restock.")));
+		list.Add(Engine.Any((DialogueText.Enabled ? L.K("dialogue.actions.characters.rosen.daily.meridianRoutineRestockIYawns", "子午线例行补货<i>（哈欠）</i>。", "Meridian. Routine restock. <i>(yawns)</i>") : L.K("characters.rosen.daily.meridianRoutineRestockIYawns", "子午线例行补货。", "Meridian. Routine restock.")), L.K("characters.rosen.daily.rosenSameAsUsual", "罗森。老样子。", "Rosen. Same as usual."), L.K("characters.rosen.daily.restock", "补货。", "Restock.")));
 		list.Add(AmmoTerms);
 		list.Add(Engine.Any(options));
 		List<string> list2 = list;
@@ -319,7 +321,7 @@ internal sealed class Rosen : Character
 		if (s.Order != null && SaleBlocked(s.Order) == null)
 		{
 			list3.Add(s.Order);
-			list2.Add(L.K("characters.rosen.daily.hereSThatHandicraftOrdered", "你订的“手工艺品”。", "Here's that “handicraft” you ordered."));
+			list2.Add(DialogueText.Prefix(L.K("characters.rosen.daily.hereSThatHandicraftOrdered", "你订的“手工艺品”。", "Here's that “handicraft” you ordered."), "dialogue.actions.characters.rosen.daily.setsDownWoodenCase", "放下一个木盒", "sets down a wooden case"));
 		}
 		if (s.Chapter >= 4)
 		{

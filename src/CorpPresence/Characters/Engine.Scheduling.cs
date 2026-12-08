@@ -62,7 +62,7 @@ internal static partial class Engine
 		}
 	}
 
-	private static bool CanQueue(Character c, CharacterState s, CorpState root) =>
+	internal static bool CanQueue(Character c, CharacterState s, CorpState root) =>
         c is not CartelShizuka || s.PendingKind != "ch2" || CartelShizuka.MineralizerUnlocked(root);
 
     private static void ApplyDailyCap(CorpState state, int tomorrow)
@@ -126,20 +126,26 @@ internal static partial class Engine
 
 	private static string DecideStory(Character c, CharacterState s, int cash)
 	{
+		int chapter = EligibleStoryChapter(c, s, cash);
+		return chapter > 0 ? "ch" + chapter : null;
+	}
+
+	internal static int EligibleStoryChapter(Character c, CharacterState s, int cash)
+	{
 		int num = c.Rep();
 		int num2 = c.NextMain(s);
 		if (num2 > 0 && num >= c.Thresholds[num2 - 1] && Ready(c, num2, cash))
 		{
-			return "ch" + num2;
+			return num2;
 		}
 		for (int i = 1; i <= c.Chapters; i++)
 		{
 			if (SideReady(c, s, i, num, cash))
 			{
-				return "ch" + i;
+				return i;
 			}
 		}
-		return null;
+		return 0;
 	}
 
 #if LOCAL_PLAYTEST || LOCAL_WORKSHOP_TEST

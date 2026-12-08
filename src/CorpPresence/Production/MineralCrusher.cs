@@ -6,6 +6,7 @@ namespace CorpPresence;
 internal static partial class MineralCrusher
 {
     internal const string Key = "mineral_crusher";
+    private const string AlloyProduct = "corp_presence_" + IndustrialRecipes.Alloy;
     internal const string FeederKey = "cen_feeder";
     private const string PreserveResidueTag = "CORP_CRUSHER_PRESERVE_RESIDUE";
     internal static readonly Goods.Def Definition = new()
@@ -189,13 +190,27 @@ internal static partial class MineralCrusher
             Crush(machine, input, receiver, battery, output, shaft, hard);
             Refresh();
         });
-        MachineAppearance.WatchCycle(machine, () => Condition(machine, input, receiver.childItem, battery, output, hard) == MineralStop.Ready);
+        MachineAppearance.WatchCycle(machine, output, () => AlloyProduct, () => IndustrialRecipes.AlloyYield, separateUnit: true,
+            inPlaceReady: () =>
+            {
+                var state = FeedCondition(machine, input, receiver.childItem, battery, hard, out bool checkOutput);
+                return checkOutput ? (bool?)null : state == MineralStop.Ready;
+            });
         return machine;
     }
 
     private static MineralStop Condition(GameItem machine, GameGridInventory input, GameItem box, GameSlotInventory battery,
         GameGridInventory output, HardDuty hard)
     {
+        var state = FeedCondition(machine, input, box, battery, hard, out bool checkOutput);
+        return checkOutput && !MachineAppearance.CanFit(output, AlloyProduct, IndustrialRecipes.AlloyYield, true)
+            ? MineralStop.Full : state;
+    }
+
+    private static MineralStop FeedCondition(GameItem machine, GameGridInventory input, GameItem box,
+        GameSlotInventory battery, HardDuty hard, out bool checkOutput)
+    {
+        checkOutput = false;
         if (!GeneralHelper.IsItemOwned(machine) || !SaveSlot.CanWrite("CorpPresence")) return MineralStop.Locked;
         if (hard?.Settled == true) return MineralStop.CrusherSettled;
         bool grinding = hard?.Selected == true;
@@ -209,9 +224,11 @@ internal static partial class MineralCrusher
         {
             var feed = CrusherPackedFeed.Classify(item.identifier);
             if (feed == CrusherFeed.AlloyBillet)
-                return !LowerMachinist.MineralizerUnlocked(CorpState.Current) ? MineralStop.Locked :
-                    MachineAppearance.CanFit(output, "corp_presence_" + IndustrialRecipes.Alloy, IndustrialRecipes.AlloyYield, true)
-                        ? MineralStop.Ready : MineralStop.Full;
+            {
+                if (!LowerMachinist.MineralizerUnlocked(CorpState.Current)) return MineralStop.Locked;
+                checkOutput = true;
+                return MineralStop.Ready;
+            }
             if (!PowderBox.IsOwnedBox(box)) return MineralStop.NoBox;
             Span<int> parts = stackalloc int[PowderBox.ComponentCount];
             long total = PowderBox.Read(box, parts);

@@ -137,23 +137,11 @@ internal static class MachineUpgrade
 		{
 			return;
 		}
-		Func<GameItem, GameItem, bool> may = material.mayThisTargetItemFunc;
-		Func<GameItem, GameItem, bool> canFn = material.canThisTargetItemFunc;
-		Action<GameItem, GameItem> on = material.onThisTargetItemFunc;
-		material.mayThisTargetItemFunc = (GameItem s, GameItem t) => Ours(s, t) || (may != null && may(s, t));
-		material.canThisTargetItemFunc = (GameItem s, GameItem t) => Ours(s, t) || (canFn != null && canFn(s, t));
-		material.onThisTargetItemFunc = (GameItem s, GameItem t) =>
+		UpgradeTargeting.Attach(material, Ours, (s, t) =>
 		{
-			if (Ours(s, t))
-			{
-				if (kind == Ingot && t.identifier == ProductionWorkBay.ItemId) ProductionWorkBay.Upgrade(s, t);
-				else WorkshopCycle.Run(t, () => { if (Ours(s, t)) Apply(s, t, kind); });
-			}
-			else
-			{
-				on?.Invoke(s, t);
-			}
-		};
+			if (kind == Ingot && t.identifier == ProductionWorkBay.ItemId) ProductionWorkBay.Upgrade(s, t);
+			else WorkshopCycle.Run(t, () => { if (Ours(s, t)) Apply(s, t, kind); });
+		});
 		bool Ours(GameItem s, GameItem t)
 		{
 			try

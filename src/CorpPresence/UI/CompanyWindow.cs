@@ -352,7 +352,8 @@ internal static partial class CompanyWindow
 			return false;
 		}
 		Vector2 local = Pointer.Local;
-		bool headerAction = local.x > _rect.width - (_company is JacksonContact ? 40f : 220f) && local.y < 38f
+		bool headerAction = new Rect(_rect.width - 34f, 8f, 26f, 22f).Contains(local)
+			|| _company is not JacksonContact && _guideStage == 0 && StoryGuideButton.Contains(local)
 			|| _company is CenContact && _guideStage == 0 && ShowCenFeederButton && CenFeederButton.Contains(local);
 		float headerHeight = _company is WorkshopContact ? 44f : DragBar;
 		if (local.y >= headerHeight || headerAction)
@@ -443,9 +444,9 @@ internal static partial class CompanyWindow
 			{
 				DrawPastel();
 			}
-			if (_company is not JacksonContact && _guideStage == 0 && Ui.Button(StoryGuideButton, L.K("ui.storyGuide.open", "剧情流程与条件", "Story requirements"), _theme.BtnStyle))
+			if (_company is not JacksonContact && _guideStage == 0 && Ui.Button(StoryGuideButton, L.K("ui.storyGuide.openProgress", "进度与引导", "Progress guide"), _theme.BtnStyle))
 			{
-				_guideStage = 1;
+				OpenGuideProgress();
 			}
 			if (Ui.Button(new Rect(_rect.width - 34f, 8f, 26f, 22f), "×", _theme.BtnStyle))
 			{

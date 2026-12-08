@@ -94,9 +94,9 @@ internal sealed class Seline : Character
 			Visit visit = new Visit();
 			visit.Lines = new string[3]
 			{
-				L.K("characters.seline.chapter.selineBrandConsultantMarketingSpecialist", "瑟琳，索拉纳生物品牌顾问与市场专员。", "Seline. Brand consultant and marketing specialist at Solana Biogenics."),
+				DialogueText.Prefix(L.K("characters.seline.chapter.selineBrandConsultantMarketingSpecialist", "瑟琳，索拉纳生物品牌顾问与市场专员。", "Seline. Brand consultant and marketing specialist at Solana Biogenics."), "dialogue.actions.characters.seline.chapter.slapsDownBusinessCardGives", "拍下名片，眯眼轻睨", "slaps down a business card and gives you a sidelong glance, eyes narrowed"),
 				L.K("characters.seline.chapter.eTERNALSYNCLESSENCEDo", "「永恒」、「同步」、「本源」……还用我继续介绍吗？", "“ETERNAL”, “SYNC”, “L'ESSENCE”… Do I really need to go on?"),
-				L.K("characters.seline.chapter.weDonTUsuallyDo", "我们一般不在下层做生意，只是有人推荐说你有点潜力。", "We don't usually do business in the Lower Levels. But someone recommended you, saying you have a little potential.")
+				(DialogueText.Enabled ? L.K("dialogue.actions.characters.seline.chapter.weDonTUsuallyDo", "我们一般不在下层做生意，只是有人推荐说你有点潜力。<i>（轻哼）</i>", "We don't usually do business in the Lower Levels. But someone recommended you, saying you have a little potential. <i>(scoffs)</i>") : L.K("characters.seline.chapter.weDonTUsuallyDo", "我们一般不在下层做生意，只是有人推荐说你有点潜力。", "We don't usually do business in the Lower Levels. But someone recommended you, saying you have a little potential."))
 			};
 			visit.Exit = L.K("characters.seline.chapter.hmmNotBad", "嗯，不错。", "Hmm. Not bad.");
 			visit.Discount = 30;
@@ -121,7 +121,7 @@ internal sealed class Seline : Character
 			Visit visit = new Visit();
 			visit.Lines = new string[2]
 			{
-				L.K("characters.seline.chapter.theseAreRareEvenUpper", "这些可在上层都是稀罕物，不过我猜你用得上。", "These are rare even in the Upper Levels, but I thought you could use them."),
+				(DialogueText.Enabled ? L.K("dialogue.actions.characters.seline.chapter.theseAreRareEvenUpper", "这些可在上层都是稀罕物，不过我猜你用得上。<i>（打开盒子）</i>", "These are rare even in the Upper Levels, but I thought you could use them. <i>(opens a box)</i>") : L.K("characters.seline.chapter.theseAreRareEvenUpper", "这些可在上层都是稀罕物，不过我猜你用得上。", "These are rare even in the Upper Levels, but I thought you could use them.")),
 				L.K("characters.seline.chapter.thatBottleSYoursMy", "那瓶送你了，算我请客。", "That bottle's yours. My treat.")
 			};
 			visit.Exit = L.K("characters.seline.chapter.keepSafeIMOff", "收好，我走了。", "Keep it safe. I'm off.");
@@ -135,27 +135,22 @@ internal sealed class Seline : Character
 
 	public override Visit Daily(CharacterState s)
 	{
-		string[] extras = s.Chapter switch
-		{
-			< 2 => new[] { "skincare_cream", "@mask" },
-			2 => new[] { "skincare_cream", "@mask", "@candle" },
-			_ => new[] { "skincare_cream", "@mask", "@candle", "@elixir" }
-		};
 		Visit visit = new Visit();
 		visit.Lines = new string[2]
 		{
 			Engine.Any(L.K("characters.seline.daily.helloWeMeetAgain", "你好，又见面了。", "Hello. We meet again."), L.K("characters.seline.daily.donTGetWrongIdea", "别误会，只是路过。", "Don't get the wrong idea. I'm just passing by."), L.K("characters.seline.daily.howSBusinessLately", "最近生意还行？", "How's business lately?")),
 			Engine.Any(Talk)
 		};
-		visit.Exit = Engine.Any(L.K("characters.seline.daily.mm", "嗯。", "Mm."), L.K("characters.seline.daily.iShouldGo", "我该走了。", "I should go."));
+		visit.Exit = Engine.Any(DialogueText.Prefix(L.K("characters.seline.daily.mm", "嗯。", "Mm."), "dialogue.actions.characters.seline.daily.givesSlightNod", "轻轻点头", "gives a slight nod"), L.K("characters.seline.daily.iShouldGo", "我该走了。", "I should go."));
 		visit.Both = true;
 		visit.Discount = 20;
-		visit.Stock = Engine.Pick(new[] { "neuroactive_perfume" }, 1, 2);
+		var perfumes = Engine.Pick(new[] { "neuroactive_perfume" }, 1, 2);
 		// Keep chapter unlocks; roll each daily perfume slot independently.
 		if (s.Chapter >= 3)
-			for (int i = 0; i < visit.Stock.Length; i++)
-				if (RNG.Roll(10)) visit.Stock[i] = "pheromone_perfume";
-		visit.Extra = extras;
+			for (int i = 0; i < perfumes.Length; i++)
+				if (RNG.Roll(10)) perfumes[i] = "pheromone_perfume";
+		visit.Stock = SelineStock.Daily(s.Chapter, perfumes);
+		visit.Extra = new[] { "skincare_cream", "@mask" };
 		visit.RequireExtra = true;
 		visit.Wrong = L.K("characters.seline.daily.iMNotJunkDealer", "我不是收破烂的。", "I'm not a junk dealer.");
 		return visit;

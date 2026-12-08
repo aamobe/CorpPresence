@@ -37,4 +37,5 @@
   <ItemGroup><Compile Include="../../../src/CorpPresence/Companies/PhaseSite.cs;../../../src/CorpPresence/Production/PhaseRecoveryStation.cs" /></ItemGroup>
   <ItemGroup><Compile Include="../../../src/CorpPresence/Companies/JointWaterWork.cs" /></ItemGroup>
   <ItemGroup><Compile Include="../../../src/CorpPresence/Production/LowerFoundry.cs;../../../src/CorpPresence/Production/LowerFoundryWindows.cs;../../../src/CorpPresence/Production/FoundryPreview.cs;../../../src/CorpPresence/Production/InsertRefacing.cs;../../../src/CorpPresence/Production/FoundryLayup.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="../../../src/CorpPresence/Production/UpgradeTargeting.cs;../../../src/CorpPresence/Characters/SelineStock.cs" /></ItemGroup>
 </Project>

@@ -21,6 +21,7 @@ internal static class MachineAppearance
         public Func<bool?> InPlaceReady;
         public Func<int> BatchSize;
         public string CheckedProduct;
+        public int CheckedCount;
         public bool Dirty = true;
         public bool SeparateUnit;
         public bool Settling;
@@ -90,17 +91,26 @@ internal static class MachineAppearance
     {
         if (!GameResources.Ready || SaveSlot.CurrentStore == null || Time.unscaledTime < _nextCheck) return;
         _nextCheck = Time.unscaledTime + 0.5f;
-        for (int index = Machines.Count - 1; index >= 0; index--)
+        bool removed = false;
+        try
         {
-            if (!Machines[index].TryGetTarget(out var machine) || StorePlacement.Destroyed(machine))
+            for (int index = Machines.Count - 1; index >= 0; index--)
             {
-                Machines.RemoveAt(index);
-                continue;
-            }
-            if (machine.parentInventory == null || !Cycles.TryGetValue(machine, out var cycle) || cycle.Settling)
-                continue;
+                if (!Machines[index].TryGetTarget(out var machine) || StorePlacement.Destroyed(machine))
+                {
+                    Machines[index] = null;
+                    removed = true;
+                    continue;
+                }
+                if (machine.parentInventory == null || !Cycles.TryGetValue(machine, out var cycle) || cycle.Settling)
+                    continue;
 
-            RefreshCycle(machine, cycle);
+                RefreshCycle(machine, cycle);
+            }
+        }
+        finally
+        {
+            if (removed) Machines.RemoveAll(reference => reference == null);
         }
     }
 
@@ -118,9 +128,11 @@ internal static class MachineAppearance
             return;
         }
         string product = cycle.ReadyProduct();
-        if (!cycle.Dirty && product == cycle.CheckedProduct) return;
-        SetRunning(machine, cycle, product != null && CanFit(cycle.Output, product, cycle.BatchSize?.Invoke() ?? 1, cycle.SeparateUnit));
+        int count = product == null ? 0 : cycle.BatchSize?.Invoke() ?? 1;
+        if (!cycle.Dirty && product == cycle.CheckedProduct && count == cycle.CheckedCount) return;
+        SetRunning(machine, cycle, product != null && CanFit(cycle.Output, product, count, cycle.SeparateUnit));
         cycle.CheckedProduct = product;
+        cycle.CheckedCount = count;
         cycle.Dirty = false;
     }
 

@@ -845,22 +845,6 @@
     "Объединённый фронт",
     "Front commun"
   ],
-  "ui.storyGuide.titleSuffix": [
-    " · Условия сюжета",
-    " · Conditions du scénario"
-  ],
-  "ui.storyGuide.spoilerPrompt": [
-    "В этом справочнике раскрываются главы, побочные истории и скрытые условия этой компании. Есть спойлеры.\n\nОткрыть справочник? Чтение не продвигает сюжет и не меняет сохранение.",
-    "Ce guide dévoile les chapitres, les histoires secondaires et les conditions cachées de cette société. Il contient des révélations sur l’intrigue.\n\nOuvrir le guide ? Sa lecture ne fait pas avancer l’histoire et ne modifie pas votre sauvegarde."
-  ],
-  "ui.storyGuide.confirm": [
-    "Открыть справочник",
-    "Ouvrir le guide"
-  ],
-  "ui.storyGuide.cancel": [
-    "Отмена / назад",
-    "Annuler / retour"
-  ],
   "ui.storyGuide.previous": [
     "Назад",
     "Précédent"
@@ -876,10 +860,6 @@
   "ui.storyGuide.currentStep": [
     "<color=#75CF88>● Текущий этап</color>  ",
     "<color=#75CF88>● Étape actuelle</color>  "
-  ],
-  "ui.storyGuide.open": [
-    "Условия сюжета",
-    "Conditions du scénario"
   ],
   "ui.company.topTier": [
     "Высший уровень",
@@ -6872,5 +6852,485 @@
   "workshop.settings.earlyAccessHint": [
     "Включите перед началом новой игры, чтобы получать сырьё от Цэня, смешивать порошки, ковать и улучшать станки. Выбранный режим сохраняется для каждой игры.",
     "Activez cette option avant une nouvelle partie pour recevoir les matériaux de Cen, mélanger les poudres, forger et modifier les machines. Chaque sauvegarde conserve son mode."
+  ],
+  "ui.storyGuide.openProgress": [
+    "Ход сюжета",
+    "Guide de progression"
+  ],
+  "ui.storyGuide.myProgress": [
+    "Текущий прогресс",
+    "Progression actuelle"
+  ],
+  "ui.storyGuide.allChapters": [
+    "Все главы (спойлеры)",
+    "Tous les chapitres (spoilers)"
+  ],
+  "ui.storyGuide.backProgress": [
+    "К прогрессу",
+    "Retour à la progression"
+  ],
+  "ui.storyGuide.objective": [
+    "Следующая цель: глава {0}",
+    "Prochain objectif : chapitre {0}"
+  ],
+  "ui.storyGuide.noChapter": [
+    "Сейчас нет ожидающих сюжетных глав. Услуги компании доступны по телефону.",
+    "Aucun chapitre en attente. Les services de la société restent accessibles par téléphone."
+  ],
+  "ui.storyGuide.noStore": [
+    "Войдите в магазин, чтобы увидеть прогресс.",
+    "Entrez dans la boutique pour voir votre progression."
+  ],
+  "ui.storyGuide.booked": [
+    "Сюжетный визит назначен на день {0}.",
+    "Visite de scénario prévue le jour {0}."
+  ],
+  "ui.storyGuide.repNow": [
+    "Репутация ({0}): сейчас {1}, нужно {2}.",
+    "Réputation ({0}) : {1} actuellement, {2} requis."
+  ],
+  "ui.storyGuide.cashNow": [
+    "Деньги: сейчас {0}, нужно больше {1}.",
+    "Fonds : {0} actuellement, il faut dépasser {1}."
+  ],
+  "ui.storyGuide.goodsNow": [
+    "Подходящие товары в магазине: {0} из {1}.",
+    "Articles admissibles en boutique : {0} sur {1}."
+  ],
+  "ui.storyGuide.bookingTime": [
+    "Условия проверяются при закрытии. Дневной лимит посетителей может отложить визит.",
+    "Les conditions sont vérifiées à la fermeture. Le quota quotidien peut reporter une visite."
+  ],
+  "ui.storyGuide.gapDay": [
+    "При текущем интервале следующий сюжетный визит возможен с дня {0}.",
+    "Avec l’intervalle actuel, la prochaine visite de scénario est possible dès le jour {0}."
+  ],
+  "ui.storyGuide.selineDisplay": [
+    "После главы {0} Селин приносит ароматическую свечу при обычных визитах, после главы {1} — ещё и эссенцию. Оставьте место на прилавке.",
+    "Lors de ses visites ordinaires, Seline apporte une bougie parfumée après le chapitre {0}, puis aussi l’essence mondaine après le chapitre {1}. Laissez de la place sur le comptoir."
+  ],
+  "ui.storyGuide.cenPreview": [
+    "В мастерской взаимопомощи получите сырьё, изготовьте пруток и сдайте пробный вал. Затем испытайте питатель на двух партиях и верните его для заказа «Меридиана».",
+    "À l’atelier d’entraide, retirez les matières, fabriquez une barre et remettez un arbre témoin. Après validation, empruntez l’alimenteur, traitez deux lots puis rendez-le pour la commande Meridian."
+  ],
+  "ui.storyGuide.modeFull": [
+    "Главы сюжета",
+    "Guide des chapitres"
+  ],
+  "ui.storyGuide.dailyDay": [
+    "Обычный визит назначен на день {0}.",
+    "Visite ordinaire prévue le jour {0}."
+  ],
+  "ui.storyGuide.starter": [
+    "Взаимопомощь: заберите стартовую корзину в мастерской.",
+    "Entraide : retirez le panier de départ gratuit à l’atelier."
+  ],
+  "ui.storyGuide.shaft": [
+    "Взаимопомощь: изготовьте пруток из сырья и сдайте подходящий пробный вал питателя.",
+    "Entraide : fabriquez une barre avec les matières reçues et remettez un arbre témoin conforme."
+  ],
+  "ui.storyGuide.feed": [
+    "Испытание питателя: зачтено {0} из {1} партий. Заберите у Цэня питатель и инструменты, загрузите сырьё и оставьте на ночь.",
+    "Essai de l’alimenteur : {0} lots validés sur {1}. Retirez la machine et les outils chez Cen, chargez-la et laissez-la tourner la nuit."
+  ],
+  "ui.storyGuide.returnFeeder": [
+    "Испытание пройдено. Верните питатель на странице испытаний Цэня.",
+    "Essai réussi. Rendez l’alimenteur sur la page d’essai de Cen."
+  ],
+  "ui.storyGuide.meridianSpec": [
+    "Питатель возвращён. Позвоните в «Меридиан» и выполните заказ по спецификации.",
+    "Alimenteur rendu. Appelez Meridian pour consulter et honorer la commande technique."
+  ],
+  "ui.storyGuide.meridianWater": [
+    "Справочник получен. Позвоните в «Меридиан» и откройте заказы водостанции.",
+    "Manuel technique obtenu. Appelez Meridian et consultez le chantier de la station d’eau."
+  ],
+  "ui.storyGuide.complete": [
+    "Все этапы завершены",
+    "Toutes les étapes sont terminées"
+  ],
+  "ui.storyGuide.met": [
+    "Выполнено",
+    "Rempli"
+  ],
+  "ui.storyGuide.unmet": [
+    "Не выполнено",
+    "À remplir"
+  ],
+  "ui.storyGuide.refresh": [
+    "Обновить",
+    "Actualiser"
+  ],
+  "ui.storyGuide.prereq": [
+    "Предыдущая глава: {0}",
+    "Chapitre préalable : {0}"
+  ],
+  "ui.storyGuide.workTitle": [
+    "Взаимопомощь · Передача мастерской",
+    "Entraide · Relève de l’atelier"
+  ],
+  "ui.storyGuide.mode": [
+    "Режим злых корпораций включён",
+    "Mode Mégacorpos activé"
+  ],
+  "ui.storyGuide.support": [
+    "Всего очков поддержки: {0} / {1}",
+    "Soutien cumulé : {0} / {1}"
+  ],
+  "ui.storyGuide.odin": [
+    "Один знаком и доступен",
+    "Odin rencontré et joignable"
+  ],
+  "ui.storyGuide.property": [
+    "Помещение магазина выкуплено",
+    "Boutique entièrement payée"
+  ],
+  "ui.storyGuide.coins": [
+    "Монеты судьбы: {0} / 5",
+    "Pièces du destin : {0} / 5"
+  ],
+  "ui.storyGuide.refusal": [
+    "Предложение посланника отклонено",
+    "Offre de l’émissaire refusée"
+  ],
+  "ui.storyGuide.cashMinimum": [
+    "Деньги: {0} / {1}",
+    "Fonds : {0} / {1}"
+  ],
+  "ui.storyGuide.ended": [
+    "Эта ветка завершена",
+    "Cette voie a pris fin"
+  ],
+  "ui.storyGuide.chapterDone": [
+    "Глава {0} завершена",
+    "Chapitre {0} terminé"
+  ],
+  "ui.storyGuide.aidFunds": [
+    "Отмечена сумма свыше 3000",
+    "Seuil de 3 000 dépassé et enregistré"
+  ],
+  "ui.storyGuide.aidContacts": [
+    "Получены действующие визитки Pastel и Carmicheal",
+    "Cartes actives de Pastel et de Carmicheal obtenues"
+  ],
+  "ui.storyGuide.aidWait": [
+    "Деньги ниже 2500 или прошло четыре дня с отметки 3000",
+    "Fonds sous 2 500 ou quatre jours écoulés depuis le seuil de 3 000"
+  ],
+  "ui.storyGuide.visitStage": [
+    "Событие главы началось",
+    "Événement du chapitre déclenché"
+  ],
+  "ui.storyGuide.handbookDone": [
+    "Передача мастерской завершена. Руководство получено.",
+    "Relève de l’atelier terminée. Manuel de maintenance obtenu."
+  ],
+  "ui.storyGuide.waterTitle": [
+    "Меридиан · Работы на водной станции",
+    "Méridien · Travaux à la station d’eau"
+  ],
+  "ui.storyGuide.davreCoop": [
+    "Сотрудничество с Давре: {0} / {1}",
+    "Coopération avec Davre : {0} / {1}"
+  ],
+  "ui.storyGuide.rats": [
+    "Разведение крыс открыто (старт скотовода или улучшение)",
+    "Élevage de rats débloqué (départ éleveur ou amélioration)"
+  ],
+  "ui.storyGuide.rolling": [
+    "Первый этап скручивания завершён",
+    "Première étape de roulage terminée"
+  ],
+  "ui.storyGuide.looseSold": [
+    "Продано сигарет поштучно: {0} / {1}",
+    "Cigarettes vendues à l’unité : {0} / {1}"
+  ],
+  "ui.storyGuide.bribe": [
+    "Взятка уплачена",
+    "Pot-de-vin payé"
+  ],
+  "ui.storyGuide.packsMade": [
+    "Изготовлено пачек: {0} / {1}",
+    "Paquets fabriqués : {0} / {1}"
+  ],
+  "ui.storyGuide.grant": [
+    "Существо получено от Кармайкла",
+    "Créature reçue de Carmicheal"
+  ],
+  "ui.storyGuide.adult": [
+    "В магазине есть живое взрослое существо",
+    "Créature adulte vivante en boutique"
+  ],
+  "ui.storyGuide.license": [
+    "Получено разрешение на забор серебряной крови",
+    "Prélèvement de sang argenté autorisé"
+  ],
+  "ui.storyGuide.drawn": [
+    "Заборов крови: {0} / {1}",
+    "Prélèvements effectués : {0} / {1}"
+  ],
+  "dialogue.actions.characters.doreen.chapter.doreenISetsDownCan": [
+    "Дорин. <i>(ставит на прилавок банку «Торфа»)</i>",
+    "Doreen. <i>(pose une boîte de Tourbe)</i>"
+  ],
+  "dialogue.actions.characters.doreen.chapter.glancesWaterJug": [
+    "смотрит на вашу канистру с водой",
+    "jette un coup d’œil à votre bidon d’eau"
+  ],
+  "dialogue.actions.characters.doreen.chapter.pressesBusinessCardOntoCounter": [
+    "прижимает визитку к прилавку",
+    "plaque une carte de visite sur le comptoir"
+  ],
+  "dialogue.actions.characters.doreen.chapter.setsDownPurifier": [
+    "ставит очиститель на прилавок",
+    "pose un purificateur"
+  ],
+  "dialogue.actions.characters.doreen.chapter.quietly": [
+    "тихо",
+    "à voix basse"
+  ],
+  "dialogue.actions.characters.doreen.canningDeal.lowersHerVoice": [
+    "понижает голос",
+    "baisse la voix"
+  ],
+  "dialogue.actions.characters.doreen.daily.glancesWaterTank": [
+    "бросает взгляд на бак с водой",
+    "jette un coup d’œil à la cuve d’eau"
+  ],
+  "dialogue.actions.characters.doreen.daily.checksList": [
+    "сверяется со списком",
+    "vérifie sa liste"
+  ],
+  "dialogue.actions.characters.isa.bye.rememberThisVisitDoesNot": [
+    "Напоминаю, что этот визит не является медицинской консультацией. <i>(официальным тоном)</i>",
+    "Je vous rappelle que cette visite ne constitue pas un avis médical. <i>(sur un ton officiel)</i>"
+  ],
+  "dialogue.actions.characters.isa.talk.immunivaxOneShotEveryWeek": [
+    "Иммунивакс: одна инъекция в неделю. И какой стабильный поток постоянных клиентов. <i>(с сарказмом)</i>",
+    "Immunivax, une injection par semaine. Quelle fidélité chez nos clients. <i>(avec sarcasme)</i>"
+  ],
+  "dialogue.actions.characters.isa.talk.someSaySentinelCollapseWas": [
+    "Говорят, крах «Сентинела» был подстроен. Компания воздерживается от комментариев. <i>(официальным тоном)</i>",
+    "Certains disent que l’effondrement de Sentinel a été provoqué. La société se refuse à tout commentaire. <i>(sur un ton officiel)</i>"
+  ],
+  "dialogue.actions.characters.isa.chapter.setsDownBusinessCard": [
+    "кладёт визитку на прилавок",
+    "pose une carte de visite"
+  ],
+  "dialogue.actions.characters.isa.chapter.thisHappenWhilePatentStill": [
+    "И это пока ещё действует патент... Руководство крайне недовольно. <i>(слегка хмурится)</i>",
+    "Et tout cela pendant que le brevet est encore en vigueur… La direction est très contrariée. <i>(fronce légèrement les sourcils)</i>"
+  ],
+  "dialogue.actions.characters.isa.chapter.handsOverManual": [
+    "протягивает справочник",
+    "vous tend un manuel"
+  ],
+  "dialogue.actions.characters.isa.chapter.helloIHandsOverList": [
+    "Здравствуйте. <i>(протягивает список)</i> Уведомление об отзыве. Мы отзываем партии из этого списка.",
+    "Bonjour. <i>(vous tend une liste)</i> Un avis de rappel. Nous rappelons les lots qui figurent sur cette liste."
+  ],
+  "dialogue.actions.characters.isa.chapter.pausesLowersHerVoice": [
+    "медлит и понижает голос",
+    "marque une pause et baisse la voix"
+  ],
+  "dialogue.actions.characters.isa.chapter.signsList": [
+    "подписывает список",
+    "signe la liste"
+  ],
+  "dialogue.actions.characters.isa.chapter.herself": [
+    "себе под нос",
+    "pour elle-même"
+  ],
+  "dialogue.actions.characters.isa.chapter.looksUpNotices": [
+    "поднимает глаза и замечает вас",
+    "lève les yeux et vous aperçoit"
+  ],
+  "dialogue.actions.characters.isa.chapter.closesFolderHesitates": [
+    "закрывает папку и медлит",
+    "referme le dossier et hésite"
+  ],
+  "dialogue.actions.characters.isa.chapter.pauses": [
+    "делает паузу",
+    "marque une pause"
+  ],
+  "dialogue.actions.characters.isa.chapter.iHearSpecimenHereWith": [
+    "Слышала, образец у вас? Ох, какая головная боль. <i>(прикладывает руку ко лбу)</i>",
+    "Il paraît que le spécimen est chez vous ? Oh, quel casse-tête. <i>(porte une main à son front)</i>"
+  ],
+  "dialogue.actions.characters.isa.chapter.looksLizard": [
+    "смотрит на ящера",
+    "regarde le lézard"
+  ],
+  "dialogue.actions.characters.isa.chapter.setsDownDocumentBloodDrawer": [
+    "кладёт документ и прибор для забора крови",
+    "pose un document et un appareil de prélèvement sanguin"
+  ],
+  "dialogue.actions.characters.isa.chapter.heyIGreetsI": [
+    "Привет. <i>(здоровается с вами)</i>",
+    "Salut. <i>(vous salue)</i>"
+  ],
+  "dialogue.actions.characters.isa.chapter.hasMachineCarried": [
+    "велит занести аппарат",
+    "fait apporter une machine"
+  ],
+  "dialogue.actions.characters.isa.chapter.setsOneDown": [
+    "кладёт одну дозу",
+    "pose une dose"
+  ],
+  "dialogue.actions.characters.isa.chapter.closesFolderRemindsQuietly": [
+    "закрывает папку и тихо напоминает",
+    "referme le dossier et vous glisse un rappel"
+  ],
+  "dialogue.actions.characters.mentor.nod.nods": [
+    "кивает",
+    "hoche la tête"
+  ],
+  "dialogue.actions.characters.mentor.chapter.leavesNoteCounter": [
+    "оставляет записку на прилавке",
+    "laisse un mot sur le comptoir"
+  ],
+  "dialogue.actions.characters.milo.chapter.lowersHisVoice": [
+    "понижает голос",
+    "baisse la voix"
+  ],
+  "dialogue.actions.characters.milo.chapter.pullsOutColorSwatch": [
+    "достаёт образец цвета",
+    "sort un échantillon de couleur"
+  ],
+  "dialogue.actions.characters.milo.chapter.pocketsSwatch": [
+    "убирает образец в карман",
+    "range l’échantillon dans sa poche"
+  ],
+  "dialogue.actions.characters.milo.chapter.setsDownTwoPacks": [
+    "кладёт две пачки",
+    "pose deux paquets"
+  ],
+  "dialogue.actions.characters.milo.chapter.glancesHisNewBadge": [
+    "смотрит на новый значок",
+    "jette un œil à son nouveau badge"
+  ],
+  "dialogue.actions.characters.milo.chapter.glancesBehindHim": [
+    "оглядывается",
+    "jette un regard derrière lui"
+  ],
+  "dialogue.actions.characters.milo.chapter.hiISetsDownBox": [
+    "Привет! <i>(ставит коробку)</i>",
+    "Salut ! <i>(pose une boîte)</i>"
+  ],
+  "dialogue.actions.characters.milo.chapter.butWeActuallySellShots": [
+    "Но мы ещё продаём уколы, чтобы бросить курить. <i>(пожимает плечами)</i>",
+    "Mais on vend aussi les injections pour arrêter de fumer. <i>(hausse les épaules)</i>"
+  ],
+  "dialogue.actions.characters.milo.scrapMachines.lowersHisVoice": [
+    "понижает голос",
+    "baisse la voix"
+  ],
+  "dialogue.actions.characters.milo.scrapMachines.withThisCigaretteRollerCan": [
+    "На этой машинке сможешь сам крутить сигареты поштучно. <i>(тихо)</i> Семена я достану.",
+    "Avec cette rouleuse, tu peux fabriquer tes propres cigarettes en vrac. <i>(à voix basse)</i> Je te fournirai les graines."
+  ],
+  "dialogue.actions.characters.milo.caught.quietly": [
+    "тихо",
+    "à voix basse"
+  ],
+  "dialogue.actions.characters.rosen.talk.tapsHisRightArm": [
+    "стучит по правой руке",
+    "tapote son bras droit"
+  ],
+  "dialogue.actions.characters.rosen.chapter.takesOutSentinelMkIII": [
+    "достаёт и показывает «Часового Mk. III»",
+    "sort une Sentinelle Mk. III pour te la montrer"
+  ],
+  "dialogue.actions.characters.rosen.chapter.pointsScarHisLeftCheek": [
+    "(указывает на шрам на левой щеке) Большинство шрамов у меня от такой штуки.",
+    "(montre la cicatrice sur sa joue gauche) La plupart de mes cicatrices viennent d’un de ces modèles."
+  ],
+  "dialogue.actions.characters.rosen.chapter.heyIPullsOutBig": [
+    "Эй. <i>(достаёт здоровенное ружьё, и зеваки шарахаются назад)</i>",
+    "Hé. <i>(sort un gros fusil, et les badauds reculent précipitamment)</i>"
+  ],
+  "dialogue.actions.characters.rosen.chapter.opensOldWoodenCase": [
+    "открывает старый деревянный футляр",
+    "ouvre un vieux coffret en bois"
+  ],
+  "dialogue.actions.characters.rosen.chapter.runsHandOverWoodenCase": [
+    "проводит рукой по деревянному футляру",
+    "passe la main sur le coffret en bois"
+  ],
+  "dialogue.actions.characters.rosen.forgeLesson.setsSteelBilletCounter": [
+    "кладёт стальную заготовку на прилавок",
+    "pose une ébauche en acier sur le comptoir"
+  ],
+  "dialogue.actions.characters.rosen.daily.meridianRoutineRestockIYawns": [
+    "«Меридиан». Плановая поставка. <i>(зевает)</i>",
+    "Meridian. Réapprovisionnement habituel. <i>(bâille)</i>"
+  ],
+  "dialogue.actions.characters.rosen.daily.setsDownWoodenCase": [
+    "ставит деревянный футляр",
+    "pose un coffret en bois"
+  ],
+  "dialogue.actions.characters.rosen.chapter.iNodsI": [
+    "<i>(кивает)</i>",
+    "<i>(hoche la tête)</i>"
+  ],
+  "dialogue.actions.characters.seline.chapter.slapsDownBusinessCardGives": [
+    "шлёпает визитку на прилавок и косится на тебя, прищурившись",
+    "claque sa carte de visite sur le comptoir et te regarde de biais, les yeux plissés"
+  ],
+  "dialogue.actions.characters.seline.chapter.weDonTUsuallyDo": [
+    "На Нижних уровнях мы обычно дел не ведём. Но мне тебя порекомендовали. Сказали, у тебя есть кое-какой потенциал. <i>(фыркает)</i>",
+    "On ne fait pas souvent affaire dans les Niveaux inférieurs. Mais on t’a recommandé en me disant que tu avais un peu de potentiel. <i>(ricane)</i>"
+  ],
+  "dialogue.actions.characters.seline.chapter.theseAreRareEvenUpper": [
+    "Даже на Верхних уровнях такое редкость, но я подумала, тебе пригодится. <i>(открывает коробку)</i>",
+    "Ces produits sont rares, même dans les Niveaux supérieurs. Je me suis dit que ça pourrait te servir. <i>(ouvre une boîte)</i>"
+  ],
+  "dialogue.actions.characters.seline.daily.givesSlightNod": [
+    "слегка кивает",
+    "hoche légèrement la tête"
+  ],
+  "dialogue.actions.companies.courier.farewell.iWheelsTheEmptyCartAwayI": [
+    "<i>(укатывает пустую тележку)</i>",
+    "<i>(repart avec son chariot vide)</i>"
+  ],
+  "dialogue.actions.companies.courier.farewell.iSalutesI": [
+    "<i>(отдаёт честь)</i>",
+    "<i>(fait le salut militaire)</i>"
+  ],
+  "dialogue.actions.companies.courier.farewell.iNodsI": [
+    "<i>(кивает)</i>",
+    "<i>(hoche la tête)</i>"
+  ],
+  "dialogue.actions.companies.courier.farewell.iTakesBackTheReceiptIThank": [
+    "<i>(забирает расписку)</i>Спасибо за сотрудничество.",
+    "<i>(reprend le reçu)</i>Merci de votre coopération."
+  ],
+  "dialogue.actions.companies.courier.farewell.iNodsISeeYouNextTime": [
+    "<i>(кивает)</i>До встречи.",
+    "<i>(hoche la tête)</i>À la prochaine."
+  ],
+  "dialogue.actions.companies.courier.farewell.iBowsSlightlyIHaveAPleasant": [
+    "<i>(слегка кланяется)</i>Хорошего дня.",
+    "<i>(s’incline légèrement)</i>Bonne journée."
+  ],
+  "dialogue.actions.companies.companyVisitors.pastelSeller.iNodsIILl": [
+    "<i>(кивает)</i>Я ещё зайду.",
+    "<i>(hoche la tête)</i>Je repasserai."
+  ],
+  "dialogue.actions.companies.companyVisitors.labBuyer.iTicksListIThat": [
+    "<i>(ставит галочку в списке)</i>Всё на месте.",
+    "<i>(coche la liste)</i>Tout y est."
+  ],
+  "dialogue.actions.malice.envoy.mentorCall.silence": [
+    "(молчание)",
+    "(silence)"
+  ],
+  "settings.dialogue.actions": [
+    "Показывать ремарки в диалогах",
+    "Afficher les didascalies des dialogues"
+  ],
+  "settings.dialogue.actionsHint": [
+    "В следующих диалогах появятся исходные ремарки, например кивок или передача визитки.",
+    "Les prochains dialogues afficheront les gestes d’origine, comme un hochement de tête ou la remise d’une carte."
   ]
 }

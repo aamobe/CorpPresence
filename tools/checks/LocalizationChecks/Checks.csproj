@@ -14,6 +14,7 @@
     <None Update="Batch3Cases.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Batch4Cases.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="DefinitionCases.json;DynamicCases.json;ConfigCases.json;CourierCases.json;Composed.json" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="../../../src/CorpPresence/Presentation/DialogueText.cs" Link="DialogueText.cs" />
     <Compile Include="../../../src/CorpPresence/Presentation/L.cs" Link="L.cs" />
     <Compile Include="../../../src/CorpPresence/Presentation/TextTranslations.cs" Link="TextTranslations.cs" />
     <Compile Include="../../../src/CorpPresence/Presentation/OfficialTranslations.cs" Link="OfficialTranslations.cs" />

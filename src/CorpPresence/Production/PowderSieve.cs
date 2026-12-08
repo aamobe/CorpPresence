@@ -229,7 +229,7 @@ internal static partial class PowderSieve
             Refresh();
         }, Refresh);
         MachineAppearance.WatchCycle(machine, () => PlanNight(machine, battery, input.childItem,
-            MachineService.CoilCharge(machine, coil.childItem), ReturnFitted(), out _) == MineralStop.Ready);
+            MachineService.CoilCharge(machine, coil.childItem), ReturnFitted(), out _, buildPlan: false) == MineralStop.Ready);
         Refresh();
         return machine;
     }
@@ -237,13 +237,13 @@ internal static partial class PowderSieve
     private sealed record SieveNight(int[] Remaining, int[] Feed, int[] Sorted, int[] Tailings, int[] Deposits);
 
     private static MineralStop PlanNight(GameItem machine, GameSlotInventory battery, GameItem box, int charge,
-        bool returnFitted, out SieveNight night)
+        bool returnFitted, out SieveNight night, bool buildPlan = true)
     {
         night = null;
         if (!Ready(machine)) return MineralStop.Locked;
         if (ReturnedThisNight(machine)) return MineralStop.SieveSettled;
         bool returning = TailingsQueued(machine);
-        var parts = new int[PowderBox.ComponentCount];
+        int[] parts;
         long total = 0;
         if (returning)
         {
@@ -254,29 +254,35 @@ internal static partial class PowderSieve
         else
         {
             if (!PowderBox.IsOwnedBox(box)) return MineralStop.NoBox;
+            parts = new int[PowderBox.ComponentCount];
             total = PowderBox.Read(box, parts);
         }
-        if (total <= 0 || total > (returning ? PowderSieveRules.BinCapacity : PowderColor.Capacity) || Throughput(machine) == 0)
+        int throughput = Throughput(machine);
+        if (total <= 0 || total > (returning ? PowderSieveRules.BinCapacity : PowderColor.Capacity) || throughput == 0)
             return MineralStop.NoFeed;
-        var batch = WaterHelper.SplitProportionally(parts, Math.Min((int)total, Throughput(machine)));
+        var batch = WaterHelper.SplitProportionally(parts, Math.Min((int)total, throughput));
         var sorted = PowderSieveRules.Sort(batch, Recovery(machine));
         if (sorted == null) return MineralStop.NoRecovery;
-        var tailings = new int[parts.Length];
-        var deposits = new int[parts.Length];
+        var tailings = buildPlan ? new int[parts.Length] : null;
+        var deposits = buildPlan ? new int[parts.Length] : null;
         long tailingsTotal = 0;
         for (int i = 0; i < parts.Length; i++)
         {
             if ((long)Read(machine, Bins[i]) + sorted[i] > PowderSieveRules.BinCapacity) return MineralStop.Full;
-            deposits[i] = batch[i] - sorted[i];
-            long after = (long)Read(machine, Tailings[i]) + deposits[i] - (returning ? batch[i] : 0);
+            int deposit = batch[i] - sorted[i];
+            long after = (long)Read(machine, Tailings[i]) + deposit - (returning ? batch[i] : 0);
             tailingsTotal += after;
             if (tailingsTotal > PowderSieveRules.BinCapacity) return MineralStop.Full;
-            tailings[i] = (int)after;
-            parts[i] -= batch[i];
+            if (buildPlan)
+            {
+                deposits[i] = deposit;
+                tailings[i] = (int)after;
+                parts[i] -= batch[i];
+            }
         }
         if (!machine.GetTagReadonly(MachineryHelper.IS_MACHINERY_POWERED).GetBool()
             || !WorkshopCycle.CanDrawPower(battery, charge)) return MineralStop.NoPower;
-        night = new SieveNight(parts, batch, sorted, tailings, deposits);
+        if (buildPlan) night = new SieveNight(parts, batch, sorted, tailings, deposits);
         return MineralStop.Ready;
     }
 

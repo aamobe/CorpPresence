@@ -1,7 +1,7 @@
 {
   "sourceCommit": "99719c4",
   "dllSha256": "92F95246D1156F726D57F51BB380C71E05CC15076115E1F1CEF37592E4C0E634",
-  "appendReview": "1.3.0: corp_presence_waste_battery reviewed against ItemIdentity.cs; see docs/releases/1.3.0.md. 1.3.1: two additional identities manually reviewed against ItemIdentity.cs, definitions and save contracts; no existing entries changed. Original baseline provenance retained.",
+  "appendReview": "1.3.0: corp_presence_waste_battery reviewed against ItemIdentity.cs; see docs/releases/1.3.0.md. 1.3.1: two additional identities manually reviewed against ItemIdentity.cs, definitions and save contracts; no existing entries changed. Original baseline provenance retained. 1.4.0: reviewed 81 industrial, Cartel and workshop goods against ItemIdentity registrations. All use goods factories and no legacy ID.",
   "entries": [
     {
       "Id": "corp_presence_ufo_backpack",
@@ -653,6 +653,573 @@
       "LegacySprite": "corp_card_davre",
       "Goods": null,
       "Company": "davre"
+    },
+    {
+      "Id": "corp_presence_powder_sieve",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_powder_sieve",
+      "Goods": "powder_sieve",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_sintering_station",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_sintering_station",
+      "Goods": "sintering_station",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_crafting_station",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_crafting_station",
+      "Goods": "crafting_station",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_silicon_plate",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_silicon_plate",
+      "Goods": "silicon_plate",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_electronic_substrate",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_electronic_substrate",
+      "Goods": "electronic_substrate",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_electronic_blueprint",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_electronic_blueprint",
+      "Goods": "electronic_blueprint",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_mineral_crusher",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_mineral_crusher",
+      "Goods": "mineral_crusher",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_cen_feeder",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_cen_feeder",
+      "Goods": "cen_feeder",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_industrial_pump",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_industrial_pump",
+      "Goods": "industrial_pump",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_core_calibration_bench",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_core_calibration_bench",
+      "Goods": "core_calibration_bench",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_folded_factory",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_folded_factory",
+      "Goods": "folded_factory",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_phase_recovery_station",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_phase_recovery_station",
+      "Goods": "phase_recovery_station",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_phase_heavy_winch",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_phase_heavy_winch",
+      "Goods": "phase_heavy_winch",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_phase_conductor",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_phase_conductor",
+      "Goods": "phase_conductor",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_water_service_kit",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_water_service_kit",
+      "Goods": "water_service_kit",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_spent_timing_controller",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_spent_timing_controller",
+      "Goods": "spent_timing_controller",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_retired_phase_locator",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_retired_phase_locator",
+      "Goods": "retired_phase_locator",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_verified_timing_core",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_verified_timing_core",
+      "Goods": "verified_timing_core",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_verified_phase_core",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_verified_phase_core",
+      "Goods": "verified_phase_core",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_mineral_growth_station",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_mineral_growth_station",
+      "Goods": "mineral_growth_station",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_mineral_ore_blueprint",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_mineral_ore_blueprint",
+      "Goods": "mineral_ore_blueprint",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_light_salt_blueprint",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_light_salt_blueprint",
+      "Goods": "light_salt_blueprint",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_powder_box",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_powder_box",
+      "Goods": "powder_box",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_salvage_electronics",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_salvage_electronics",
+      "Goods": "salvage_electronics",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_spent_lining",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_spent_lining",
+      "Goods": "spent_lining",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_hearth_tile",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_hearth_tile",
+      "Goods": "hearth_tile",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_powder_classifier",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_powder_classifier",
+      "Goods": "powder_classifier",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_coarse_silica_grit",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_coarse_silica_grit",
+      "Goods": "coarse_silica_grit",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_fine_silica_grit",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_fine_silica_grit",
+      "Goods": "fine_silica_grit",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_fine_screen",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_fine_screen",
+      "Goods": "fine_screen",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_crystal_sleeve",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_crystal_sleeve",
+      "Goods": "crystal_sleeve",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_light_salt_grit",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_light_salt_grit",
+      "Goods": "light_salt_grit",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_wear_alloy_blank",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_wear_alloy_blank",
+      "Goods": "wear_alloy_blank",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_standard_alloy_rod",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_standard_alloy_rod",
+      "Goods": "standard_alloy_rod",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_wear_alloy_rod",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_wear_alloy_rod",
+      "Goods": "wear_alloy_rod",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_conductive_alloy_rod",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_conductive_alloy_rod",
+      "Goods": "conductive_alloy_rod",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_trial_alloy_rod",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_trial_alloy_rod",
+      "Goods": "trial_alloy_rod",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_clad_alloy_rod",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_clad_alloy_rod",
+      "Goods": "clad_alloy_rod",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_short_alloy_rod",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_short_alloy_rod",
+      "Goods": "short_alloy_rod",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_rolled_alloy_strip",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_rolled_alloy_strip",
+      "Goods": "rolled_alloy_strip",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_drawn_wire_blank",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_drawn_wire_blank",
+      "Goods": "drawn_wire_blank",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_porous_sleeve_blank",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_porous_sleeve_blank",
+      "Goods": "porous_sleeve_blank",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_alloy_offcut",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_alloy_offcut",
+      "Goods": "alloy_offcut",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_feed_shaft",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_feed_shaft",
+      "Goods": "feed_shaft",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_feed_sleeve",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_feed_sleeve",
+      "Goods": "feed_sleeve",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_industrial_coil",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_industrial_coil",
+      "Goods": "industrial_coil",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_axial_lead",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_axial_lead",
+      "Goods": "axial_lead",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_sieve_return_guide",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_sieve_return_guide",
+      "Goods": "sieve_return_guide",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_pump_filter_basket",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_pump_filter_basket",
+      "Goods": "pump_filter_basket",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_pump_pressure_shell",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_pump_pressure_shell",
+      "Goods": "pump_pressure_shell",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_wet_pump_contact",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_wet_pump_contact",
+      "Goods": "wet_pump_contact",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_crusher_tooth_roller",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_crusher_tooth_roller",
+      "Goods": "crusher_tooth_roller",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_dense_trial_die",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_dense_trial_die",
+      "Goods": "dense_trial_die",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_classifier_support",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_classifier_support",
+      "Goods": "classifier_support",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_mineral_growth_guide",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_mineral_growth_guide",
+      "Goods": "mineral_growth_guide",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_mechanical_lubricant",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_mechanical_lubricant",
+      "Goods": "mechanical_lubricant",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_wear_alloy_powder",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_wear_alloy_powder",
+      "Goods": "wear_alloy_powder",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_conductive_blend",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_conductive_blend",
+      "Goods": "conductive_blend",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_pump_contact",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_pump_contact",
+      "Goods": "pump_contact",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_filter_blank",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_filter_blank",
+      "Goods": "filter_blank",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_filter_liner",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_filter_liner",
+      "Goods": "filter_liner",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_pump_frame",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_pump_frame",
+      "Goods": "pump_frame",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_filter_unit",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_filter_unit",
+      "Goods": "filter_unit",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_rosen_spent_contact",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_rosen_spent_contact",
+      "Goods": "rosen_spent_contact",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_heavy_screen_pad",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_heavy_screen_pad",
+      "Goods": "heavy_screen_pad",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_returned_filter_shell",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_returned_filter_shell",
+      "Goods": "returned_filter_shell",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_cleaned_filter_shell",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_cleaned_filter_shell",
+      "Goods": "cleaned_filter_shell",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_alcohol_preparation_station",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_alcohol_preparation_station",
+      "Goods": "alcohol_preparation_station",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_cartel_reactor",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_cartel_reactor",
+      "Goods": "cartel_reactor",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_blue_shell_resin",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_blue_shell_resin",
+      "Goods": "blue_shell_resin",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_light_salt_core",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_light_salt_core",
+      "Goods": "light_salt_core",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_sleep_moss_gel",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_sleep_moss_gel",
+      "Goods": "sleep_moss_gel",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_light_salt_precipitate",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_light_salt_precipitate",
+      "Goods": "light_salt_precipitate",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_zol_tablets",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_zol_tablets",
+      "Goods": "zol_tablets",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_nicotine_tin",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_nicotine_tin",
+      "Goods": "nicotine_tin",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_ice_shard_pouch",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_ice_shard_pouch",
+      "Goods": "ice_shard_pouch",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_sleep_moss_seed",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_sleep_moss_seed",
+      "Goods": "sleep_moss_seed",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_sleep_moss_block",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_sleep_moss_block",
+      "Goods": "sleep_moss_block",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_automation_retrofit",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_automation_retrofit",
+      "Goods": "automation_retrofit",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_workshop_utility_knife",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_workshop_utility_knife",
+      "Goods": "workshop_utility_knife",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_workshop_cutting_insert",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_workshop_cutting_insert",
+      "Goods": "workshop_cutting_insert",
+      "Company": null
     }
   ]
 }

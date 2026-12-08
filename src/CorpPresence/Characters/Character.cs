@@ -53,7 +53,7 @@ internal abstract class Character
 		return false;
 	}
 
-	public virtual bool SideAllowed(int chapter)
+	public virtual bool SideAllowed(int chapter, System.Action<bool, string> show = null)
 	{
 		return true;
 	}

@@ -225,6 +225,10 @@ internal static class Settings
 	public static void Init(string modId)
 	{
 		ModConfig config = ModConfig.For(modId);
+		var dialogueActions = config.Define("DialogueStageDirections", defaultValue: false, General,
+			() => L.K("settings.dialogue.actions", "显示对白动作描写", "Show dialogue stage directions"),
+			() => L.K("settings.dialogue.actionsHint", "开启后，之后的对白会显示原有的括号动作，例如点头、递名片。", "Show the original gestures, such as nodding or handing over a card, in subsequent dialogue."));
+		DialogueText.ReadPreference = () => dialogueActions.Value;
 		var industrialPreview = config.Define("IndustrialEarlyAccess", defaultValue: false, "难度 / Difficulty",
 			() => L.K("workshop.settings.earlyAccess", "工业线抢先体验（新档）", "Industrial early access (new games)"),
 			() => L.K("workshop.settings.earlyAccessHint", "开新档前开启，可从阿岑的来料一路体验配粉、锻造和设备改装。路线随档保存，改动只影响下一个新档。",

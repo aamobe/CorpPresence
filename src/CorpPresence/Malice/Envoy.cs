@@ -344,7 +344,7 @@ internal static partial class Envoy
 	}
 
 
-	private static bool AidContactsReady()
+	internal static bool AidContactsReady()
 	{
 		string[] aidCorps = AidCorps;
 		int num = 0;
@@ -353,8 +353,7 @@ internal static partial class Envoy
 			Company company = Companies.Find(aidCorps[num]);
 			if (company != null && company.Active)
 			{
-				CompanyState companyState = Companies.StateOf(company);
-				if (companyState != null && companyState.CardGiven)
+				if (CorpState.Get()?.Companies.TryGetValue(company.Id, out var companyState) == true && companyState.CardGiven)
 				{
 					num++;
 					continue;
@@ -1097,7 +1096,7 @@ internal static partial class Envoy
 		string title = L.K("malice.envoy.mentorCall.mentor", "导师", "The Mentor");
 		Dialogue dialogue = new Dialogue().SetText(title, L.K("malice.envoy.mentorCall.areContentBeCorporationsGatekeeper", "你甘心做巨企的看门人吗？", "Are you content to be the corporations' gatekeeper?"));
 		Dialogue dialogue2 = new Dialogue().SetText("PLAYER", L.K("malice.envoy.mentorCall.courseGladly", "当然，我很愿意。", "Of course. Gladly."));
-		Dialogue dialogue3 = new Dialogue().SetText("PLAYER", L.K("malice.envoy.mentorCall.silence", "……", "…"));
+		Dialogue dialogue3 = new Dialogue().SetText("PLAYER", (DialogueText.Enabled ? L.K("dialogue.actions.malice.envoy.mentorCall.silence", "（沉默）", "(silence)") : L.K("malice.envoy.mentorCall.silence", "……", "…")));
 		dialogue2.NextDialogue().SetText(title, L.K("malice.envoy.mentorCall.soBe", "……那就这样吧。", "...So be it.")).SetEndAction(Phone.GuardCall(c, () =>
 		{
 			s.Ch4 = "willing";
@@ -1121,7 +1120,7 @@ internal static partial class Envoy
 			}
 		}));
 		dialogue.AddChoice(Compat.ChoiceIcon(), L.K("malice.envoy.mentorCall.iAm", "我愿意。", "I am."), "", dialogue2);
-		dialogue.AddChoice(Compat.ChoiceIcon(), L.K("malice.envoy.mentorCall.silence", "……", "…"), "", dialogue3);
+		dialogue.AddChoice(Compat.ChoiceIcon(), (DialogueText.Enabled ? L.K("dialogue.actions.malice.envoy.mentorCall.silence", "（沉默）", "(silence)") : L.K("malice.envoy.mentorCall.silence", "……", "…")), "", dialogue3);
 		return dialogue;
 	}
 

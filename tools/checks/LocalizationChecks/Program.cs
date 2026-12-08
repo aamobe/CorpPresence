@@ -16,6 +16,24 @@ void Equal<T>(T expected, T actual)
 }
 OfficialTranslationChecks.Run(Check);
 void Locale(string locale) { LocHelper.Locale = locale; UnityEngine.Time.frameCount++; }
+Check("dialogue gestures default off, follow the current choice and use localized punctuation", () => {
+    const string key = "dialogue.actions.characters.isa.chapter.pauses";
+    string Line() => DialogueText.Prefix("…", key, "停顿", "pauses");
+    Equal("…", Line());
+    bool show = true;
+    DialogueText.ReadPreference = () => show;
+    try {
+        foreach (var (locale, expected) in new[] {
+            ("zh", "<i>（停顿）</i>…"), ("en", "<i>(pauses)</i> …"),
+            ("ru", "<i>(делает паузу)</i> …"), ("fr", "<i>(marque une pause)</i> …") }) {
+            Locale(locale);
+            show = true;
+            Equal(expected, Line());
+            show = false;
+            Equal("…", Line());
+        }
+    } finally { DialogueText.ReadPreference = null; Locale("en"); }
+});
 Check("dialogue-only choices and farewells keep visible text in every language", () => {
     foreach (var locale in new[] { "zh", "en", "ru", "fr" }) {
         Locale(locale);

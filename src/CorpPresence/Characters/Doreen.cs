@@ -44,14 +44,17 @@ internal sealed class Doreen : Character
 		return chapter >= 3;
 	}
 
-	public override bool SideAllowed(int chapter)
+	public override bool SideAllowed(int chapter, System.Action<bool, string> show = null)
 	{
-		return chapter switch
-		{
-			3 => DavreCo.IsWaterMerchant(), 
-			4 => DavreCo.Coop() >= 60 && Wilde.Rats, 
-			_ => true, 
-		};
+        if (chapter != 4) return chapter != 3 || DavreCo.IsWaterMerchant();
+        const int required = 60;
+        var root = CorpState.Get();
+        int coop = root != null && root.Companies.TryGetValue("davre", out var company) ? company.Coop : 0;
+        show?.Invoke(coop >= required, L.F("ui.storyGuide.davreCoop", "达夫雷合作度：{0} / {1}", "Davre cooperation: {0} / {1}", coop, required));
+        if (show == null && coop < required) return false;
+        bool unlocked = Wilde.Rats;
+        show?.Invoke(unlocked, L.K("ui.storyGuide.rats", "已解锁养鼠（养鼠人开局或相关升级）", "Rat husbandry unlocked (Rancher start or upgrade)"));
+        return coop >= required && unlocked;
 	}
 
 	public override int CashFor(int chapter)
@@ -131,11 +134,11 @@ internal sealed class Doreen : Character
 			Visit visit = new Visit();
 			visit.Lines = new string[3]
 			{
-				L.K("characters.doreen.chapter.doreenISetsDownCan", "多琳。", "Doreen."),
+				(DialogueText.Enabled ? L.K("dialogue.actions.characters.doreen.chapter.doreenISetsDownCan", "多琳。<i>（放下一罐“泥炭”）</i>", "Doreen. <i>(sets down a can of Peat)</i>") : L.K("characters.doreen.chapter.doreenISetsDownCan", "多琳。", "Doreen.")),
 				L.K("characters.doreen.chapter.iMDavreFoodS", "我是达夫雷食品的下层区供应专员。达夫雷食品，便宜管饱。", "I'm Davre Food's supply rep for the Lower Levels. Davre Food—cheap and filling."),
-				L.K("characters.doreen.chapter.usingHydraTechPurifierISee", "在用海德拉净水器啊。用旧了别扔，找我回收。", "Using a HydraTech purifier, I see. Don't throw it away when it wears out—I'll buy it back.")
+				DialogueText.Prefix(L.K("characters.doreen.chapter.usingHydraTechPurifierISee", "在用海德拉净水器啊。用旧了别扔，找我回收。", "Using a HydraTech purifier, I see. Don't throw it away when it wears out—I'll buy it back."), "dialogue.actions.characters.doreen.chapter.glancesWaterJug", "看了看你的水桶", "glances at your water jug")
 			};
-			visit.Exit = Bye;
+			visit.Exit = DialogueText.Prefix(Bye, "dialogue.actions.characters.doreen.chapter.pressesBusinessCardOntoCounter", "把名片压在柜台上", "presses a business card onto the counter");
 			visit.Discount = 30;
 			visit.Stock = new string[6] { "processed_meat", "processed_meat", "processed_meat", "cup_noodle", "cup_noodle", "cup_noodle" };
 			return visit;
@@ -160,13 +163,13 @@ internal sealed class Doreen : Character
 			Visit visit = new Visit();
 			visit.Lines = new string[5]
 			{
-				L.K("characters.doreen.chapter.heardStartedSellingWater", "听说你开始卖水了？", "Heard you started selling water?"),
+				DialogueText.Prefix(L.K("characters.doreen.chapter.heardStartedSellingWater", "听说你开始卖水了？", "Heard you started selling water?"), "dialogue.actions.characters.doreen.chapter.setsDownPurifier", "放下一台净水器", "sets down a purifier"),
 				L.K("characters.doreen.chapter.thisLeviathanDavreProduct", "这东西叫利维坦。达夫雷的产品。", "This is the Leviathan. A Davre product."),
 				L.K("characters.doreen.chapter.mightNotFilterQuiteAs", "渗透度可能比海德拉差点，但铁锈水、幽灵水都能过滤。", "It might not filter quite as well as a HydraTech, but it handles Rustwater and Ghostwater."),
 				L.K("characters.doreen.chapter.lastsLongerThanHydraTech", "而且比海德拉耐用。", "And it lasts longer than a HydraTech."),
 				L.K("characters.doreen.chapter.onePerWeekJustCall", "每周限订一台，打电话就行。", "One per week. Just call to order.")
 			};
-			visit.Exit = L.K("characters.doreen.chapter.howMuchWaterThereDoesn", "其实水多水少并不重要，谁掌握净化工艺才重要。", "How much water there is doesn't really matter. What matters is who controls the purification process.");
+			visit.Exit = DialogueText.Prefix(L.K("characters.doreen.chapter.howMuchWaterThereDoesn", "其实水多水少并不重要，谁掌握净化工艺才重要。", "How much water there is doesn't really matter. What matters is who controls the purification process."), "dialogue.actions.characters.doreen.chapter.quietly", "小声", "quietly");
 			visit.TalkOnly = true;
 			visit.Gift = new string[1] { "@leviathan" };
 			return visit;
@@ -181,7 +184,7 @@ internal sealed class Doreen : Character
 			Lines = new string[4]
 			{
 				L.K("characters.doreen.canningDeal.davreExpandingProduction", "达夫雷正在扩产。", "Davre is expanding production."),
-				L.K("characters.doreen.canningDeal.pastelLookingMoveIntoFood", "帕斯泰尔要往食品这块伸手，总部决定先占住市场。", "Pastel is looking to move into food, so HQ has decided to secure the market first."),
+				DialogueText.Prefix(L.K("characters.doreen.canningDeal.pastelLookingMoveIntoFood", "帕斯泰尔要往食品这块伸手，总部决定先占住市场。", "Pastel is looking to move into food, so HQ has decided to secure the market first."), "dialogue.actions.characters.doreen.canningDeal.lowersHerVoice", "压低声音", "lowers her voice"),
 				L.K("characters.doreen.canningDeal.theyVeApprovedBatchEquipment", "他们批了一批设备，专门下发给你这种小店。", "They've approved a batch of equipment specifically for small shops like yours."),
 				L.K("characters.doreen.canningDeal.oneGrinderOneCannerPay", $"一台绞肉机，一台罐装机。手续费{DavreCo.CanningFee}₵，机器就归你。原料得你自己找。", (System.FormattableString)$"One grinder, one canner. Pay the {DavreCo.CanningFee}₵ handling fee and they're yours. You'll have to find your own raw materials.")
 			},
@@ -217,10 +220,10 @@ internal sealed class Doreen : Character
 		Visit visit = new Visit();
 		visit.Lines = new string[2]
 		{
-			Engine.Any(L.K("characters.doreen.daily.davreRoutineSupply", "达夫雷，例行供货。", "Davre. Routine supply."), L.K("characters.doreen.daily.doreenDeliveringPerOrder", "多琳。照单送货。", "Doreen. Delivering per the order."), L.K("characters.doreen.daily.needPurificationService", "需要净水服务吗？", "Need purification service?")),
+			Engine.Any(L.K("characters.doreen.daily.davreRoutineSupply", "达夫雷，例行供货。", "Davre. Routine supply."), L.K("characters.doreen.daily.doreenDeliveringPerOrder", "多琳。照单送货。", "Doreen. Delivering per the order."), DialogueText.Prefix(L.K("characters.doreen.daily.needPurificationService", "需要净水服务吗？", "Need purification service?"), "dialogue.actions.characters.doreen.daily.glancesWaterTank", "瞧了一眼水箱", "glances at the water tank")),
 			Engine.Any(array)
 		};
-		visit.Exit = Engine.Any(Bye, L.K("characters.doreen.daily.nextStop", "下一家。", "Next stop."));
+		visit.Exit = Engine.Any(Bye, DialogueText.Prefix(L.K("characters.doreen.daily.nextStop", "下一家。", "Next stop."), "dialogue.actions.characters.doreen.daily.checksList", "看了看清单", "checks the list"));
 		visit.Discount = 20;
 		visit.Stock = Engine.Pick(new string[2] { "processed_meat", "cup_noodle" }, 4, 6);
 		visit.Extra = new string[2] { "processed_meat", "cup_noodle" };

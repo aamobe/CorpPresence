@@ -34,7 +34,7 @@ internal sealed class Mentor : Character
 
 	public override int BuyGoodsNeeded => 1;
 
-	private static string Farewell => L.K("characters.mentor.nod.nods", "回见。", "See you around.");
+	private static string Farewell => (DialogueText.Enabled ? DialogueText.Action("dialogue.actions.characters.mentor.nod.nods", "点点头", "nods") : L.K("characters.mentor.nod.nods", "回见。", "See you around."));
 
 	public override int Rep()
 	{
@@ -88,7 +88,7 @@ internal sealed class Mentor : Character
 			{
 				L.K("characters.mentor.chapter.longTimeNoSee", "好久不见。", "Long time no see."),
 				L.K("characters.mentor.chapter.broughtSomeHardwareNestfireLiberator", "我给你带了些家伙什——巢火和解放者，本地产，纯手搓。", "Brought you some hardware—the Nestfire and the Liberator. Locally made, all by hand."),
-				L.K("characters.mentor.chapter.mostCargoDocksPassesThrough", "码头的货大半都得过我们的手，有事打这个。", "Most of the cargo at the docks passes through our hands. Need anything, call this number.")
+				DialogueText.Prefix(L.K("characters.mentor.chapter.mostCargoDocksPassesThrough", "码头的货大半都得过我们的手，有事打这个。", "Most of the cargo at the docks passes through our hands. Need anything, call this number."), "dialogue.actions.characters.mentor.chapter.leavesNoteCounter", "便签放在柜台上", "leaves a note on the counter")
 			};
 			visit.Exit = Farewell;
 			visit.Discount = 30;
