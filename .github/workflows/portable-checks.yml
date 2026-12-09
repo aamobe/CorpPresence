@@ -22,5 +22,9 @@ jobs:
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
         with:
           dotnet-version: '8.0.x'
+      - name: Select the installed .NET 8 SDK
+        # Installing 8.x alone does not override a newer SDK preinstalled on the runner.
+        # ItemAuthoring references SDK Roslyn assemblies and targets net8.0.
+        run: dotnet new globaljson --sdk-version 8.0.100 --roll-forward latestFeature
       - name: Static and substitute checks (no game SDK)
         run: ./tools/Check-Portable.ps1
