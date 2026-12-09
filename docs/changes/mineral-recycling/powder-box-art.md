@@ -17,7 +17,7 @@
 
 ## 初版交付
 
-对应[矿物回收线提案](proposal.md)。接粉盒占 3×3 格，盒体和五张粉层共用 48×48 原生画布及左上原点。空盒只画固定盒体，有粉时按矿粉总量叠一张粉层。只给粉层乘色，盒沿、盖扣及高光保持原色。[可编辑母版](../../../src/CorpPresence/assets/mineral-recycling/Draw-PowderBox.ps1)直接在原生网格上绘制。
+对应[矿物回收线提案](proposal.md)。接粉盒占 3×3 格，盒体和五张粉层共用 48×48 原生画布及左上原点。空盒只画固定盒体，有粉时按矿粉总量叠一张粉层。只给粉层乘色，盒沿、盖扣及高光保持原色。可编辑母版（已撤回，历史路径 `../../../src/CorpPresence/assets/mineral-recycling/Draw-PowderBox.ps1`）直接在原生网格上绘制。
 
 盒形延续原版弹药盒的平盖与立壁。分层和塑料材质参考本机 100-Rev13 水容器的 `xl`、`pitcher` 和 `WaterHelper` 同原点叠图方式。接入时核对 Point 过滤、Sprite pivot、PPU 和 Canvas 显示。
 

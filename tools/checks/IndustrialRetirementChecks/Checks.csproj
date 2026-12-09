@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+  <PropertyGroup><CompiledAssembly Condition="'$(CompiledAssembly)' == ''">$(MSBuildThisFileDirectory)../../../artifacts/build/bin/CorpPresence/release/CorpPresence.dll</CompiledAssembly></PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CorpPresence"><HintPath>$(CompiledAssembly)</HintPath></Reference>
+    <Reference Include="$(GameManaged)/Assembly-CSharp.dll;$(GameManaged)/Newtonsoft.Json.dll;$(GameManaged)/UnityEngine*.dll;$(GameManaged)/0Harmony.dll" />
+  </ItemGroup>
+</Project>

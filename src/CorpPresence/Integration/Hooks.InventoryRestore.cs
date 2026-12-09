@@ -242,6 +242,7 @@ internal static partial class Hooks
             {
                 // Use the original input: a replacement may bypass DecodeNodes or leave its links detached.
                 saved = UnityEngine.JsonUtility.FromJson<SaveState>(decode.SavedJson)?.saveItems;
+                IndustrialRetirement.MigrateNodes(saved, CorpState.Get()?.LegacyIndustrialLayout == true);
                 if (saved == null || decode.Target == null || decode.Index < 0)
                 {
                     RecordInventoryFailure(decode, skipped + "，无法核验公司物品");

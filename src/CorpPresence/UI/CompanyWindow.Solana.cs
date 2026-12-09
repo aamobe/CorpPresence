@@ -148,6 +148,15 @@ internal static partial class CompanyWindow
 			Toast(Services.ClaimGift(_company) ?? _company.FrontDeskDone);
 		}
 		GUI.enabled = enabled;
+        if (Ui.Button(new Rect(r.x, r.y + 130f, 300f, 34f),
+            (state.AutoGift ? "☑ " : "☐ ") + L.K("ui.solana.gift.auto", "自动代领 · 每期 50₵", "Auto-claim · 50₵ per period"), theme.BtnStyle))
+        {
+            string error = Services.SetAutoGift(_company, !state.AutoGift);
+            if (error != null) Toast(error);
+        }
+        GUI.Label(new Rect(r.x, r.y + 178f, r.width, 100f),
+            L.K("ui.solana.gift.autoPolicy", "开启后从下次开店检查，成功代领才扣 50₵；现金不足则等待。本期手动领过不收费，次日配送，可随时关闭。", "Checked from the next shop opening. Costs 50₵ only when claimed; waits if cash is insufficient. No charge if already claimed manually this period. Delivered the following day; disable anytime."), theme.Wrap);
+
 	}
 
 }

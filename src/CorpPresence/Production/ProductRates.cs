@@ -26,12 +26,7 @@ internal static class ProductRates
         ? 0 : id switch
     {
         "corp_presence_loose_cigarette" or "corp_presence_fine_mince" or "corp_presence_coarse_mince"
-        or "corp_presence_fish_mince" or "corp_presence_fruit_paste" or "corp_presence_alloy_offcut"
-        or "corp_presence_coarse_silica_grit" or "corp_presence_fine_silica_grit" => Basic,
-        "corp_presence_workshop_cutting_insert" or "corp_presence_verified_timing_core" or "corp_presence_verified_phase_core"
-        or "corp_presence_industrial_pump" or "corp_presence_core_calibration_bench" or "corp_presence_folded_factory"
-        or "corp_presence_phase_recovery_station" or "corp_presence_dense_trial_die" or "corp_presence_classifier_support"
-        or "corp_presence_crusher_tooth_roller" => Precision,
+        or "corp_presence_fish_mince" or "corp_presence_fruit_paste" => Basic,
         _ => Finished
     };
 }

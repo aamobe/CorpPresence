@@ -15,12 +15,10 @@ internal static partial class Engine
 		new Rosen(),
 		new Doreen(),
 		new Mentor(),
-		new CartelShizuka(),
-		new LowerMachinist()
 	};
 
-	private static readonly Character[] StandardRoster = Array.FindAll(Registered, c => c is not (LowerMachinist or CartelShizuka));
-	public static Character[] All => FoundryPreview.Enabled ? Registered : StandardRoster;
+
+	public static Character[] All => Registered;
 
 	public static volatile bool BuyActive;
 

@@ -1,7 +1,7 @@
 {
   "sourceCommit": "99719c4",
   "dllSha256": "92F95246D1156F726D57F51BB380C71E05CC15076115E1F1CEF37592E4C0E634",
-  "appendReview": "1.3.0: corp_presence_waste_battery reviewed against ItemIdentity.cs; see docs/releases/1.3.0.md. 1.3.1: two additional identities manually reviewed against ItemIdentity.cs, definitions and save contracts; no existing entries changed. Original baseline provenance retained. 1.4.0: reviewed 81 industrial, Cartel and workshop goods against ItemIdentity registrations. All use goods factories and no legacy ID.",
+  "appendReview": "1.3.0: corp_presence_waste_battery reviewed against ItemIdentity.cs; see docs/releases/1.3.0.md. 1.3.1: two additional identities manually reviewed against ItemIdentity.cs, definitions and save contracts; no existing entries changed. Original baseline provenance retained. 1.4.0: reviewed 81 industrial, Cartel and workshop goods against ItemIdentity registrations. All use goods factories and no legacy ID. 1.4.1: user-approved retirement of exactly RetiredIds.json; those historical records remain for audit. Reviewed industrial_recovery as a native-sprite, no-production recovery container preserving ordinary contents.",
   "entries": [
     {
       "Id": "corp_presence_ufo_backpack",
@@ -1219,6 +1219,13 @@
       "LegacyId": null,
       "LegacySprite": "corp_med_workshop_cutting_insert",
       "Goods": "workshop_cutting_insert",
+      "Company": null
+    },
+    {
+      "Id": "corp_presence_industrial_recovery",
+      "LegacyId": null,
+      "LegacySprite": "corp_med_industrial_recovery",
+      "Goods": "industrial_recovery",
       "Company": null
     }
   ]

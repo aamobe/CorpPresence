@@ -8,7 +8,7 @@ namespace CorpPresence;
 
 public class Main : IMod
 {
-    private const string ReleaseVersion = "1.4.0";
+    private const string ReleaseVersion = "1.4.1";
 #if MAINTENANCE
     public const string Version = ReleaseVersion + BuildIdentity.DevelopmentSuffix + "-maintenance";
 #elif WATER_TRACE
@@ -67,10 +67,8 @@ public class Main : IMod
     private void EnableResources()
     {
         _runtime.Own(SilverBlood.InstallResources, SilverBlood.UninstallResources);
-        _runtime.Own(SleepMoss.Register, SleepMoss.Unregister);
         _runtime.Own(Tobacco.RegisterPlant, Tobacco.UnregisterPlant);
         _runtime.Own(Perfume.InstallResources, Perfume.UninstallResources);
-        _runtime.Own(CartelChemistry.Register, CartelChemistry.Unregister);
         Hooks.InstallResources(_harmony); // The core owner release also covers a partial resource install.
         _runtime.Own(Hooks.InstallEvents, Hooks.UninstallEvents);
         _runtime.Own(Malice.Malice.Install, Malice.Malice.Uninstall);
@@ -78,8 +76,6 @@ public class Main : IMod
         _runtime.Own(Noop, Crates.Reset);
         ItemRegistry.Activate();
         _runtime.Own(Noop, Tex.ReleaseUi);
-        _runtime.Own(Noop, PowderBox.Release);
-        _runtime.Own(Noop, RodAppearance.Release);
         _runtime.Own(Noop, CardView.Release);
         _runtime.Own(Noop, Theme.ResetCachedFont);
         _runtime.Own(Noop, Portraits.Release);

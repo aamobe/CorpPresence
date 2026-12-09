@@ -138,6 +138,7 @@ namespace CorpPresence
     internal static class Settings { internal static bool MaliceMode; }
     internal sealed class CorpState
     {
+        internal bool LegacyIndustrialLayout => false;
         private readonly PlayerStore _store = SaveSlot.CurrentStore;
         internal static CorpState Current;
         internal string RunId => _store?.runID;

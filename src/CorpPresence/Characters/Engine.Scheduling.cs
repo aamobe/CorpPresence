@@ -63,7 +63,7 @@ internal static partial class Engine
 	}
 
 	internal static bool CanQueue(Character c, CharacterState s, CorpState root) =>
-        c is not CartelShizuka || s.PendingKind != "ch2" || CartelShizuka.MineralizerUnlocked(root);
+        true;
 
     private static void ApplyDailyCap(CorpState state, int tomorrow)
 	{
@@ -174,8 +174,6 @@ internal static partial class Engine
 
 	private static bool Ready(Character c, int ch, int cash)
 	{
-		if (c is CartelShizuka && ch == 2) return CartelShizuka.MineralizerUnlocked(CorpState.Current);
-		if (c is LowerMachinist && ch == 2) return LowerMachinist.HasPowder();
 		if (!c.IsBuyChapter(ch))
 		{
 			return cash > c.CashFor(ch);

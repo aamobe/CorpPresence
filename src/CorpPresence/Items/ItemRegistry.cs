@@ -299,6 +299,12 @@ internal static class ItemRegistry
 		{
 			return;
 		}
+		try { IndustrialRetirement.MigrateNodes(__0, CorpState.Get()?.LegacyIndustrialLayout == true); }
+        catch (Exception error)
+        {
+            CompanyDecodeWarning?.Invoke("corp_presence_forge_anvil", "industrial_migration_failed", error);
+            throw;
+        }
 		// Report unavailable company factories and leave fallback handling to the native decoder.
 		foreach (var node in __0)
 		{

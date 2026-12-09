@@ -1,0 +1,1 @@
+namespace CorpPresence { internal static class IndustrialRetirement { internal static void MigrateNodes(System.Collections.Generic.List<SaveItemNode> nodes, bool preview) {} } internal sealed class CorpState { internal bool LegacyIndustrialLayout => false; internal static CorpState Get() => null; } }

@@ -22,7 +22,7 @@ internal static partial class Services
 
 	public static string PlaceOrder(Company c, Dictionary<CatalogEntry, int> cart, Func<CatalogEntry, int> unitPrice)
 	{
-		if (!CompanyTransaction.TryEnter(c is WorkshopContact or MeridianCo ? SaveSlot.CurrentStore : null))
+		if (!CompanyTransaction.TryEnter(c is MeridianCo ? SaveSlot.CurrentStore : null))
 			return L.K("companies.services.orders.placeOrder.orderNotReadyHaveNot", "订单未就绪，尚未扣款。", "Order not ready. You have not been charged.");
 		try { return PlaceOrderCore(c, cart, unitPrice); }
 		finally { CompanyTransaction.Exit(); }
@@ -92,7 +92,6 @@ internal static partial class Services
 			}
 			limits[line++] = (id, window, item.Value, key, equipment);
 		}
-		if (c is MeridianCo && order.Items.Contains(Order.SpentContacts)) order.Kind = Order.SpentContacts;
 		if (num <= 0) return L.K("companies.services.orders.placeOrder.nothingSelectedYet", "还没有选货", "Nothing selected yet");
 		// Finish allocating and validating the order before invoking payment.
 		if (!session.IsCurrent || !ReferenceEquals(Companies.StateOf(c), s) || !session.IsCurrent || Day != orderDay)

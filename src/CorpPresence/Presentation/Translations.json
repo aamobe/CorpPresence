@@ -1,4 +1,5 @@
 {
+  "Recovered contents": ["Возвращённые вещи", "Objets récupérés"],
   "The active sprite stays visible until the output tray is emptied.": [
     "Рабочий вид машины отображается, пока на выходе есть продукция.",
     "La machine garde son apparence active jusqu’à ce que le bac de sortie soit vidé."
@@ -5750,5 +5751,11 @@
   "Show the original gestures, such as nodding or handing over a card, in subsequent dialogue.": [
     "В следующих диалогах появятся исходные ремарки, например кивок или передача визитки.",
     "Les prochains dialogues afficheront les gestes d’origine, comme un hochement de tête ou la remise d’une carte."
-  ]
+  ],
+  "Use on a manual production machine. Consumes one kit per machine. Buttons still process immediately and select the mode for overnight production and turbo boosting.": ["Установите на ручную производственную машину. На каждую машину расходуется один комплект. Кнопки по-прежнему запускают обработку сразу и выбирают режим для ночной работы и турбоускорения.", "À installer sur une machine de production manuelle. Un kit par machine. Les boutons lancent toujours le traitement immédiat et choisissent le mode pour la production nocturne et le turbo."],
+  "Overnight enabled · press a button to process and select a mode": ["Ночная работа включена · нажмите кнопку для обработки и выбора режима", "Travail de nuit activé · appuyez pour traiter et choisir un mode"],
+  "Overnight enabled · ": ["Ночная работа включена · ", "Travail de nuit activé · "],
+  "Black Gold membership required.": ["Требуется членство «Чёрное золото».", "Adhésion Or noir requise."],
+  "Auto-claim · 50₵ per period": ["Автополучение · 50₵ за период", "Retrait automatique · 50₵ par période"],
+  "Checked from the next shop opening. Costs 50₵ only when claimed; waits if cash is insufficient. No charge if already claimed manually this period. Delivered the following day; disable anytime.": ["Проверка со следующего открытия магазина. 50₵ списываются только при заказе подарка; при нехватке денег ожидает. Если подарок уже получен вручную в этом периоде, платы нет. Доставка на следующий день; можно отключить в любое время.", "Vérification dès la prochaine ouverture. 50₵ prélevés uniquement lors du retrait ; attend si les fonds manquent. Aucun frais si le cadeau a déjà été retiré manuellement cette période. Livraison le lendemain ; désactivation possible à tout moment."]
 }

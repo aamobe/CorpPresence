@@ -18,7 +18,7 @@
 
 文档以外的东西不在这里：检查工程在 [tools/checks](../tools/checks/README.md)，美术资料在 [art](../art/README.md)，给玩家的说明在 [share](../share/公司增强游玩流程.txt)。
 
-当前发布：[1.1.0 接口版](releases/1.1.0-internal-maintenance.md)，源码提交 `2500a6e`。源码定位和发布操作从[维护指南](maintenance/README.md)进入。
+当前发布及源码提交以[版本目录](releases/README.md)为准。源码定位和发布操作从[维护指南](maintenance/README.md)进入。
 
 ## 规则与流程
 

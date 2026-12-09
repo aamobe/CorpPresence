@@ -213,6 +213,7 @@ internal static partial class Hooks
             Guard("清理旧药品的纯度特征", ItemTags.RemoveRestoredMedicinePurity);
             Guard("修复旧物品占格", Goods.RestoreLegacyFootprints);
             Guard("读档后定制刀分类", Forge.AfterStoreLoaded);
+            Guard("工业线移除", IndustrialRetirement.CleanupLoaded);
         });
         Guard("读档后公司物品修复", LoadedItemRepair.Tick);
     }

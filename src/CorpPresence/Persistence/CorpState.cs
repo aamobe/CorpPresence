@@ -13,16 +13,16 @@ internal sealed class CorpState
 	internal bool IsBoundTo(PlayerStore store) => _binding != null && _binding.Matches(store);
 
 	// The native loader reconstructs machine inventories by index. Choose their layout once per run.
-	internal static Func<bool> PreviewForNewRun { private get; set; }
+
 	public bool? IndustrialEarlyAccess { get; set; }
 	private static WeakReference<PlayerStore> _newRunOwner;
-	private static bool _newRunPreview;
+
 
 	internal static void BeginNewRun()
 	{
 		var store = SaveSlot.CurrentStore;
 		_newRunOwner = store == null ? null : new WeakReference<PlayerStore>(store);
-		_newRunPreview = PreviewForNewRun?.Invoke() == true;
+
 	}
 
 	internal static void EndNewRun() => _newRunOwner = null;
@@ -31,7 +31,8 @@ internal sealed class CorpState
 
 	public string RunId { get; set; }
 
-	public WorkshopState Workshop { get; set; } = new();
+	[Newtonsoft.Json.JsonIgnore]
+	public bool LegacyIndustrialLayout => IndustrialEarlyAccess == true;
 
 	public int MangoGiftStatus { get; set; }
 
@@ -87,7 +88,7 @@ internal sealed class CorpState
 		Current = Load(instance) ?? new CorpState
 		{
 			RunId = instance.runID,
-			IndustrialEarlyAccess = IsNewRun(instance) && _newRunPreview
+			IndustrialEarlyAccess = false
 		};
 		Current._binding = new SaveBinding(instance, Key);
 		return Current;
@@ -106,11 +107,11 @@ internal sealed class CorpState
 			if (corpState == null) throw new InvalidOperationException("公司状态 JSON 为空对象");
 			if (corpState.RunId == store.runID)
 			{
+				IndustrialRetirement.CleanState(corpState);
 				SaveStructure.Validate(corpState);
 				// Earlier mainline saves had no workshop record. Development saves used the kit to identify the route.
 				if (!corpState.IndustrialEarlyAccess.HasValue)
-					corpState.IndustrialEarlyAccess = Newtonsoft.Json.Linq.JObject.Parse(text)[nameof(Workshop)] != null
-						&& (corpState.Workshop.CenKit == null || corpState.Workshop.CenKit == WorkshopState.FoundryKit);
+					corpState.IndustrialEarlyAccess = IndustrialRetirement.LegacyLayout(text);
 			}
 			SaveSlot.AcceptRead(Key);
 			return (corpState?.RunId == store.runID) ? corpState : null;

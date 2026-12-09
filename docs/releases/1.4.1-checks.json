@@ -1,0 +1,334 @@
+{
+  "version": "1.4.1",
+  "checkedOn": "2026-12-09",
+  "maintenanceGateCount": 54,
+  "portable": "passed",
+  "independentReview": "No confirmed blockers in retirement, forge, automation, gifts and release identity exception.",
+  "gameplay": "Not run; user-manual verification pending.",
+  "checks": [
+    {
+      "name": "repository",
+      "layer": "static",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "release-build",
+      "layer": "compile",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "maintenance-build",
+      "layer": "compile",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "ItemDefinitionChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "ItemDefinitionChecks",
+      "layer": "compiled-content",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "AutomationChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "AutomationChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "IndustrialRetirementChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "IndustrialRetirementChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "SolanaGiftChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "SolanaGiftChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "ItemAuthoringChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "ItemAuthoringChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "ItemTagChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "ItemTagChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "MaintenanceChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "MaintenanceChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "ExtensionChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "ExtensionChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "HostChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "HostChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "SpacerModValuesChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "SpacerModValuesChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "PaymentChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "PaymentChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "OrderChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "OrderChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "RuntimeLifetimeChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "RuntimeLifetimeChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "SaveStateChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "SaveStateChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "MangoGiftChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "MangoGiftChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "WasteBatteryChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "WasteBatteryChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "UfoBackpackChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "UfoBackpackChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "FufuDollChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "FufuDollChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "FufuPatchChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "FufuPatchChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "ItemChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "ItemChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "LoadLifecycleChecks-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "LoadLifecycleChecks",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "build-boundary-build",
+      "layer": "compile-test",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "build-boundary",
+      "layer": "metadata",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "build-identity",
+      "layer": "metadata",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "conflict-WaterTrace",
+      "layer": "compile-negative",
+      "exitCode": 1,
+      "expectedExit": 1
+    },
+    {
+      "name": "conflict-LocalTestFunds",
+      "layer": "compile-negative",
+      "exitCode": 1,
+      "expectedExit": 1
+    },
+    {
+      "name": "restoration",
+      "layer": "substitute",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "localization",
+      "layer": "substitute-and-native-parser",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "permissions",
+      "layer": "native-scanner",
+      "exitCode": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "maintenance-permissions",
+      "layer": "native-scanner",
+      "exitCode": 0,
+      "expectedExit": 0
+    }
+  ]
+}

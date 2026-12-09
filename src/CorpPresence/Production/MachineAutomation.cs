@@ -20,8 +20,8 @@ internal static class MachineAutomation
     internal static Goods.Def Definition() => new()
     {
         Name = "自动化改装器", NameEn = "Automation Retrofit",
-        Desc = "拖到手动生产机器上安装，每台消耗一个。安装后按加工按钮选择档位，每晚按该档加工一次。",
-        DescEn = "Use on a manual production machine. Consumes one kit per machine. Its production buttons then select a mode to run once overnight.",
+        Desc = "拖到手动生产机器上安装，每台消耗一个。安装后保留按钮加工，最后选择的档位每晚自动加工一次，也可用涡轮加速。",
+        DescEn = "Use on a manual production machine. Consumes one kit per machine. Buttons still process immediately and select the mode for overnight production and turbo boosting.",
         Company = "jackson_private", Value = Price, Art = CargoWarehouse.ControllerKey,
         Fallback = "portable_water_purifier", W = 1, H = 2, Shape = "#|#", Types = new[] { "TOOL" }, Shell = Tool
     };
@@ -84,12 +84,21 @@ internal static class MachineAutomation
             op.Run();
             return;
         }
+        var session = StoreSession.Capture();
+        bool selected = false;
         WorkshopCycle.Run(machine, () =>
         {
+            selected = true;
             machine.ModifyTag(Mode, tag => tag.Enable().SetString(mode));
             Goods.Relabel(machine, Goods.IdOf(machine));
             StoreUIManager.Instance?.Notify(Status(machine).Trim());
         });
+        if (selected && session.IsCurrent && ShopInventory.Contains(machine))
+        {
+            op.Prepare?.Invoke();
+            ProductionStaging.Fill(machine);
+            if (session.IsCurrent && ShopInventory.Contains(machine)) op.Run();
+        }
     }
 
     private static Operation Selected(GameItem machine, Dictionary<string, Operation> choices)
@@ -103,10 +112,32 @@ internal static class MachineAutomation
     {
         if (!machine.IsTag(Installed) || !Operations.TryGetValue(machine, out var choices)) return "";
         var op = Selected(machine, choices);
-        return "\n" + (op == null ? L.K("production.automation.choose", "已改装 · 按加工按钮选择夜班档位", "Automated · select a production mode")
-            : L.K("production.automation.once", "夜班一次 · ", "Once overnight · ") + op.Label());
+        return "\n" + (op == null ? L.K("production.automation.choose", "已切换为过夜工作 · 按按钮加工并选择档位", "Overnight enabled · press a button to process and select a mode")
+            : L.K("production.automation.once", "已切换为过夜工作 · ", "Overnight enabled · ") + op.Label());
     }
 
+    private static bool CanBoost(GameItem machine) => machine != null
+        && machine.identifier?.StartsWith("corp_presence_", StringComparison.Ordinal) == true
+        && IsInstalled(machine) && Operations.TryGetValue(machine, out var choices)
+        && Selected(machine, choices) != null;
+
+    internal static void AfterBoostEligible(GameItem gameItem, ref bool __result)
+    {
+        if (CanBoost(gameItem)) __result = true;
+    }
+
+    internal static void AfterBoost(GameItem machine)
+    {
+        if (!CanBoost(machine) || StoreSession.CompanyProgressPaused || !ShopInventory.Contains(machine)
+            || !SaveSlot.CanWrite("CorpPresence") || !StoreSession.Capture().IsCurrent) return;
+        var session = StoreSession.Capture();
+        HookGuard.Run("自动化涡轮加工", () => {
+            var op = Selected(machine, Operations.GetOrCreateValue(machine));
+            op.Prepare?.Invoke();
+            ProductionStaging.Fill(machine);
+            if (session.IsCurrent && ShopInventory.Contains(machine)) op.Run();
+        });
+    }
     internal static void RunNight(int day, Func<bool> current)
     {
         foreach (var machine in SaveSlot.CurrentStore.FindAllItem())

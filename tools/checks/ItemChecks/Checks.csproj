@@ -4,6 +4,7 @@
     <Compile Include="../../../src/CorpPresence/Items/ItemRegistry.cs" />
     <Compile Include="../../../src/CorpPresence/Runtime/RuntimeLifetime.cs" />
     <Compile Include="../../../src/CorpPresence/Maintenance/MaintenanceSnapshot.cs" />
+    <None Update="RetiredIds.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="IdentityBaseline.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

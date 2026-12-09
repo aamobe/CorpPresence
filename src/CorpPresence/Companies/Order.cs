@@ -4,7 +4,6 @@ namespace CorpPresence;
 
 internal sealed class Order
 {
-	internal const string SpentContacts = "@rosen_spent_contact";
 
 	public int Day { get; set; }
 

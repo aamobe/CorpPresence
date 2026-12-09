@@ -99,13 +99,6 @@ internal static partial class Engine
     {
         if (gifts.Length == 0) return true;
         if (!visit.IsCurrent) return false;
-        if (c is CartelShizuka shizuka)
-        {
-            if (gifts.Length != 1) return false;
-            if (shizuka.DeliverGift(gifts[0])) return true;
-            StoreUIManager.Instance?.Notify(L.T("请腾出柜台空间领取黑羽静带来的物品。", "Clear space on the counter for the gift from Shizuka."));
-            return false;
-        }
         Company company = Companies.ByCharacter(c.Id);
         CompanyState state = company == null ? null : Companies.StateOf(company);
         if (state?.Orders == null) return false;

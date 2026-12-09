@@ -184,13 +184,7 @@ internal static partial class CompanyWindow
 		{
 			Ui.ClearHoverCache();
 			ResetStoryGuide();
-			ResetWorkshopSales();
-			ResetOverhaul();
-			ResetMeridianCommission();
-			CenStock.Clear();
-			_workshopSession = c is WorkshopContact ? StoreSession.Capture() : default;
 			_company = c;
-			if (c is CenContact) OpenCen();
 			Theme theme;
 			if (c is SolanaCo || c is EnvoyCo)
 			{
@@ -204,7 +198,7 @@ internal static partial class CompanyWindow
 			{
 				theme = Theme.Rebel();
 			}
-			else if (c is SpacerCo or JacksonContact or WorkshopContact)
+			else if (c is SpacerCo or JacksonContact)
 			{
 				theme = Theme.Spacer();
 			}
@@ -218,7 +212,6 @@ internal static partial class CompanyWindow
 			}
 			_theme = theme;
 			_module = 0;
-			if (c is MeridianCo && MeridianIndustrial.Referred(CorpState.Current)) RefreshFeederSpecStock();
 			Orders.Reset();
 			Swap.Reset(); Refurbishment.Reset(); Brands.Reset(); Catalog.Reset();
 			Brand.ScanOwned();
@@ -236,10 +229,6 @@ internal static partial class CompanyWindow
 			else if (c is JacksonContact)
 			{
 				size = new Vector2(700f, 473f);
-			}
-			else if (c is WorkshopContact)
-			{
-				size = new Vector2(872f, 640f);
 			}
 			else if (c is SpacerCo || c is RebelCo)
 			{
@@ -273,11 +262,6 @@ internal static partial class CompanyWindow
 		PanelPlaytest.ClearControls();
 #endif
 		ResetStoryGuide();
-		ResetWorkshopSales();
-		ResetOverhaul();
-		ResetMeridianCommission();
-		CenStock.Clear();
-		_workshopSession = default;
 		Visible = false;
 		Orders.Reset();
 		Swap.Reset(); Refurbishment.Reset(); Brands.Reset(); Catalog.Reset();
@@ -353,9 +337,8 @@ internal static partial class CompanyWindow
 		}
 		Vector2 local = Pointer.Local;
 		bool headerAction = new Rect(_rect.width - 34f, 8f, 26f, 22f).Contains(local)
-			|| _company is not JacksonContact && _guideStage == 0 && StoryGuideButton.Contains(local)
-			|| _company is CenContact && _guideStage == 0 && ShowCenFeederButton && CenFeederButton.Contains(local);
-		float headerHeight = _company is WorkshopContact ? 44f : DragBar;
+			|| _company is not JacksonContact && _guideStage == 0 && StoryGuideButton.Contains(local);
+		float headerHeight = DragBar;
 		if (local.y >= headerHeight || headerAction)
 		{
 			return false;
@@ -403,14 +386,6 @@ internal static partial class CompanyWindow
 			else if (_company is JacksonContact)
 			{
 				DrawJackson();
-			}
-			else if (_company is CenContact)
-			{
-				DrawCen();
-			}
-			else if (_company is ShizukaContact)
-			{
-				DrawShizuka();
 			}
 			else if (_company is EnvoyCo)
 			{

@@ -14,17 +14,14 @@ internal static class ProductionStaging
 
     internal static void Attach(GameItem machine, string key)
     {
-        if (key is not ("forge_furnace" or "forge_anvil" or "isomer_reactor" or "crafting_station"
-            or "mineral_growth_station" or "sintering_station" or "powder_sieve" or "industrial_pump"
-            or "phase_recovery_station" or "rat_wheel_generator" or "core_calibration_bench" or "mineral_crusher" or "cen_feeder" or "powder_classifier"
+        if (key is not ("forge_furnace" or "forge_anvil" or "isomer_reactor" or "rat_wheel_generator"
             or "perfume_oil_extractor" or "seafood_sealer")) return;
         if (Machines.TryGetValue(machine, out _) || machine.contentWindow?.childElement is not MachineryPanelRow row) return;
         var docks = new List<Dock>();
         foreach (var panel in row.Panels)
         {
             if (panel.role is not ("input" or "water" or "liquid" or "tank" or "secondary" or "solid" or "part"
-                or "silica" or "service_kit" or "rat_charge_1" or "rat_charge_2" or "alloy" or "extra" or "receiver" or "plastic" or "foundry_oil" or "foundry_assembly_mate"
-                or "foundry_layup_strip" or "foundry_terminal_core" or "foundry_terminal_drive")) continue;
+                or "silica" or "service_kit" or "rat_charge_1" or "rat_charge_2" or "alloy" or "extra" or "receiver" or "plastic")) continue;
             var storage = new List<GraphNodeStorage>();
             panel.CollectStorage(storage);
             foreach (var slot in storage.OfType<GameSlotInventory>()) docks.Add(new Dock(panel, slot));
@@ -59,7 +56,6 @@ internal static class ProductionStaging
         if (role != "receiver")
             return item.GetTagReadonly("power_source_item_max_energy").GetInt() > 0 &&
                 item.GetTagReadonly("power_source_item_energy").GetInt() >= item.GetTagReadonly("power_source_item_max_energy").GetInt();
-        if (PowderBox.IsOwnedBox(item)) return PowderBox.Read(item, stackalloc int[PowderBox.ComponentCount]) >= PowderColor.Capacity;
         return item.IsTag("LIQUID_CONTAINER_TAG") && WaterHelper.GetFreeCapacity(item) == 0;
     }
 

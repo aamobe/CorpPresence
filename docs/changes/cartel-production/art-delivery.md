@@ -1,6 +1,6 @@
 # 卡尔特产线美术交付
 
-对应本目录[提案](proposal.md)的「黑帮科技」版本。十件素材均有独立原生 RGBA PNG。可编辑母版 [Draw-Sprites.ps1](../../../src/CorpPresence/assets/cartel-production/Draw-Sprites.ps1) 按行编辑小物件，并按功能部件编辑两台机器，直接在目标网格输出。各 PNG 与母版同目录。
+对应本目录[提案](proposal.md)的「黑帮科技」版本。十件素材均有独立原生 RGBA PNG。可编辑母版 Draw-Sprites.ps1（已撤回，历史路径 `../../../src/CorpPresence/assets/cartel-production/Draw-Sprites.ps1`） 按行编辑小物件，并按功能部件编辑两台机器，直接在目标网格输出。各 PNG 与母版同目录。
 
 **后续用途更新。** 手泵回酒器精灵拟复用作酒精制备站的灰盒外观。现行输入和出料界面见[制作流程](production-flow.md)。下文保留当时的美术交付记录。
 

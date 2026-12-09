@@ -31,7 +31,7 @@ internal static class Crates
 
 	public static string GoodsKey(Company c)
 	{
-		if (c is not (RebelCo or WorkshopContact))
+		if (c is not RebelCo)
 		{
 			return "crate_" + c.Id;
 		}

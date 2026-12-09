@@ -16,7 +16,6 @@ internal sealed class GuideProgress
 
 internal static partial class StoryGuide
 {
-    private static string FoundryProgressHint() => L.K("ui.storyGuide.cenPreview", "打开下层互助的工坊页领取开工料，试配棒料并提交样轴。样轴合格后可借给料机试车，完成两批并归还后去对子午线规格单。", "Open the mutual aid workshop, claim supplies, blend a rod and submit a sample shaft. Once it qualifies, borrow the feeder, complete two batches and return it for the Meridian specification.");
     private static string CompleteLabel => L.K("ui.storyGuide.complete", "全部已完成", "All stages complete");
 
     internal static GuideProgress Progress(Company company)
@@ -38,9 +37,7 @@ internal static partial class StoryGuide
         if (character == null) return view;
         root.Characters.TryGetValue(character.Id, out var state);
         state ??= (character.Id == "seline" ? root.Seline : null) ?? new CharacterState();
-        if (character is LowerMachinist && FoundryPreview.Enabled && chapter == 2)
-            FoundryHandover(view, root.Workshop);
-        else if (chapter > 0 && chapter <= character.Chapters)
+        if (chapter > 0 && chapter <= character.Chapters)
             VisitConditions(view, character, state, store.GetCash(), root);
         else if (character.Chapters > 0)
         {
@@ -78,10 +75,7 @@ internal static partial class StoryGuide
             view.Check(rep >= threshold, L.F("ui.storyGuide.repNow", "{0}声望：当前 {1}，需要 {2}。", "{0} reputation: {1} now, {2} required.", Faction(character), rep, threshold));
         }
         string extra = Extra(character.Id, chapter);
-        if (chapter == 2 && character is CartelShizuka) view.Check(CartelShizuka.MineralizerUnlocked(root), extra);
-        else if (chapter == 2 && character is LowerMachinist) view.Check(LowerMachinist.HasPowder(), extra);
-        else
-        {
+                {
             if (character.IsBuyChapter(chapter))
             {
                 int held = character.BuyGoodsHeld();
@@ -108,27 +102,5 @@ internal static partial class StoryGuide
         view.Note(L.K("ui.storyGuide.bookingTime", "关店时检查条件，满足后安排来访；每日人数上限可能让来访顺延。", "Visits are checked at closing. The daily visitor limit may delay a booking."));
     }
 
-    private static void FoundryHandover(GuideProgress view, WorkshopState workshop)
-    {
-        view.Title = L.K("ui.storyGuide.workTitle", "下层互助 · 工坊交接", "Mutual Aid · Workshop handover");
-        var trial = workshop?.FeederTrial;
-        // Show the next handover first. Future steps remain in the full chapter guide.
-        if (workshop?.FoundryStarterDelivered != true) view.Check(false, L.K("ui.storyGuide.starter", "下层互助：到工坊页领取免费开工筐。", "Mutual Aid: collect your free starter basket on the workshop page."));
-        else if (!LowerFoundry.MiddleUnlocked(workshop)) view.Check(false, L.K("ui.storyGuide.shaft", "下层互助：用来料试配棒料，制作并提交合格的给料轴样件。", "Mutual Aid: blend a rod from the supplies and submit a qualifying sample feed shaft."));
-        else if (trial?.Passed != true) view.Check(false, L.F("ui.storyGuide.feed", "给料机试车：合格批次 {0} / {1}。在阿岑的试车页领机和工具，再装料过夜。", "Feeder trial: {0} of {1} batches passed. Collect the feeder and tools from Cen, load material and run it overnight.", trial?.Batches ?? 0, FeederTrialState.RequiredBatches));
-        else if (!trial.Returned) view.Check(false, L.K("ui.storyGuide.returnFeeder", "试车已通过。在阿岑的试车页归还借用的给料机。", "Trial passed. Return the loaned feeder on Cen’s trial page."));
-        else if (!trial.Handbook) view.Check(false, L.K("ui.storyGuide.meridianSpec", "借机已归还。致电子午线，查看并交付检修规格单。", "Feeder returned. Call Meridian to review and deliver the service specification."));
-        else
-        {
-            view.Check(true, L.K("ui.storyGuide.handbookDone", "阿岑的工坊交接已完成，已取得检修图册。", "Workshop handover complete. Service handbook obtained."));
-            if (workshop.PhaseSite is { Route: PhaseRoute.Crew or PhaseRoute.Parts, CargoId: > 0 } ||
-                workshop.JointWaterWork is { InFlight: false, Paid: JointWaterWorkState.Total })
-            {
-                Finish(view);
-                return;
-            }
-            view.Title = L.K("ui.storyGuide.waterTitle", "子午线 · 水站工程", "Meridian · Water station engineering");
-            view.Note(L.K("ui.storyGuide.meridianWater", "检修图册已取得。致电子午线，在水站工程页查看当前工单。", "Service handbook obtained. Call Meridian and open water station engineering for the current work order."));
-        }
-    }
+
 }

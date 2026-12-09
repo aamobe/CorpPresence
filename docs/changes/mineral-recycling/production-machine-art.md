@@ -1,6 +1,6 @@
 # 生产设备美术交付
 
-矿物设备对应[矿物回收与培养线](proposal.md)，酒精制备站对应[卡尔特生产流程](../cartel-production/production-flow.md#副线酒精制备站)。四张都是设备主体。共享[可编辑母版](../../../src/CorpPresence/assets/mineral-recycling/Draw-ProductionMachines.ps1)按设备和功能部件直接绘制到原生网格。
+矿物设备对应[矿物回收与培养线](proposal.md)，酒精制备站对应[卡尔特生产流程](../cartel-production/production-flow.md#副线酒精制备站)。四张都是设备主体。共享可编辑母版（已撤回，历史路径 `../../../src/CorpPresence/assets/mineral-recycling/Draw-ProductionMachines.ps1`）按设备和功能部件直接绘制到原生网格。
 
 | 设备 | 原版结构参考 | 原生图上的部件关系 |
 | --- | --- | --- |
@@ -22,7 +22,7 @@
 | mineral-growth-station | 48×64 | (3,3)–(44,59) | 13 | 816/2256 | 111/111/111/111 |
 | alcohol-preparation-station | 48×48 | (4,5)–(43,44) | 14 | 782/1522 | 111/111/111 |
 
-[破碎机、筛分机、矿化机 PNG](../../../src/CorpPresence/assets/mineral-recycling/) · [酒精制备站 PNG](../../../src/CorpPresence/assets/cartel-production/alcohol-preparation-station.png)
+破碎机、筛分机、矿化机 PNG（已撤回，历史路径 `../../../src/CorpPresence/assets/mineral-recycling/`） · 酒精制备站 PNG（已撤回，历史路径 `../../../src/CorpPresence/assets/cartel-production/alcohol-preparation-station.png`）
 
 四图直接查看了原生尺寸，已核对部件的连通、遮挡、连续平面及高光位置。静态检查确认透明区 RGB 为零，全部为二值 Alpha，四图重绘的 SHA-256 逐张一致。旧回酒器 PNG 的 SHA-256 在修改前后相同。100 PPU、中心 Sprite pivot 和 Point 过滤作为接入参考，实际项目中的资源路径、占格和拖拽表现留待接入核对。
 
@@ -46,7 +46,7 @@
 
 ## 综合烧结工作站
 
-[主体 PNG](../../../src/CorpPresence/assets/mineral-recycling/sintering-station.png)和[运行 PNG](../../../src/CorpPresence/assets/mineral-recycling/sintering-station-running.png)由[可编辑母版](../../../src/CorpPresence/assets/mineral-recycling/Draw-SinteringStation.ps1)在同一 48×48 画布绘制。中央封闭加热腔取原版炉子结构，灰色支架和冷色卡位延续破碎机、筛分机的色阶。顶部三卡位共用进料轨，下方托口与中央压腔对齐。金属锭和普通电子元件配方共用此图。
+主体 PNG（已撤回，历史路径 `../../../src/CorpPresence/assets/mineral-recycling/sintering-station.png`）和运行 PNG（已撤回，历史路径 `../../../src/CorpPresence/assets/mineral-recycling/sintering-station-running.png`）由可编辑母版（已撤回，历史路径 `../../../src/CorpPresence/assets/mineral-recycling/Draw-SinteringStation.ps1`）在同一 48×48 画布绘制。中央封闭加热腔取原版炉子结构，灰色支架和冷色卡位延续破碎机、筛分机的色阶。顶部三卡位共用进料轨，下方托口与中央压腔对齐。金属锭和普通电子元件配方共用此图。
 
 两帧均为 48×48，原版 MOD 格中心掩码为 `111/111/111`。每帧有 696 个透明像素和 1608 个不透明像素，主体和运行帧分别使用 9 色和 10 色。运行时仅观察窗内 (18,24)–(29,25) 的 24 个像素变为暖色。坐标从左上起算，范围含端点。区外 RGBA 差异为零，全图 Alpha 差异为零。重新生成后，两张 PNG 的 SHA-256 分别与交付文件一致。两帧共用接入锚点与中心 Sprite pivot (0.5, 0.5)，实际 pivot 和 3×3 格拖拽留待接入验证。仅交付美术。
 

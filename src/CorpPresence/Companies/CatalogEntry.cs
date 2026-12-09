@@ -31,7 +31,6 @@ internal sealed class CatalogEntry
 	public int? FixedBaseValue;
 	public int? FixedListValue;
 	public bool IgnoreOrderRate;
-	public bool NoQuantityQuota;
 
 	private GameItem _sample;
 	private (string, int)[] _samplePermits;
@@ -310,7 +309,6 @@ internal sealed class CatalogEntry
 
 	public int Limit()
 	{
-		if (NoQuantityQuota) return 0;
 		if (WeeklyLimit > 0)
 		{
 			return WeeklyLimit;

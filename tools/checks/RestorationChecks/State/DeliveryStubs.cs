@@ -1,16 +1,4 @@
 namespace CorpPresence {
-class WorkshopContact : Company {}
-class CenContact : WorkshopContact {}
-class ShizukaContact : WorkshopContact {}
-static class CartelShizuka { internal static bool Introduced(CorpState state) => state?.ShizukaChapter >= 1; internal static bool BlueprintDelivered(CorpState state) => state?.ShizukaChapter >= 2; }
-static class PowderClassifier { internal const string Key = "powder_classifier"; }
-static class ClassifierGoods { internal const string Sleeve = "crystal_sleeve"; }
-static class CartelReactor { internal const string Key = "cartel_reactor", Resin = "blue_shell_resin"; }
-static class AlcoholPreparationStation { internal const string Key = "alcohol_preparation_station"; }
-static class MineralGrowthBatch { internal const string LightSaltBlueprint = "light_salt_blueprint"; }
-static class LowerMachinist { public static bool StarterUnlocked(CorpState state) => state != null; }
-static class WorkshopMaterials { public const string Electronics = "salvage_electronics", Lining = "spent_lining"; }
-static class PowderBox { public const string Key = "powder_box"; }
 static class GeneralHelper {public static void SetItemOwned(GameItem item){}}
 class Visitor {public int Day;public string Kind;}
 static class Companies {public static List<Company> All=new();public static Company ByCharacter(string id)=>All.SingleOrDefault(c=>c.CharacterId==id);public static CompanyState StateOf(Company company)=>CorpState.Current.Companies[company.Id];}
@@ -60,3 +48,6 @@ namespace CorpPresence.UI
         internal static void Refresh() => Refreshes++;
     }
 }
+
+// Node migration is covered by IndustrialRetirementChecks against the compiled mod.
+namespace CorpPresence { static class IndustrialRetirement { internal static void MigrateNodes(List<SaveItemNode> nodes, bool preview) {} } }

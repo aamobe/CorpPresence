@@ -18,6 +18,7 @@ internal static partial class Hooks
 		if (!SavePreparation.TryEnter()) return true;
 		try
 		{
+			Guard("工业线移除", IndustrialRetirement.CleanupLoaded);
 			Guard("写入存档", CorpState.Save);
 			Ext.BeforeSave.Publish();
 			Guard("卸载前清理", Cleanup.BeforeSave);

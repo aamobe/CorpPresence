@@ -44,16 +44,16 @@ try {
  $regularRoot=Join-Path $runRoot 'regular'
  $maintenanceRoot=Join-Path $runRoot 'maintenance'
  $project=Join-Path $repo 'src/CorpPresence.csproj'
- Invoke-Check 'release-build' 'compile' $sdk @('build',$project,'-c','Release','--artifacts-path',$regularRoot,"-p:GameManaged=$managed",'-p:Maintenance=false','-warnaserror')
- Invoke-Check 'maintenance-build' 'compile' $sdk @('build',$project,'-c','Release','--artifacts-path',$maintenanceRoot,"-p:GameManaged=$managed",'-p:Maintenance=true','-warnaserror')
+ Invoke-Check 'release-build' 'compile' $sdk @('build',$project,'-c','Release','--artifacts-path',$regularRoot,"-p:GameManaged=$managed",'-p:Maintenance=false','-warnaserror','-p:UseSharedCompilation=false')
+ Invoke-Check 'maintenance-build' 'compile' $sdk @('build',$project,'-c','Release','--artifacts-path',$maintenanceRoot,"-p:GameManaged=$managed",'-p:Maintenance=true','-warnaserror','-p:UseSharedCompilation=false')
  $regular=Join-Path $regularRoot 'bin/CorpPresence/release/CorpPresence.dll'
  $maintenance=Join-Path $maintenanceRoot 'bin/CorpPresence/release/CorpPresence.dll'
  $definitionsRoot=Join-Path $runRoot 'ItemDefinitionChecks'
  Invoke-Check 'ItemDefinitionChecks-build' 'compile-test' $sdk @('build',(Join-Path $PSScriptRoot 'checks/ItemDefinitionChecks/Checks.csproj'),'--artifacts-path',$definitionsRoot)
  Invoke-Check 'ItemDefinitionChecks' 'compiled-content' $sdk @((Join-Path $definitionsRoot 'bin/Checks/debug/Checks.dll'),$regular,$managed)
- foreach($name in @('OverhaulPlanChecks', 'CartelReactorChecks', 'WorkshopSaleChecks', 'CenVisitChecks','PowderColorChecks','ItemAuthoringChecks','ItemTagChecks','MaintenanceChecks','ExtensionChecks','HostChecks','SpacerModValuesChecks','PaymentChecks','OrderChecks','RuntimeLifetimeChecks','SaveStateChecks','MangoGiftChecks','WasteBatteryChecks', 'UfoBackpackChecks', 'FufuDollChecks','FufuPatchChecks','ItemChecks','LoadLifecycleChecks')){
+ foreach($name in @('AutomationChecks','IndustrialRetirementChecks','SolanaGiftChecks','ItemAuthoringChecks','ItemTagChecks','MaintenanceChecks','ExtensionChecks','HostChecks','SpacerModValuesChecks','PaymentChecks','OrderChecks','RuntimeLifetimeChecks','SaveStateChecks','MangoGiftChecks','WasteBatteryChecks', 'UfoBackpackChecks', 'FufuDollChecks','FufuPatchChecks','ItemChecks','LoadLifecycleChecks')){
   $checkRoot=Join-Path $runRoot $name
-  Invoke-Check "$name-build" 'compile-test' $sdk @('build',(Join-Path $PSScriptRoot "checks/$name/Checks.csproj"),'--artifacts-path',$checkRoot,"-p:GameManaged=$managed")
+  Invoke-Check "$name-build" 'compile-test' $sdk @('build',(Join-Path $PSScriptRoot "checks/$name/Checks.csproj"),'--artifacts-path',$checkRoot,"-p:GameManaged=$managed","-p:CompiledAssembly=$regular",'-p:UseSharedCompilation=false')
   $checkArgs=@((Join-Path $checkRoot 'bin/Checks/debug/Checks.dll'))
   if($name -eq 'ItemChecks'){$checkArgs+= $regular}
   if($name -eq 'FufuPatchChecks'){$checkArgs+= $managed}

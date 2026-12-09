@@ -54,6 +54,8 @@ internal sealed class CompanyState
 
 	public int GiftWeek { get; set; } = -1;
 
+	public bool AutoGift { get; set; }
+
 	public int StaminaLastDay { get; set; } = -1;
 
 	public int SwapLastDay { get; set; } = -1;

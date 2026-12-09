@@ -64,15 +64,6 @@
   },
   {
     "File": "src/CorpPresence/Characters/Doreen.cs",
-    "Key": "characters.doreen.chapter.glancesWaterJug",
-    "Method": "L.T",
-    "English": "glances at your water jug",
-    "Chinese": "看了看你的水桶",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Doreen.cs",
     "Key": "characters.doreen.chapter.usingHydraTechPurifierISee",
     "Method": "L.T",
     "English": "Using a HydraTech purifier, I see. Don't throw it away when it wears out—I'll buy it back.",
@@ -82,28 +73,10 @@
   },
   {
     "File": "src/CorpPresence/Characters/Doreen.cs",
-    "Key": "characters.doreen.chapter.pressesBusinessCardOntoCounter",
-    "Method": "L.T",
-    "English": "presses a business card onto the counter",
-    "Chinese": "把名片压在柜台上",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Doreen.cs",
     "Key": "characters.doreen.chapter.weReBuyingHydraTechPurifiers",
     "Method": "L.T",
     "English": "We're buying HydraTech purifiers in bulk. New or used.",
     "Chinese": "我们在大批量收海德拉净水器，新旧都要。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Doreen.cs",
-    "Key": "characters.doreen.chapter.pauses",
-    "Method": "L.T",
-    "English": "pauses",
-    "Chinese": "顿了顿",
     "Formatted": false,
     "Nested": false
   },
@@ -136,28 +109,10 @@
   },
   {
     "File": "src/CorpPresence/Characters/Doreen.cs",
-    "Key": "characters.doreen.chapter.setsDownPurifier",
-    "Method": "L.T",
-    "English": "sets down a purifier",
-    "Chinese": "放下一台净水器",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Doreen.cs",
     "Key": "characters.doreen.chapter.heardStartedSellingWater",
     "Method": "L.T",
     "English": "Heard you started selling water?",
     "Chinese": "听说你开始卖水了？",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Doreen.cs",
-    "Key": "characters.doreen.chapter.patsPurifier",
-    "Method": "L.T",
-    "English": "pats the purifier",
-    "Chinese": "拍拍净水器",
     "Formatted": false,
     "Nested": false
   },
@@ -199,15 +154,6 @@
   },
   {
     "File": "src/CorpPresence/Characters/Doreen.cs",
-    "Key": "characters.doreen.chapter.quietly",
-    "Method": "L.T",
-    "English": "quietly",
-    "Chinese": "小声",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Doreen.cs",
     "Key": "characters.doreen.chapter.howMuchWaterThereDoesn",
     "Method": "L.T",
     "English": "How much water there is doesn't really matter. What matters is who controls the purification process.",
@@ -221,15 +167,6 @@
     "Method": "L.T",
     "English": "Davre is expanding production.",
     "Chinese": "达夫雷正在扩产。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Doreen.cs",
-    "Key": "characters.doreen.canningDeal.lowersHerVoice",
-    "Method": "L.T",
-    "English": "lowers her voice",
-    "Chinese": "压低声音",
     "Formatted": false,
     "Nested": false
   },
@@ -352,28 +289,10 @@
   },
   {
     "File": "src/CorpPresence/Characters/Doreen.cs",
-    "Key": "characters.doreen.daily.glancesWaterTank",
-    "Method": "L.T",
-    "English": "glances at the water tank",
-    "Chinese": "瞧了一眼水箱",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Doreen.cs",
     "Key": "characters.doreen.daily.needPurificationService",
     "Method": "L.T",
     "English": "Need purification service?",
     "Chinese": "需要净水服务吗？",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Doreen.cs",
-    "Key": "characters.doreen.daily.checksList",
-    "Method": "L.T",
-    "English": "checks the list",
-    "Chinese": "看了看清单",
     "Formatted": false,
     "Nested": false
   },
@@ -460,15 +379,6 @@
   },
   {
     "File": "src/CorpPresence/Characters/Isa.cs",
-    "Key": "characters.isa.chapter.setsDownBusinessCard",
-    "Method": "L.T",
-    "English": "sets down a business card",
-    "Chinese": "放下名片",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Isa.cs",
     "Key": "characters.isa.chapter.isaLangdonMarketComplianceOfficer",
     "Method": "L.T",
     "English": "Isa Langdon, Market Compliance Officer, Carmicheal Pharmaceutical.",
@@ -505,28 +415,10 @@
   },
   {
     "File": "src/CorpPresence/Characters/Isa.cs",
-    "Key": "characters.isa.chapter.handsOverManual",
-    "Method": "L.T",
-    "English": "hands over a manual",
-    "Chinese": "递过一本手册",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Isa.cs",
     "Key": "characters.isa.chapter.iHopeCanHelpUs",
     "Method": "L.T",
     "English": "I hope you can help us take some of these copies off the market.",
     "Chinese": "希望你能帮我们回收一些仿制品。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Isa.cs",
-    "Key": "characters.isa.chapter.closesFolder",
-    "Method": "L.T",
-    "English": "closes the folder",
-    "Chinese": "合上文件夹",
     "Formatted": false,
     "Nested": false
   },
@@ -541,28 +433,10 @@
   },
   {
     "File": "src/CorpPresence/Characters/Isa.cs",
-    "Key": "characters.isa.chapter.officialTone",
-    "Method": "L.T",
-    "English": "in an official tone",
-    "Chinese": "官方腔调",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Isa.cs",
     "Key": "characters.isa.chapter.alsoVeBeenAuthorizedResell",
     "Method": "L.T",
     "English": "Also, you've been authorized to resell. Here's this period's allocation.",
     "Chinese": "还有，你获得了外售权限。这是本期的。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Isa.cs",
-    "Key": "characters.isa.chapter.pausesLowersHerVoice",
-    "Method": "L.T",
-    "English": "pauses, lowers her voice",
-    "Chinese": "停顿，压低声音",
     "Formatted": false,
     "Nested": false
   },
@@ -577,28 +451,10 @@
   },
   {
     "File": "src/CorpPresence/Characters/Isa.cs",
-    "Key": "characters.isa.chapter.signsList",
-    "Method": "L.T",
-    "English": "signs the list",
-    "Chinese": "在单子上签字",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Isa.cs",
     "Key": "characters.isa.chapter.delivered",
     "Method": "L.T",
     "English": "Delivered.",
     "Chinese": "已送达。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Isa.cs",
-    "Key": "characters.isa.chapter.herself",
-    "Method": "L.T",
-    "English": "to herself",
-    "Chinese": "自言自语",
     "Formatted": false,
     "Nested": false
   },
@@ -613,15 +469,6 @@
   },
   {
     "File": "src/CorpPresence/Characters/Isa.cs",
-    "Key": "characters.isa.chapter.turnsPage",
-    "Method": "L.T",
-    "English": "turns a page",
-    "Chinese": "翻了一页",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Isa.cs",
     "Key": "characters.isa.chapter.naloxgoneUpFortyPercentToo",
     "Method": "L.T",
     "English": "Naloxgone is up forty percent too.",
@@ -631,28 +478,10 @@
   },
   {
     "File": "src/CorpPresence/Characters/Isa.cs",
-    "Key": "characters.isa.chapter.looksUpNotices",
-    "Method": "L.T",
-    "English": "looks up and notices you",
-    "Chinese": "抬头看到你",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Isa.cs",
     "Key": "characters.isa.chapter.ohSorryLetSGet",
     "Method": "L.T",
     "English": "Oh, sorry. Let's get back to business.",
     "Chinese": "哦，对不起。我们继续谈生意。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Isa.cs",
-    "Key": "characters.isa.chapter.closesFolderHesitates",
-    "Method": "L.T",
-    "English": "closes the folder, hesitates",
-    "Chinese": "合上文件夹，犹豫",
     "Formatted": false,
     "Nested": false
   },
@@ -680,15 +509,6 @@
     "Method": "L.T",
     "English": "The R&D people insist on taking it apart, so they've asked me to buy some.",
     "Chinese": "研发部那帮人非要拆开看看，要我收购一些。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Isa.cs",
-    "Key": "characters.isa.chapter.pauses",
-    "Method": "L.T",
-    "English": "pauses",
-    "Chinese": "停顿",
     "Formatted": false,
     "Nested": false
   },
@@ -730,15 +550,6 @@
   },
   {
     "File": "src/CorpPresence/Characters/Isa.cs",
-    "Key": "characters.isa.chapter.looksLizard",
-    "Method": "L.T",
-    "English": "looks at the lizard",
-    "Chinese": "看看蜥蜴",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Isa.cs",
     "Key": "characters.isa.chapter.evenCompanySBreedingProgram",
     "Method": "L.T",
     "English": "Even the company's breeding program is only through its initial phase. How have you managed to raise it so well?",
@@ -748,28 +559,10 @@
   },
   {
     "File": "src/CorpPresence/Characters/Isa.cs",
-    "Key": "characters.isa.chapter.setsDownDocumentBloodDrawer",
-    "Method": "L.T",
-    "English": "sets down a document and a blood drawer",
-    "Chinese": "放下文件和一支采血器",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Isa.cs",
     "Key": "characters.isa.chapter.allRightIGotBreeding",
     "Method": "L.T",
     "English": "All right, I got you a breeding license. Next time you want to keep an unknown creature like this, please check with me first.",
     "Chinese": "好吧，我帮你申请了养殖许可。以后要养这种未知生物，请先跟我确认一下。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Isa.cs",
-    "Key": "characters.isa.chapter.closesFolder",
-    "Method": "L.T",
-    "English": "closes the folder",
-    "Chinese": "合上文件夹",
     "Formatted": false,
     "Nested": false
   },
@@ -802,15 +595,6 @@
   },
   {
     "File": "src/CorpPresence/Characters/Isa.cs",
-    "Key": "characters.isa.chapter.hasMachineCarried",
-    "Method": "L.T",
-    "English": "has a machine carried in",
-    "Chinese": "让人搬进来一台机器",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Isa.cs",
     "Key": "characters.isa.chapter.reactorAsLongAsPurity",
     "Method": "L.T",
     "English": "A reactor. As long as the purity is high enough, it can make medicine.",
@@ -824,15 +608,6 @@
     "Method": "L.T",
     "English": "This one's free. If it breaks, though, you'll have to order another at full price.",
     "Chinese": "这台不收钱，以后坏了可就要按原价订了哦。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Isa.cs",
-    "Key": "characters.isa.chapter.closesFolder",
-    "Method": "L.T",
-    "English": "closes the folder",
-    "Chinese": "合上文件夹",
     "Formatted": false,
     "Nested": false
   },
@@ -865,28 +640,10 @@
   },
   {
     "File": "src/CorpPresence/Characters/Isa.cs",
-    "Key": "characters.isa.chapter.setsOneDown",
-    "Method": "L.T",
-    "English": "sets one down",
-    "Chinese": "放下一支",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Isa.cs",
     "Key": "characters.isa.chapter.thisOneSThisPeriod",
     "Method": "L.T",
     "English": "This one's for this period. Give me a call when you need more.",
     "Chinese": "这是本期的，以后要用给我打电话。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Isa.cs",
-    "Key": "characters.isa.chapter.closesFolderRemindsQuietly",
-    "Method": "L.T",
-    "English": "closes the folder, reminds you quietly",
-    "Chinese": "合上文件夹，小声叮嘱",
     "Formatted": false,
     "Nested": false
   },
@@ -946,15 +703,6 @@
   },
   {
     "File": "src/CorpPresence/Characters/Isa.cs",
-    "Key": "characters.isa.daily.closesFolder",
-    "Method": "L.T",
-    "English": "closes the folder",
-    "Chinese": "合上文件夹",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Isa.cs",
     "Key": "characters.isa.daily.gotAnyChemicals",
     "Method": "L.T",
     "English": "Got any chemicals?",
@@ -995,15 +743,6 @@
     "Method": "L.T",
     "English": "Brought you some hardware—the Nestfire and the Liberator. Locally made, all by hand.",
     "Chinese": "我给你带了些家伙什——巢火和解放者，本地产，纯手搓。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Mentor.cs",
-    "Key": "characters.mentor.chapter.leavesNoteCounter",
-    "Method": "L.T",
-    "English": "leaves a note on the counter",
-    "Chinese": "便签放在柜台上",
     "Formatted": false,
     "Nested": false
   },
@@ -1180,15 +919,6 @@
   },
   {
     "File": "src/CorpPresence/Characters/Milo.cs",
-    "Key": "characters.milo.chapter.waves",
-    "Method": "L.T",
-    "English": "waves",
-    "Chinese": "挥了挥手",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Milo.cs",
     "Key": "characters.milo.chapter.seeNextWeek",
     "Method": "L.T",
     "English": "See you next week!",
@@ -1216,28 +946,10 @@
   },
   {
     "File": "src/CorpPresence/Characters/Milo.cs",
-    "Key": "characters.milo.chapter.patsBox",
-    "Method": "L.T",
-    "English": "pats the box",
-    "Chinese": "拍了拍箱子",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Milo.cs",
     "Key": "characters.milo.chapter.higherUpsKnowFullWell",
     "Method": "L.T",
     "English": "The higher-ups know full well: keep us “troublemakers” comfortable, and we won't cause trouble.",
     "Chinese": "上面清楚得很，日子舒坦了，我们这些“刁民”才不会闹事。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Milo.cs",
-    "Key": "characters.milo.chapter.lowersHisVoice",
-    "Method": "L.T",
-    "English": "lowers his voice",
-    "Chinese": "压低声音",
     "Formatted": false,
     "Nested": false
   },
@@ -1256,15 +968,6 @@
     "Method": "L.T",
     "English": "Hey! I got transferred to the Hemingway division.",
     "Chinese": "嘿！我被调去海明威分部了。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Milo.cs",
-    "Key": "characters.milo.chapter.pullsOutColorSwatch",
-    "Method": "L.T",
-    "English": "pulls out a color swatch",
-    "Chinese": "掏出一张色卡",
     "Formatted": false,
     "Nested": false
   },
@@ -1297,15 +1000,6 @@
   },
   {
     "File": "src/CorpPresence/Characters/Milo.cs",
-    "Key": "characters.milo.chapter.pocketsSwatch",
-    "Method": "L.T",
-    "English": "pockets the swatch",
-    "Chinese": "把色卡收回口袋",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Milo.cs",
     "Key": "characters.milo.chapter.honestlyIKnowThereAre",
     "Method": "L.T",
     "English": "Honestly, I know there are more fake cigarettes on the market than real ones these days.",
@@ -1324,28 +1018,10 @@
   },
   {
     "File": "src/CorpPresence/Characters/Milo.cs",
-    "Key": "characters.milo.chapter.setsDownTwoPacks",
-    "Method": "L.T",
-    "English": "sets down two packs",
-    "Chinese": "放下两包烟",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Milo.cs",
     "Key": "characters.milo.chapter.genuineNoChargeMyTreat",
     "Method": "L.T",
     "English": "Genuine. No charge. My treat.",
     "Chinese": "正品，不要钱，算我请你的。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Milo.cs",
-    "Key": "characters.milo.chapter.glancesHisNewBadge",
-    "Method": "L.T",
-    "English": "glances at his new badge",
-    "Chinese": "看了看自己的新工牌",
     "Formatted": false,
     "Nested": false
   },
@@ -1364,15 +1040,6 @@
     "Method": "L.T",
     "English": "Hey, pal. It's me, Milo.",
     "Chinese": "嘿伙计，是我，米洛。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Milo.cs",
-    "Key": "characters.milo.chapter.glancesBehindHim",
-    "Method": "L.T",
-    "English": "glances behind him",
-    "Chinese": "回头看了看",
     "Formatted": false,
     "Nested": false
   },
@@ -1400,15 +1067,6 @@
     "Method": "L.T",
     "English": "Call me anytime if you want more. I've got an inside source. Two per period, max.",
     "Chinese": "以后要的话随时打电话找我。内部渠道，一期最多两个。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Milo.cs",
-    "Key": "characters.milo.chapter.tugsHisCollar",
-    "Method": "L.T",
-    "English": "tugs at his collar",
-    "Chinese": "拉了拉衣领",
     "Formatted": false,
     "Nested": false
   },
@@ -1450,15 +1108,6 @@
   },
   {
     "File": "src/CorpPresence/Characters/Milo.cs",
-    "Key": "characters.milo.chapter.smiles",
-    "Method": "L.T",
-    "English": "smiles",
-    "Chinese": "笑了笑",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Milo.cs",
     "Key": "characters.milo.chapter.pastelWeVeGotAll",
     "Method": "L.T",
     "English": "pastel. We've got it all.",
@@ -1486,15 +1135,6 @@
   },
   {
     "File": "src/CorpPresence/Characters/Milo.cs",
-    "Key": "characters.milo.scrapMachines.lowersHisVoice",
-    "Method": "L.T",
-    "English": "lowers his voice",
-    "Chinese": "压低声音",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Milo.cs",
     "Key": "characters.milo.scrapMachines.theyStillWorkThough",
     "Method": "L.T",
     "English": "They still work, though.",
@@ -1517,15 +1157,6 @@
     "Method": "L.T",
     "English": "With this cigarette roller, you can make your own loose cigarettes. I'll get you the seeds.",
     "Chinese": "有了这台卷烟机，你就能自己做散烟。我会给你提供种子。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Milo.cs",
-    "Key": "characters.milo.scrapMachines.waves",
-    "Method": "L.T",
-    "English": "waves",
-    "Chinese": "挥了挥手",
     "Formatted": false,
     "Nested": false
   },
@@ -1594,15 +1225,6 @@
   },
   {
     "File": "src/CorpPresence/Characters/Milo.cs",
-    "Key": "characters.milo.caught.quietly",
-    "Method": "L.T",
-    "English": "quietly",
-    "Chinese": "小声",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Milo.cs",
     "Key": "characters.milo.caught.bossIMAfraidOur",
     "Method": "L.T",
     "English": "Boss, I'm afraid our cigarette business might be finished.",
@@ -1621,15 +1243,6 @@
   },
   {
     "File": "src/CorpPresence/Characters/Milo.cs",
-    "Key": "characters.milo.caught.rubsHisHands",
-    "Method": "L.T",
-    "English": "rubs his hands",
-    "Chinese": "搓了搓手",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Milo.cs",
     "Key": "characters.milo.caught.butIKnowSupervisorThis",
     "Method": "L.T",
     "English": "But I know the supervisor for this area. {0} credits, and it's like none of this ever happened.",
@@ -1643,15 +1256,6 @@
     "Method": "L.T",
     "English": "There's a condition, though. Your cigarettes will have to go in Hemingway boxes from now on, too.",
     "Chinese": "不过有条件，之后你的烟也得装进海明威的盒子里。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Milo.cs",
-    "Key": "characters.milo.caught.checksHisWatch",
-    "Method": "L.T",
-    "English": "checks his watch",
-    "Chinese": "看了看表",
     "Formatted": false,
     "Nested": false
   },
@@ -1756,28 +1360,10 @@
   },
   {
     "File": "src/CorpPresence/Characters/Milo.cs",
-    "Key": "characters.milo.daily.waves",
-    "Method": "L.T",
-    "English": "waves",
-    "Chinese": "挥了挥手",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Milo.cs",
     "Key": "characters.milo.daily.offIGo",
     "Method": "L.T",
     "English": "Off I go!",
     "Chinese": "走了！",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Milo.cs",
-    "Key": "characters.milo.daily.checksHisWatch",
-    "Method": "L.T",
-    "English": "checks his watch",
-    "Chinese": "看了看表",
     "Formatted": false,
     "Nested": false
   },
@@ -1819,28 +1405,10 @@
   },
   {
     "File": "src/CorpPresence/Characters/Milo.cs",
-    "Key": "characters.milo.daily.waves",
-    "Method": "L.T",
-    "English": "waves",
-    "Chinese": "挥了挥手",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Milo.cs",
     "Key": "characters.milo.daily.offIGo",
     "Method": "L.T",
     "English": "Off I go!",
     "Chinese": "走了！",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Milo.cs",
-    "Key": "characters.milo.daily.checksHisWatch",
-    "Method": "L.T",
-    "English": "checks his watch",
-    "Chinese": "看了看表",
     "Formatted": false,
     "Nested": false
   },
@@ -1940,15 +1508,6 @@
     "Method": "L.T",
     "English": "AP rounds cost more. Buy them if you need them.",
     "Chinese": "穿甲弹贵一点。真用得上再买。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Rosen.cs",
-    "Key": "characters.rosen.talk.tapsHisRightArm",
-    "Method": "L.T",
-    "English": "taps his right arm",
-    "Chinese": "敲了敲右臂",
     "Formatted": false,
     "Nested": false
   },
@@ -2062,28 +1621,10 @@
   },
   {
     "File": "src/CorpPresence/Characters/Rosen.cs",
-    "Key": "characters.rosen.chapter.curlsHisLip",
-    "Method": "L.T",
-    "English": "curls his lip",
-    "Chinese": "撇嘴",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Rosen.cs",
     "Key": "characters.rosen.chapter.lineCanTurnOutHundreds",
     "Method": "L.T",
     "English": "The line can turn out hundreds a day. Every last one looks the same.",
     "Chinese": "产线一天能出几百把，每把都一模一样。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Rosen.cs",
-    "Key": "characters.rosen.chapter.patsStock",
-    "Method": "L.T",
-    "English": "pats the stock",
-    "Chinese": "拍了拍枪托",
     "Formatted": false,
     "Nested": false
   },
@@ -2098,28 +1639,10 @@
   },
   {
     "File": "src/CorpPresence/Characters/Rosen.cs",
-    "Key": "characters.rosen.chapter.iNodsI",
-    "Method": "L.T",
-    "English": "<i>(nods)</i>",
-    "Chinese": "<i>（点点头）</i>。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Rosen.cs",
     "Key": "characters.rosen.chapter.knowEveryGunCompanyMakes",
     "Method": "L.T",
     "English": "You know, every gun the company makes has a serial number.",
     "Chinese": "你知道吗，公司的每一把枪都有编号。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Rosen.cs",
-    "Key": "characters.rosen.chapter.opensOldWoodenCase",
-    "Method": "L.T",
-    "English": "opens an old wooden case",
-    "Chinese": "打开一个旧木盒",
     "Formatted": false,
     "Nested": false
   },
@@ -2138,15 +1661,6 @@
     "Method": "L.T",
     "English": "Security doesn't deserve them. I trust you'll find someone who does.",
     "Chinese": "治安部配不上它们。我相信你能找到配得上的人。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Rosen.cs",
-    "Key": "characters.rosen.chapter.runsHandOverWoodenCase",
-    "Method": "L.T",
-    "English": "runs a hand over the wooden case",
-    "Chinese": "摸摸木盒",
     "Formatted": false,
     "Nested": false
   },
@@ -2174,15 +1688,6 @@
     "Method": "L.T",
     "English": "Interested in forging, boss?",
     "Chinese": "店长，对锻造有兴趣吗？",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Rosen.cs",
-    "Key": "characters.rosen.forgeLesson.setsSteelBilletCounter",
-    "Method": "L.T",
-    "English": "sets a steel billet on the counter",
-    "Chinese": "把一块钢坯放在柜台上",
     "Formatted": false,
     "Nested": false
   },
@@ -2300,15 +1805,6 @@
     "Method": "L.T",
     "English": "Materials only.",
     "Chinese": "只收材料。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Rosen.cs",
-    "Key": "characters.rosen.daily.setsDownWoodenCase",
-    "Method": "L.T",
-    "English": "sets down a wooden case",
-    "Chinese": "放下一个木盒",
     "Formatted": false,
     "Nested": false
   },
@@ -2440,15 +1936,6 @@
   },
   {
     "File": "src/CorpPresence/Characters/Seline.cs",
-    "Key": "characters.seline.chapter.slapsDownBusinessCardGives",
-    "Method": "L.T",
-    "English": "slaps down a business card and gives you a sidelong glance, eyes narrowed",
-    "Chinese": "拍下名片，眯眼轻睨",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Seline.cs",
     "Key": "characters.seline.chapter.selineBrandConsultantMarketingSpecialist",
     "Method": "L.T",
     "English": "Seline. Brand consultant and marketing specialist at Solana Biogenics.",
@@ -2476,15 +1963,6 @@
   },
   {
     "File": "src/CorpPresence/Characters/Seline.cs",
-    "Key": "characters.seline.chapter.liftsHerChin",
-    "Method": "L.T",
-    "English": "lifts her chin",
-    "Chinese": "扬起下巴",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Seline.cs",
     "Key": "characters.seline.chapter.hmmNotBad",
     "Method": "L.T",
     "English": "Hmm. Not bad.",
@@ -2503,28 +1981,10 @@
   },
   {
     "File": "src/CorpPresence/Characters/Seline.cs",
-    "Key": "characters.seline.chapter.glancesCounter",
-    "Method": "L.T",
-    "English": "glances at the counter",
-    "Chinese": "看了看柜台",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Seline.cs",
     "Key": "characters.seline.chapter.iLlPayAccordingOur",
     "Method": "L.T",
     "English": "I'll pay according to our purchasing standards. Nothing second-rate. Don't bother bringing out Solana's own products either.",
     "Chinese": "我会按采购标准付钱，不要次品。索拉纳自家的也不必拿出来了。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Seline.cs",
-    "Key": "characters.seline.chapter.nods",
-    "Method": "L.T",
-    "English": "nods",
-    "Chinese": "点点头",
     "Formatted": false,
     "Nested": false
   },
@@ -2557,28 +2017,10 @@
   },
   {
     "File": "src/CorpPresence/Characters/Seline.cs",
-    "Key": "characters.seline.chapter.pauses",
-    "Method": "L.T",
-    "English": "pauses",
-    "Chinese": "顿了顿",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Seline.cs",
     "Key": "characters.seline.chapter.thatBottleSYoursMy",
     "Method": "L.T",
     "English": "That bottle's yours. My treat.",
     "Chinese": "那瓶送你了，算我请客。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Seline.cs",
-    "Key": "characters.seline.chapter.smilesBriefly",
-    "Method": "L.T",
-    "English": "smiles briefly",
-    "Chinese": "笑了一下",
     "Formatted": false,
     "Nested": false
   },
@@ -2620,28 +2062,10 @@
   },
   {
     "File": "src/CorpPresence/Characters/Seline.cs",
-    "Key": "characters.seline.daily.givesSlightNod",
-    "Method": "L.T",
-    "English": "gives a slight nod",
-    "Chinese": "轻轻点头",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Seline.cs",
     "Key": "characters.seline.daily.mm",
     "Method": "L.T",
     "English": "Mm.",
     "Chinese": "嗯。",
-    "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/Characters/Seline.cs",
-    "Key": "characters.seline.daily.checksHerWatch",
-    "Method": "L.T",
-    "English": "checks her watch",
-    "Chinese": "看了看表",
     "Formatted": false,
     "Nested": false
   },

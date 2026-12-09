@@ -32,7 +32,7 @@ dotnet build ./src/CorpPresence.csproj -c Release --artifacts-path ./artifacts/b
 
 ## 发布前
 
-物品身份发布门禁：对准备发布的 DLL 执行 `./tools/Check-ReleaseIdentities.ps1 -Assembly '<待发布 DLL>' -Dotnet '<SDK dotnet>'`。开发检查允许新增身份；发布检查要求每条身份已经进入人工审阅的 IdentityBaseline.json，缺失记录会非零退出。不得为了通过自动覆盖基线；新增条目和基线来源需一并审阅。本门禁只验证身份，不代替游戏验收、权限扫描或发布授权。
+物品身份发布门禁：对准备发布的 DLL 执行 `./tools/Check-ReleaseIdentities.ps1 -Assembly '<待发布 DLL>' -Dotnet '<SDK dotnet>'`。开发检查允许新增身份；发布检查要求每条身份已经进入人工审阅的 IdentityBaseline.json，缺失记录会非零退出。1.4.1 按用户确认的 `RetiredIds.json` 排除 80 个工业身份，历史基线仍保留这些记录；回收容器身份另行审阅追加，其余身份必须完全一致。不得为了通过自动覆盖基线；新增条目和基线来源需一并审阅。本门禁只验证身份，不代替游戏验收、权限扫描或发布授权。
 
 1. 从[版本目录](../releases/README.md)确认基线，区分已发布源码与本地草稿，禁止从旧版本文件夹名推断真实版本。
 2. 检查`Main.ReleaseVersion`、`AssemblyFileVersion`和`manifest.xml`一致性。同一0.9.9修复用提交和发布说明区分，不伪称不同二进制是同一个文件。

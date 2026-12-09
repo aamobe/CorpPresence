@@ -99,38 +99,6 @@ internal static partial class Services
 		return null;
 	}
 
-	public static bool GiftReady(CompanyState s)
-	{
-		return s.GiftWeek != PeriodIndex("gift", 7);
-	}
-
-	public static string ClaimGift(Company c)
-	{
-		CompanyState companyState = Companies.StateOf(c);
-		if (companyState?.Orders == null) return L.K("companies.services.special.claimGift.saveNotReady", "存档未就绪", "Save not ready");
-		string text = OrderBlocked(c);
-		if (text != null)
-		{
-			return text;
-		}
-		string readiness = Pay(c, 0, "gift");
-		if (readiness != null) return readiness;
-		int period = PeriodIndex("gift", 7);
-		if (companyState.GiftWeek == period)
-		{
-			return L.K("companies.services.special.claimGift.alreadyClaimedThisPeriod", "这一期已经领过了", "Already claimed for this period");
-		}
-		Order order;
-		try
-		{
-			order = new Order { Day = Day + 1, Kind = "gift", Items = new List<string> { "pheromone_perfume" } };
-		}
-		catch { return L.K("companies.services.special.claimGift.giftNotReady", "赠礼暂未就绪", "Gift not ready"); }
-		companyState.Orders.Add(order);
-		companyState.GiftWeek = period;
-		return null;
-	}
-
 	public static int StaminaNextDay(CompanyState s)
 	{
 		if (s.StaminaLastDay >= 0)

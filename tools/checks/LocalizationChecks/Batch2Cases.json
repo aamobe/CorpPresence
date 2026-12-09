@@ -496,15 +496,6 @@
   },
   {
     "File": "src/CorpPresence/UI/CompanyWindow.Davre.cs",
-    "Key": "ui.davre.orders.tierRequired",
-    "Method": "L.Translate",
-    "English": "Opens at {0}",
-    "Chinese": null,
-    "Formatted": true,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/UI/CompanyWindow.Davre.cs",
     "Key": "ui.davre.orders.unavailable",
     "Method": "L.T",
     "English": "Unavailable",
@@ -1378,15 +1369,6 @@
   },
   {
     "File": "src/CorpPresence/UI/CompanyWindow.Meridian.cs",
-    "Key": "ui.meridian.equipmentOrder.tierRequired",
-    "Method": "L.Translate",
-    "English": "Opens at {0}",
-    "Chinese": null,
-    "Formatted": true,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/UI/CompanyWindow.Meridian.cs",
     "Key": "ui.meridian.equipmentOrder.unavailable",
     "Method": "L.T",
     "English": "Unavailable",
@@ -1689,15 +1671,6 @@
     "English": "Already ordered today",
     "Chinese": "今天已经下过单了",
     "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/UI/CompanyWindow.Pastel.cs",
-    "Key": "ui.pastel.orders.tierRequired",
-    "Method": "L.Translate",
-    "English": "Unlocks at {0}",
-    "Chinese": null,
-    "Formatted": true,
     "Nested": false
   },
   {
@@ -2211,15 +2184,6 @@
     "English": "Already ordered today. ",
     "Chinese": "今天已经下过单了。",
     "Formatted": false,
-    "Nested": false
-  },
-  {
-    "File": "src/CorpPresence/UI/CompanyWindow.Spacer.cs",
-    "Key": "ui.spacer.orders.value",
-    "Method": "L.Translate",
-    "English": "At {0}",
-    "Chinese": null,
-    "Formatted": true,
     "Nested": false
   },
   {

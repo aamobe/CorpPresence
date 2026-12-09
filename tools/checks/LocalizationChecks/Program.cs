@@ -216,7 +216,7 @@ void VerifyMigrationCases(string filename, int expectedCount)
         Equal(expectedCount, cases.Count);
     } finally { System.Globalization.CultureInfo.CurrentCulture = priorCulture; }
 }
-Check("batch 2 calls preserve all four languages and culture-specific formatting", () => VerifyMigrationCases("Batch2Cases.json", 258));
+Check("batch 2 calls preserve all four languages and culture-specific formatting", () => VerifyMigrationCases("Batch2Cases.json", 254));
 Check("shipped CSV preserves all migration fixtures in four languages and two cultures", () => {
     var mod = new LoadedMod();
     var audit = JsonConvert.DeserializeObject<Dictionary<string, string>>(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Migration.json")));
@@ -237,11 +237,11 @@ Check("shipped CSV preserves all migration fixtures in four languages and two cu
     }
     ModLoader.Mods.Add(mod);
     try {
-        foreach (var (file, count) in new[] { ("Batch2Cases.json", 258), ("Batch3Cases.json", 171), ("Batch4Cases.json", 793), ("DefinitionCases.json", 231), ("DynamicCases.json", 38), ("ConfigCases.json", 77), ("CourierCases.json", 22) }) VerifyMigrationCases(file, count);
+        foreach (var (file, count) in new[] { ("Batch2Cases.json", 254), ("Batch3Cases.json", 171), ("Batch4Cases.json", 729), ("DefinitionCases.json", 231), ("DynamicCases.json", 38), ("ConfigCases.json", 77), ("CourierCases.json", 22) }) VerifyMigrationCases(file, count);
     } finally { ModLoader.Mods.Clear(); Locale("en"); }
 });
 Check("batch 3 company texts preserve all four languages and culture-specific formatting", () => VerifyMigrationCases("Batch3Cases.json", 171));
-Check("remaining fixed texts preserve all four languages and culture-specific formatting", () => VerifyMigrationCases("Batch4Cases.json", 793));
+Check("remaining fixed texts preserve all four languages and culture-specific formatting", () => VerifyMigrationCases("Batch4Cases.json", 729));
 Check("all bound item display fields preserve their source translations", () => VerifyMigrationCases("DefinitionCases.json", 231));
 Check("dynamic arrays, catalog labels and period settings preserve their translations", () => VerifyMigrationCases("DynamicCases.json", 38));
 Check("configuration display identities preserve their source translations", () => VerifyMigrationCases("ConfigCases.json", 77));

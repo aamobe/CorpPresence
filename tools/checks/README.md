@@ -21,3 +21,8 @@
 - 替身只模拟游戏边界，不复制业务逻辑；检查通过不等于游戏内验证通过。
 
 液体分类检查：[ItemTagChecks](ItemTagChecks) 链接真实ItemTags，验证创建/读档时委托原版恢复动态分类；游戏边界为替身。已接入维护与便携入口。
+
+- `SolanaGiftChecks`：索拉纳自动代领扣款、跨期、失败重试、手动互斥和存档往返检查。
+
+- `AutomationChecks`：保留的手动、改装夜班、涡轮、备料和重复读档行为。
+- `IndustrialRetirementChecks`：针对当前待发布 DLL 的工业节点移除、普通内容保留和锻台槽位迁移，不执行游戏实物解码。

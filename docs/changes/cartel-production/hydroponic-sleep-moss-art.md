@@ -11,7 +11,7 @@
 
 ## 原生像素检查
 
-[可编辑母版](../../../src/CorpPresence/assets/cartel-production/Draw-HydroponicSleepMoss.ps1) 在目标网格叠绘菌簇，最后覆盖三帧共用的接种团。六色来自现有眠苔菌块。所有 PNG 使用二值 Alpha，透明区 RGBA 为 0，未经过缩放或限色。
+可编辑母版（已撤回，历史路径 `../../../src/CorpPresence/assets/cartel-production/Draw-HydroponicSleepMoss.ps1`） 在目标网格叠绘菌簇，最后覆盖三帧共用的接种团。六色来自现有眠苔菌块。所有 PNG 使用二值 Alpha，透明区 RGBA 为 0，未经过缩放或限色。
 
 | PNG | 主体包围盒，左上原点含端点 | 主体 RGB 数 | Alpha 0/255 像素数 | 相对上一帧的 RGBA 变化 |
 | --- | --- | ---: | ---: | ---: |
@@ -25,6 +25,6 @@
 
 ## 眠苔种子库存精灵
 
-[sleep-moss-seed.png](../../../src/CorpPresence/assets/cartel-production/sleep-moss-seed.png) 对应首访提供、成熟收获返还的可携带接种材料。以原版 100-Rev13 的 `hydroreed_seed` 为结构和纸色参考，并查看 `bloomberry_seed` 与 `fillerweed_seed` 的标签区。三张原版库存图均为 16×16，主体范围 (1,1)–(14,14)，Alpha 3/255 分别为 78/178 像素。新图用浅色封边和小块眠苔绿标记，原生尺寸下可凭纸包外轮廓与裸露的菌块区分。
+sleep-moss-seed.png（已撤回，历史路径 `../../../src/CorpPresence/assets/cartel-production/sleep-moss-seed.png`） 对应首访提供、成熟收获返还的可携带接种材料。以原版 100-Rev13 的 `hydroreed_seed` 为结构和纸色参考，并查看 `bloomberry_seed` 与 `fillerweed_seed` 的标签区。三张原版库存图均为 16×16，主体范围 (1,1)–(14,14)，Alpha 3/255 分别为 78/178 像素。新图用浅色封边和小块眠苔绿标记，原生尺寸下可凭纸包外轮廓与裸露的菌块区分。
 
-[可编辑母版](../../../src/CorpPresence/assets/cartel-production/Draw-SleepMossSeed.ps1) 直接输出 16×16 RGBA。实测主体 (1,1)–(14,14)，六色，Alpha 0/255 为 90/166 像素，透明 RGB 为 0。按原版 MOD 取样规则，左上原点 (8,7) 不透明，预期占 1×1 格。独立重绘的 SHA-256 与交付 PNG 一致。接入时仍需验证水培槽收料、库存显示及收获返还使用的资源。
+可编辑母版（已撤回，历史路径 `../../../src/CorpPresence/assets/cartel-production/Draw-SleepMossSeed.ps1`） 直接输出 16×16 RGBA。实测主体 (1,1)–(14,14)，六色，Alpha 0/255 为 90/166 像素，透明 RGB 为 0。按原版 MOD 取样规则，左上原点 (8,7) 不透明，预期占 1×1 格。独立重绘的 SHA-256 与交付 PNG 一致。接入时仍需验证水培槽收料、库存显示及收获返还使用的资源。
