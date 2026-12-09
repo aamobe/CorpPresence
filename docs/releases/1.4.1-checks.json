@@ -330,5 +330,18 @@
       "exitCode": 0,
       "expectedExit": 0
     }
-  ]
+  ],
+  "githubCi": {
+    "commit": "35c4e16dab5f8808a4d700e20a2bf31db2a7d251",
+    "run": "https://github.com/aamobe/CorpPresence/actions/runs/48211618687",
+    "result": "success",
+    "note": "CI SDK selection corrected; release binary unchanged."
+  },
+  "workshopVerification": {
+    "differences": 0,
+    "filesMatched": 5,
+    "dllSha256": "397F8667377E392554AC85DBAE4B78D8534DA96C7A1B47EC2359D84D50711C72",
+    "totalBytes": 9361893,
+    "decompiledFilesMatched": 359
+  }
 }
