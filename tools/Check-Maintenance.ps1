@@ -73,6 +73,8 @@ try {
  Copy-Item -LiteralPath $regular -Destination (Join-Path $scan 'CorpPresence.dll')
  Copy-Item -LiteralPath (Join-Path $repo 'manifest.xml') -Destination $scan
  Invoke-Check 'permissions' 'native-scanner' $pwsh @('-NoProfile','-File',(Join-Path $PSScriptRoot 'Check-ModPermissions.ps1'),'-GameManaged',$managed,'-ModFolder',$scan,'-Dotnet',$sdk,'-RequireNone')
+ $scanner=Join-Path $repo 'artifacts/mod-scan-checks/bin/Checks/debug/Checks.dll'
+ Invoke-Check 'manifest-game-version' 'native-parser' $sdk @($scanner,$managed,$scan,'--check-game-version')
  $maintenanceScan=Join-Path $runRoot 'maintenance-scan'
  New-Item -ItemType Directory -Path $maintenanceScan | Out-Null
  Copy-Item -LiteralPath $maintenance -Destination (Join-Path $maintenanceScan 'CorpPresence.dll')

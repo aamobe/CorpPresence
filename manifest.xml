@@ -2,12 +2,12 @@
 <!-- 官方 mod 加载器读的清单。和 CorpPresence.dll 一起放进 <游戏>\Mods\CorpPresence\ -->
 <Mod>
   <ID>CorpPresence</ID>
-  <Name>公司增强 CorpPresence 1.4.1</Name>
+  <Name>公司增强 CorpPresence 1.4.2</Name>
   <Author>aamobe</Author>
-  <ModVersion>1.4.1</ModVersion>
+  <ModVersion>1.4.2</ModVersion>
   <Description>公司来访、合作与独家商品。</Description>
   <GameVersions>
-    <Version>1.0.1.2</Version>
+    <Version>1.0.1</Version>
     <Version>1.0.0.13</Version>
     <!-- The earlier retail Unity player reports this historical version in its Mods menu. -->
     <Version>0.46D</Version>
