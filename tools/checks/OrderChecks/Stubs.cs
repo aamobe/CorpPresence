@@ -26,16 +26,23 @@ class TestCompany : Company {
 class JacksonContact : TestCompany {}
 class SolanaCo : TestCompany {}
 class MeridianCo : TestCompany {}
+class DavreCo : TestCompany {}
 class WorkshopContact : TestCompany {}
 class CenContact : WorkshopContact {}
 class CompanyState {
- public double Cooperation; public int Coop = 50;
+ public double CoopFraction, CoopGainToday;
+ public int CoopGainDay = -1, Coop = 50;
  public int LastOrderDay = -1;
  public List<Order> Orders = new();
  public List<object> Visitors = new();
  public Dictionary<string,int> LimitedBought = new();
 }
 class CatalogEntry {
+ public string Page, LabelKey, Label, LabelEn; public int FixedListValue;
+ public double? FixedOrderRate { get; init; }
+ public Func<string,GameItem> Factory;
+ public Func<CompanyState,bool,string> Access;
+ public int MaxPerOrder = int.MaxValue;
  public string[] Contents;
  public string Id = "item";
  public int WindowDays = 7, Bundle = 1, MinTier = 1, Quota = 10;
@@ -66,7 +73,7 @@ static class CargoWarehouse {
  public static string UnlockHint() => "locked";
 }
 static class Settings {
- public static bool MaliceMode=false;
+ public static bool MaliceMode=false, CoopDailyCap=true;
  public const double CoopCredits = 100; public static double OrderMarkup = 1.05;
  public static int Period(string key,int fallback) => fallback;
 }
@@ -77,15 +84,17 @@ static class L { public static bool En = true; public static string K(string key
 }
 static class ModLog { public static void Info(string s) {} public static void Warn(string s) {} }
 static partial class Services {
- public static int Day => 20;
+ public static int Day = 20;
  public static string PeriodKey => "week";
  public static string PeriodWord => "week";
  public static int Charges {get=>PlayerStore.Instance.Calls;set=>PlayerStore.Instance.Calls=value;}
  public static Func<string> Payment {set {Malice.Malice.Handler=value==null ? null : (_,_,_)=>value();}}
- public static void AddCoop(Company c,double amount,string reason) { Companies.State.Cooperation += amount; }
+ public const string StoryReason = "剧情推进";
 }
 
 class PlayerStore {
+ public string runID = "test"; public bool Chemist, Fence;
+ public bool IsChemistStart() => Chemist; public bool IsFenceStart() => Fence;
  public static PlayerStore Instance=new();public static bool IsInstanceExist()=>Instance!=null;
  public Dictionary<string,string> modData=new();public int Cash=1000000,Calls;
  public bool CanPay(int n)=>Cash>=n;
@@ -97,5 +106,8 @@ class NegociationUIManager {public static NegociationUIManager Instance=null;pub
 class Audio {public void Play(){}}
 static class MaintenanceDiagnostics {public static void Record(string source,string stage,string code,Exception error){}}
 
-class GameItem { public TagState GetTagReadonly(string key)=>new(); }
+class GameItem { public string identifier;
+ public int Capacity; public Dictionary<string,int> Parts = new();
+ public int ReadTagInt(string id) => id == "LIQUID_CONTAINER_CAPACITY" ? Capacity : Parts.GetValueOrDefault(id);
+ public TagState GetTagReadonly(string key)=>new(); }
 class TagState { public string GetString()=>null; }

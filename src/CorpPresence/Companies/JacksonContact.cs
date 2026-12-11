@@ -21,7 +21,15 @@ internal sealed class JacksonContact : Company
         new() { Id = "livestock_feed_dispenser", MinTier = 0 },
         new() { Id = CargoWarehouse.OrderId, MinTier = 0, FixedListValue = CargoWarehouse.WarehousePrice },
         new() { Id = CargoWarehouse.ModuleOrderId, MinTier = 0, FixedListValue = CargoWarehouse.ModulePrice },
-        new() { Id = CargoWarehouse.ControllerOrderId, MinTier = 0, FixedListValue = CargoWarehouse.ControllerPrice }
+        new() { Id = CargoWarehouse.ControllerOrderId, MinTier = 0, FixedListValue = CargoWarehouse.ControllerPrice },
+        RetailStock.Item("recycler", "设备", 0, 280, RetailGate.Any, _ => PreBuiltItemHelper.CreateRecycler()),
+        RetailStock.Item("parts_organizer", "设备", 0, 300, RetailGate.Workshop),
+        RetailStock.Item("scrap_compactor", "设备", 0, 300, RetailGate.Workshop),
+        RetailStock.Item("wire_spooler", "设备", 0, 300, RetailGate.Workshop),
+        RetailStock.Item("repackager", "设备", 0, 360, RetailGate.Packaging),
+        RetailStock.Item("deconstructor", "设备", 0, 1500, RetailGate.Workshop, _ => MachineDeconstructor.CreateWithNote()),
+        RetailStock.Item("module_programmer", "设备", 0, 650, RetailGate.Module),
+        RetailStock.Item("programmable_printer_chip", "设备", 0, 500, RetailGate.Printer),
     };
 
     protected override double OrderPriceRate(CatalogEntry entry, CompanyState state) => 1.0;

@@ -33,7 +33,7 @@ internal abstract class Company
 
 	public virtual bool Active => true;
 
-	public string OrderEntryError(CatalogEntry entry, CompanyState state)
+	public string OrderEntryError(CatalogEntry entry, CompanyState state, bool checkout = false)
 	{
 		if (!Active || state == null || entry == null || Catalog == null || !Catalog.Contains(entry))
 			return UnavailableOrderEntry();
@@ -42,7 +42,7 @@ internal abstract class Company
 			if (entry.MinTier < 1 || entry.MinTier > TierNames.Length) return UnavailableOrderEntry();
 			return L.En ? L.K("ui.carmichael.availability.tierRequired", (FormattableString)$"Opens at {TierNames[entry.MinTier - 1]}") : TierNames[entry.MinTier - 1] + "开放";
 		}
-		return EquipmentOrderRule.For(entry.Id)?.AccessError(this) ?? ContentOrderError(entry);
+		return EquipmentOrderRule.For(entry.Id)?.AccessError(this) ?? ContentOrderError(entry) ?? entry.Access?.Invoke(state, checkout);
 	}
 
 	protected virtual string ContentOrderError(CatalogEntry entry) => null;
@@ -83,7 +83,7 @@ internal abstract class Company
 		if (entry == null || state == null) return 0;
 		if (this is SolanaCo && Perfume.Catalog.Contains(entry)) return Perfume.CatalogPrice(entry);
 		int fixedPrice = EquipmentOrderRule.For(entry.Id)?.FixedPrice ?? 0;
-		return fixedPrice > 0 ? fixedPrice : entry.Quote(OrderPriceRate(entry, state));
+		return fixedPrice > 0 ? fixedPrice : entry.Quote(entry.FixedOrderRate ?? OrderPriceRate(entry, state));
 	}
 
 	protected virtual double OrderPriceRate(CatalogEntry entry, CompanyState state) => OrderRate(this, Tier(state));

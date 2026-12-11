@@ -1,5 +1,7 @@
 using CorpPresence;
 void Require(bool condition) { if (!condition) throw new Exception("Order invariant failed"); }
+RetailAccessChecks.Run();
+ReagentAndGrowthChecks.Run();
 var company = new TestCompany();
 var entry = new CatalogEntry();
 company.TestCatalog.Add(entry);
@@ -66,6 +68,21 @@ Console.WriteLine("PASS invalid or over-quota quantities cannot charge or reserv
 
 Companies.State = new();
 Services.Charges = 0;
+var replacement = new CatalogEntry { Id = "replacement", MaxPerOrder = 1, Quota = 0 };
+company.TestCatalog.Add(replacement);
+replacement.Access = (_, checkout) => checkout ? "stock changed" : null;
+Require(company.OrderEntryError(replacement, Companies.State) == null);
+Require(Services.PlaceOrder(company, new() { [replacement] = 1 }, _ => 100) == "stock changed");
+replacement.Access = null;
+Require(Services.PlaceOrder(company, new() { [replacement] = 2 }, _ => 100) != null);
+Require(Services.Charges == 0 && Companies.State.Orders.Count == 0);
+Require(Services.PlaceOrder(company, new() { [replacement] = 1 }, _ => 100) == null);
+Require(Services.Charges == 1 && Companies.State.Orders.Single().Items.SequenceEqual(new[] { replacement.Id }));
+Console.WriteLine("PASS replacement limits apply with quotas off; checkout rechecks live unlocks before charging");
+
+
+Companies.State = new();
+Services.Charges = 0;
 var previousState = Companies.State;
 string switchedResult = Services.PlaceOrder(company, cart, _ =>
 {
@@ -80,8 +97,8 @@ previousState = Companies.State;
 Services.Charges = 0;
 Services.Payment = () => { Companies.State = new(); return null; };
 Services.PlaceOrder(company, cart, _ => 100);
-Console.WriteLine($"payment switch: current cooperation={Companies.State.Cooperation}; current orders={Companies.State.Orders.Count}");
-Require(Companies.State.Cooperation == 0 && Companies.State.Orders.Count == 0);
+Console.WriteLine($"payment switch: current cooperation={Companies.State.CoopFraction}; current orders={Companies.State.Orders.Count}");
+Require(Companies.State.CoopFraction == 0 && Companies.State.Orders.Count == 0);
 Require(previousState.Orders.Count == 1 && Services.Charges == 1);
 
 Companies.State=new();Services.Charges=0;Services.Payment=()=>{PlayerStore.Instance.PayMoney(100,false);throw new InvalidOperationException();};

@@ -105,7 +105,7 @@ internal static partial class CompanyWindow
 		DrawOrderHeader(header, theme.Body, theme.Center);
 		num3 += 30f;
 		CatalogEntry[] entries = CarmichaelCo.Entries;
-		foreach (CatalogEntry catalogEntry in entries)
+		foreach (CatalogEntry catalogEntry in VisibleOrderRows(r, num3, entries))
 		{
 			Rect rect = new Rect(r.x, num3, r.width, 34f);
 			var columns = OrderColumns(rect);

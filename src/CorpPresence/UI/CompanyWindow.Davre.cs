@@ -95,7 +95,7 @@ internal static partial class CompanyWindow
 		DrawOrderHeader(header, theme.InvBody, theme.InvCenter);
 		num4 += 30f;
 		CatalogEntry[] entries = DavreCo.Entries;
-		foreach (CatalogEntry catalogEntry in entries)
+		foreach (CatalogEntry catalogEntry in VisibleOrderRows(r, num4, entries))
 		{
 			Ui.Fill(new Rect(r.x, num4 + 33f, r.width, 1f), theme.Line);
 			var columns = OrderColumns(new Rect(r.x, num4, r.width, 34f));

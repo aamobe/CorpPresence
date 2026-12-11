@@ -7,7 +7,6 @@ internal sealed class OrderPageState
 {
     internal readonly Dictionary<CatalogEntry, int> Cart = new();
     internal string Category = "日用";
-    internal int PartsPage;
     internal int Page;
     internal string PageKey;
 
@@ -15,7 +14,6 @@ internal sealed class OrderPageState
     {
         Cart.Clear();
         Category = "日用";
-        PartsPage = 0;
         Page = 0;
         PageKey = null;
     }

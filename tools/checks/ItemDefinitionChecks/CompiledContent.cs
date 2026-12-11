@@ -64,6 +64,32 @@ internal static class CompiledContent
             var resources = assembly.GetManifestResourceNames().ToHashSet(StringComparer.Ordinal);
             var errors = ContentContract.Validate(rows, identities, texts, resources);
             var companyType = assembly.GetType("CorpPresence.Companies", true);
+            var spacer = assembly.GetType("CorpPresence.SpacerCo", true);
+            var pageEntries = spacer.GetMethod("PageEntries", Fields, null, new[] { typeof(string), typeof(bool) }, null);
+            HashSet<string> NewEntries(IEnumerable entries) => entries.Cast<object>()
+                .Where(e => e.GetType().GetProperty("Access").GetValue(e) != null)
+                .Select(e => Text(e, "Id")).ToHashSet();
+            HashSet<string> Stock(string page, bool malice) => NewEntries((IEnumerable)pageEntries.Invoke(null, new object[] { page, malice }));
+            var arms = Stock("军械", false);
+            var dock = Stock("码头", false);
+            var rebels = NewEntries((IEnumerable)assembly.GetType("CorpPresence.Malice.RebelCo", true).GetField("Entries", Fields).GetValue(null));
+            if (arms.Count != 14 || dock.Count != 7 || arms.Overlaps(dock) || !arms.SetEquals(rebels) ||
+                !dock.SetEquals(Stock("码头", true)) || Stock("军械", true).Count != 0)
+                errors.Add("Native stock must route military goods to Resistance and dock supplies to Merchant Union in Malice mode.");
+
+            var dockGoods = ((IEnumerable)pageEntries.Invoke(null, new object[] { "码头", false })).Cast<object>();
+            var merchantGoods = ((IEnumerable)pageEntries.Invoke(null, new object[] { "码头", true })).Cast<object>();
+            var rebelGoods = ((IEnumerable)assembly.GetType("CorpPresence.Malice.RebelCo", true).GetField("Entries", Fields).GetValue(null)).Cast<object>();
+            var medicalGoods = ((IEnumerable)assembly.GetType("CorpPresence.CarmichaelCo", true).GetField("Entries", Fields).GetValue(null)).Cast<object>();
+            string[] PureIds(IEnumerable<object> entries, int tier) => entries.Where(e => Text(e, "Id").StartsWith("@pure_"))
+                .Select(e => (int)Field(e, "MinTier") == tier && (double?)e.GetType().GetProperty("FixedOrderRate").GetValue(e) == 1.3
+                    && e.GetType().GetProperty("Factory").GetValue(e) != null ? Text(e, "Id") : "invalid").OrderBy(id => id).ToArray();
+            var reducing = new[] { "@pure_reducing_agent" };
+            if (!PureIds(dockGoods, 1).SequenceEqual(reducing) || !PureIds(merchantGoods, 1).SequenceEqual(reducing)
+                || PureIds(rebelGoods, 1).Length != 0 || !PureIds(medicalGoods, 2).SequenceEqual(new[]
+                    { "@pure_acid", "@pure_alcohol", "@pure_base", "@pure_lipobond_agent" }))
+                errors.Add("Pure reagent listings have the wrong seller, tier, factory or order rate.");
+
             var artLookup = catalog.GetMethod("TryGetArt", Fields) ?? throw new Exception("Missing production art lookup");
             void CheckLookup(string key, string expectedCompany, string expectedArt)
             {

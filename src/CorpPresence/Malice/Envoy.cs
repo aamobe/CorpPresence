@@ -297,7 +297,7 @@ internal static partial class Envoy
 				{
 				}
 			}
-			Notify(L.K("malice.envoy.onDayStart.mentorLeftWordCallHim", "导师留了话，让你回个电话（商人联合）。", "The Mentor left word: call him back (Merchant Union)."));
+			Notify(L.K("malice.envoy.onDayStart.mentorLeftWordCallHim", "导师留了话，让你回个电话（商人联盟）。", "The Mentor left word: call him back (Merchant Union)."));
 		}
 		if (!(s.Ch4 == "silent") || s.Agent)
 		{

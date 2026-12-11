@@ -57,7 +57,7 @@ internal static partial class Services
 		{
 			return L.K("companies.services.orders.placeOrder.someItemsAreUnavailableRight", "有货品暂不可用，请稍后再试。尚未扣款。", "Some items are unavailable right now. Try again later. You have not been charged.");
 		}
-		string entryError = purchases.Select(kv => c.OrderEntryError(kv.Key, s)).FirstOrDefault(reason => reason != null);
+		string entryError = purchases.Select(kv => c.OrderEntryError(kv.Key, s, checkout: true)).FirstOrDefault(reason => reason != null);
 		if (entryError != null) return entryError;
 		CatalogEntry catalogEntry = purchases.FirstOrDefault(kv => kv.Value > Left(s, kv.Key, refreshControllerStock: true)).Key;
 		if (catalogEntry != null)
@@ -129,9 +129,9 @@ internal static partial class Services
 		int num = e.Limit();
 		if (num <= 0)
 		{
-			return int.MaxValue;
+			return e.MaxPerOrder;
 		}
-		return (int)Math.Max(0L, (long)num - LimitedUsed(s, e));
+		return (int)Math.Min(e.MaxPerOrder, Math.Max(0L, (long)num - LimitedUsed(s, e)));
 	}
 
 	public static string LeftText(CompanyState s, CatalogEntry e)

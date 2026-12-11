@@ -4,7 +4,7 @@ namespace CorpPresence;
 
 internal sealed class DavreCo : Company
 {
-	public static readonly CatalogEntry[] Entries = new CatalogEntry[6]
+	public static readonly CatalogEntry[] Entries = new CatalogEntry[]
 	{
 		new CatalogEntry
 		{
@@ -45,7 +45,10 @@ internal sealed class DavreCo : Company
 			Id = "aquascan",
 			Page = "净水",
 			MinTier = 2
-		}
+		},
+		RetailStock.Item("printer_chip_empty_beer_bottle", "食品", 1, 50, RetailGate.Printer),
+		RetailStock.Item("printer_chip_wine_bottle", "食品", 2, 80, RetailGate.Wine),
+		RetailStock.Item("gutterflow_press", "净水", 2, 360, RetailGate.Water),
 	};
 
 	public const string Leviathan = "@leviathan";

@@ -1020,10 +1020,6 @@
     "Заказ сегодня, доставка завтра. Новое с завода.",
     "Commandez aujourd’hui, livraison demain. Neuf d’usine."
   ],
-  "ui.meridian.overview.vanillaAttachmentsSteadySupplyX": [
-    "Базовые обвесы, постоянные поставки по цене в {0:0.0} раза выше стоимости. Входит в общий дневной лимит с заказом штатного снаряжения.",
-    "Accessoires du jeu de base en stock régulier, à {0:0.0} fois leur valeur. La limite quotidienne est commune aux commandes standard."
-  ],
   "ui.meridian.orders.submitRequisition": [
     "Отправить заявку",
     "Envoyer la demande"
@@ -6769,5 +6765,72 @@
   "ui.solana.gift.autoPolicy": [
     "Проверка со следующего открытия магазина. 50₵ списываются только при заказе подарка; при нехватке денег ожидает. Если подарок уже получен вручную в этом периоде, платы нет. Доставка на следующий день; можно отключить в любое время.",
     "Vérification dès la prochaine ouverture. 50₵ prélevés uniquement lors du retrait ; attend si les fonds manquent. Aucun frais si le cadeau a déjà été retiré manuellement cette période. Livraison le lendemain ; désactivation possible à tout moment."
-  ]
+  ],
+  "companies.retail.workshop": [
+    "Откройте технику Джексона или сломанные машины I.",
+    "Débloquez les équipements de Jackson ou les machines en ruine I."
+  ],
+  "companies.retail.packaging": [
+    "Нужна техника Джексона или старт скупщика.",
+    "Nécessite les équipements de Jackson ou le départ Receleur."
+  ],
+  "companies.retail.chemist": [
+    "Нужен старт химика или вышедший на пенсию химик.",
+    "Nécessite le départ Chimiste ou le chimiste retraité."
+  ],
+  "companies.retail.printer": [
+    "Нужен 3D-принтер.",
+    "Imprimante 3D requise."
+  ],
+  "companies.retail.wine": [
+    "Нужны принтер и виноделие.",
+    "Imprimante et filière vinicole requises."
+  ],
+  "companies.retail.water": [
+    "Нужны очиститель воды и аквакультура.",
+    "Purificateur et aquaculture requis."
+  ],
+  "companies.retail.module": [
+    "Нужен программируемый модуль.",
+    "Module programmable requis."
+  ],
+  "companies.retail.organizer": [
+    "Нужен органайзер деталей.",
+    "Organiseur de pièces requis."
+  ],
+  "companies.retail.compactor": [
+    "Нужен пресс для лома.",
+    "Compacteur de ferraille requis."
+  ],
+  "companies.retail.spooler": [
+    "Нужен намотчик.",
+    "Enrouleur requis."
+  ],
+  "companies.retail.held": [
+    "Уже есть или заказано.",
+    "Déjà en stock ou en commande."
+  ],
+  "companies.retail.parts": [
+    "Детали и снаряжение входят в один заказ за день. Цена перепродаваемых деталей зависит от уровня.",
+    "Pièces et équipement partagent la commande du jour. Le tarif des pièces de revente dépend du palier."
+  ],
+  "companies.retail.permit1": [
+    "Нужна лицензия на оружие 1.",
+    "Permis d’armes 1 requis."
+  ],
+  "companies.retail.permit2": [
+    "Нужна лицензия на оружие 2.",
+    "Permis d’armes 2 requis."
+  ],
+  "companies.retail.permit3": [
+    "Нужна лицензия на оружие 3.",
+    "Permis d’armes 3 requis."
+  ],
+  "companies.retail.resaleName": ["Перепродажа · {0}", "Revente · {0}"],
+  "companies.retail.pureAlcohol": ["Спирт · 100%", "Alcool · 100%"],
+  "companies.retail.pureAcid": ["Кислота · 100%", "Acide · 100%"],
+  "companies.retail.pureBase": ["Щёлочь · 100%", "Base · 100%"],
+  "companies.retail.pureLipobondAgent": ["Липосвязывающий реагент · 100%", "Agent lipolien · 100%"],
+  "companies.retail.pureReducingAgent": ["Восстановитель · 100%", "Agent réducteur · 100%"],
+  "companies.retail.davreGrowth": ["Сотрудничество с Давре растёт в 1,8 раза быстрее. При включённом лимите максимум составляет 18 очков в день.\n", "La coopération avec Davre progresse 1,8 fois plus vite, avec un plafond de 18 points par jour si la limite est activée.\n"]
 }

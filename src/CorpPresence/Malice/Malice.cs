@@ -412,7 +412,7 @@ internal static partial class Malice
 			RunId = state.RunId,
 			WasOn = false
 		};
-		Notify(L.K("malice.malice.disabled.corporateMaliceOffMerchantUnion", "恶意巨企模式已关闭：商人联合和反抗军并回星际客联盟，订阅、代金券、助力点、撒该的账都清掉了。", "Corporate Malice is off: the Merchant Union and the Resistance are the Spacer Alliance again, and subscriptions, vouchers, support points and Zacchaeus's accounts are cleared."));
+		Notify(L.K("malice.malice.disabled.corporateMaliceOffMerchantUnion", "恶意巨企模式已关闭：商人联盟和反抗军并回星际客联盟，订阅、代金券、助力点、撒该的账都清掉了。", "Corporate Malice is off: the Merchant Union and the Resistance are the Spacer Alliance again, and subscriptions, vouchers, support points and Zacchaeus's accounts are cleared."));
 	}
 
 	private static void TryAutoRenew(Company c, CorpTerms t)

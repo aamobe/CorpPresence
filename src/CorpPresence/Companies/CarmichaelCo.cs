@@ -17,7 +17,7 @@ internal sealed class CarmichaelCo : Company
 
 	public const int SwapMax = 6;
 
-	public static readonly CatalogEntry[] Entries = new CatalogEntry[8]
+	public static readonly CatalogEntry[] Entries = new CatalogEntry[]
 	{
 		new CatalogEntry
 		{
@@ -76,7 +76,16 @@ internal sealed class CarmichaelCo : Company
 			Label = "正品免疫宁整箱（5 支）",
 			LabelKey = "companies.catalog.genuineImmunivaxCase5.name",
 			LabelEn = "Genuine Immunivax Case (5)"
-		}
+		},
+		PureReagents.Bottle("药品", 2, "mini_bottle", "alcohol", "companies.retail.pureAlcohol", "酒精 · 100%", "Alcohol · 100%"),
+		PureReagents.Bottle("药品", 2, "med_bottle_red", "acid", "companies.retail.pureAcid", "酸 · 100%", "Acid · 100%"),
+		PureReagents.Bottle("药品", 2, "med_bottle_blue", "base", "companies.retail.pureBase", "碱 · 100%", "Base · 100%"),
+		PureReagents.Bottle("药品", 2, "med_bottle_small_pink", "lipobond_agent", "companies.retail.pureLipobondAgent", "脱脂剂（脂合剂） · 100%", "Lipobond agent · 100%"),
+		RetailStock.Item("med_bottle_sulfur", "药品", 2, 100, RetailGate.Chemist, _ => PreBuildChemHelper.CreateSulfurBottle()),
+		RetailStock.Item("chemistry_guide_adv", "药品", 2, 120, RetailGate.Manual),
+		RetailStock.Item("med_bottle_saltpeter", "药品", 3, 150, RetailGate.Chemist, _ => PreBuildChemHelper.CreateSaltpeterBottle()),
+		RetailStock.Item("pipette", "药品", 1, 160),
+		RetailStock.Item("med_bottle_catalytic_culture", "药品", 2, 180, RetailGate.Chemist, _ => PreBuildChemHelper.CreateCatalyticCultureBottle()),
 	};
 
 	public const int EscapeCoop = 60;

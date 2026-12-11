@@ -72,18 +72,7 @@ internal static partial class CompanyWindow
 			break;
 		case 1:
 		{
-			int num2 = (MeridianCo.Parts.Length + 8 - 1) / 8;
-			Orders.PartsPage = Math.Max(0, Math.Min(Orders.PartsPage, num2 - 1));
-			if (Ui.Button(new Rect(rect2.xMax - 150f, rect2.y - 40f, 32f, 26f), "‹", theme.BtnStyle) && Orders.PartsPage > 0)
-			{
-				Orders.PartsPage--;
-			}
-			GUI.Label(new Rect(rect2.xMax - 116f, rect2.y - 40f, 80f, 26f), $"{Orders.PartsPage + 1}/{num2}", theme.Center);
-			if (Ui.Button(new Rect(rect2.xMax - 34f, rect2.y - 40f, 32f, 26f), "›", theme.BtnStyle) && Orders.PartsPage < num2 - 1)
-			{
-				Orders.PartsPage++;
-			}
-			DrawMeridianOrder(rect2, MeridianCo.Parts.Skip(Orders.PartsPage * 8).Take(8).ToArray(), (L.En ? L.K("ui.meridian.overview.vanillaAttachmentsSteadySupplyX", (System.FormattableString)$"Vanilla attachments, steady supply, at {MeridianCo.PartsRate:0.0}x value. Counts as the same daily order as standard issue.") : $"原版配件，稳定供货，按价值的 {MeridianCo.PartsRate:0.0} 倍。和制式订货算同一天的一单。"));
+			DrawMeridianOrder(rect2, MeridianCo.Parts, L.K("companies.retail.parts", "配件与制式装备共用当天订单。经销配件享受合作档位价。", "Parts share the daily order with standard equipment. Resale parts use your tier price."));
 			break;
 		}
 		case 2:
@@ -114,11 +103,7 @@ internal static partial class CompanyWindow
 		Ui.Fill(header, theme.Ink);
 		DrawOrderHeader(header, theme.InvBody, theme.InvCenter);
 		num4 += 30f;
-		float footerY = r.yMax - 44f;
-        int perPage = Math.Max(1, (int)((footerY - 28f - num4) / 36f));
-        int pageCount = Math.Max(1, (entries.Length + perPage - 1) / perPage);
-        Orders.Page = Math.Max(0, Math.Min(Orders.Page, pageCount - 1));
-        foreach (CatalogEntry catalogEntry in entries.Skip(Orders.Page * perPage).Take(perPage))
+		foreach (CatalogEntry catalogEntry in VisibleOrderRows(r, num4, entries))
 		{
 			Ui.Fill(new Rect(r.x, num4 + 33f, r.width, 1f), theme.Line);
 			var columns = OrderColumns(new Rect(r.x, num4, r.width, 34f));
@@ -155,14 +140,7 @@ internal static partial class CompanyWindow
 			GUI.Label(columns.Subtotal, (value > 0) ? $"{num5 * value}₵" : "—", theme.Center);
 			num4 += 36f;
 		}
-		if (pageCount > 1)
-        {
-            float navY = footerY - 26f;
-            if (Ui.Button(new Rect(r.x, navY, 32f, 22f), "‹", theme.BtnStyle)) Orders.Page = Math.Max(0, Orders.Page - 1);
-            GUI.Label(new Rect(r.x + 36f, navY, 70f, 22f), $"{Orders.Page + 1}/{pageCount}", theme.Center);
-            if (Ui.Button(new Rect(r.x + 110f, navY, 32f, 22f), "›", theme.BtnStyle)) Orders.Page = Math.Min(pageCount - 1, Orders.Page + 1);
-        }
-        int num6 = Orders.Cart.Sum((KeyValuePair<CatalogEntry, int> kv) => unitPrice(kv.Key) * kv.Value);
+		int num6 = Orders.Cart.Sum((KeyValuePair<CatalogEntry, int> kv) => unitPrice(kv.Key) * kv.Value);
 		float num7 = r.yMax - 44f;
 		GUI.Label(new Rect(r.x, num7, 200f, 22f), (L.En ? L.K("ui.meridian.equipmentOrder.total", (System.FormattableString)$"Total {num6}₵") : $"合计 {num6}₵"), theme.Price);
 		int cashDue = DrawCheckoutBalance(new Rect(r.x, num7 + 22f, r.width - 170f, 20f), num6);

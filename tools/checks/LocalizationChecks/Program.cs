@@ -300,6 +300,7 @@ Check("stable translations match legacy copy or current feature translations", (
     Equal(migration.Count, catalog.Count);
     foreach (var entry in migration) foreach (var locale in new[] { "ru", "fr" }) {
         string expected = HasNewAidCopy(entry.Key)
+            || entry.Key.StartsWith("companies.retail.", StringComparison.Ordinal)
             || entry.Key.StartsWith("diagnostics.report.", StringComparison.Ordinal)
             || entry.Key == "integration.hooks.load.inventoryDecodeFailed"
             || entry.Key.StartsWith("mango.", StringComparison.Ordinal)

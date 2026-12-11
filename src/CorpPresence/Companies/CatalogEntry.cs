@@ -7,6 +7,8 @@ namespace CorpPresence;
 internal sealed class CatalogEntry
 {
 	public string Id;
+	public Func<CompanyState, bool, string> Access { get; init; }
+	public int MaxPerOrder { get; init; } = int.MaxValue;
 
 	public string Page;
 
@@ -31,6 +33,7 @@ internal sealed class CatalogEntry
 	public int? FixedBaseValue;
 	public int? FixedListValue;
 	public bool IgnoreOrderRate;
+	public double? FixedOrderRate { get; init; }
 
 	private GameItem _sample;
 	private (string, int)[] _samplePermits;
@@ -70,7 +73,7 @@ internal sealed class CatalogEntry
 	// A factory is chosen with the definition, not from UI page labels at runtime.
 	public Func<string, GameItem> Factory { get; init; }
 
-	public GameItem Make() => Factory != null ? Factory(Id) : MakeDefault(Id);
+	public GameItem Make() => Access != null && !DirectoryMaster.Has<GameItem>(Id) ? null : Factory != null ? Factory(Id) : MakeDefault(Id);
 
 	internal static GameItem MakeDefault(string id) => Goods.MakeSpecial(id) ?? ItemRegistry.Create(id);
 

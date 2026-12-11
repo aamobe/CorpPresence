@@ -8,6 +8,32 @@ namespace CorpPresence.UI;
 
 internal static partial class CompanyWindow
 {
+	private static IEnumerable<CatalogEntry> VisibleOrderRows(Rect r, float firstY, CatalogEntry[] entries)
+	{
+		float navY = r.yMax - 70f;
+		int perPage = Math.Max(1, (int)((navY - firstY) / 36f));
+		int page = OrderPage(r.x, navY, entries.Length, perPage, _company.Id + "/" + _module);
+		return entries.Skip(page * perPage).Take(perPage);
+	}
+
+	private static int OrderPage(float x, float y, int count, int perPage, string key)
+	{
+		if (Orders.PageKey != key)
+		{
+			Orders.Page = 0;
+			Orders.PageKey = key;
+		}
+		int pages = Math.Max(1, (count + perPage - 1) / perPage);
+		Orders.Page = Math.Min(Orders.Page, pages - 1);
+		if (pages > 1)
+		{
+			if (Ui.Button(new Rect(x, y, 32f, 22f), "‹", _theme.BtnStyle)) Orders.Page = Math.Max(0, Orders.Page - 1);
+			GUI.Label(new Rect(x + 34f, y, 64f, 22f), $"{Orders.Page + 1}/{pages}", _theme.Center);
+			if (Ui.Button(new Rect(x + 100f, y, 32f, 22f), "›", _theme.BtnStyle)) Orders.Page = Math.Min(pages - 1, Orders.Page + 1);
+		}
+		return Orders.Page;
+	}
+
 	private static (Rect Item, Rect Unit, Rect Quantity, Rect Subtotal, Rect ListPrice) OrderColumns(Rect row)
 	{
 		const float listWidth = 78f;
@@ -38,6 +64,8 @@ internal static partial class CompanyWindow
 	private static void DrawOrderItem(Rect cell, CatalogEntry entry, CompanyState state, Theme theme)
 	{
 		string name = entry.Name();
+		if (entry.Page == "经销配件")
+			name = L.K("companies.retail.resaleName", (FormattableString)$"经销配件 · {name}", (FormattableString)$"Resale · {name}");
 		string quota = Services.LeftText(state, entry);
 		if (quota.Length == 0)
 		{

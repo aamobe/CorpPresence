@@ -124,6 +124,13 @@ internal static partial class CompanyWindow
 		GUI.Label(new Rect(r.x + 370f, r.y, r.width - 370f, 28f), flag3 ? L.K("ui.pastel.orders.orderTodayDeliveredTomorrow", "今天下单，明天送到", "Order today, delivered tomorrow") : L.K("ui.pastel.orders.alreadyOrderedToday", "今天已经下过单了", "Already ordered today"), theme.Small);
 		CatalogEntry[] array = PastelCo.Entries.Where((CatalogEntry e) => e.Page == Orders.Category).ToArray();
 		CatalogEntry catalogEntry = PastelSpecial();
+		int perPage = 3 * Math.Max(1, (int)((r.height - 64f) / 134f));
+		int page = OrderPage(r.x, r.yMax - 22f, array.Length, perPage, _company.Id + "/" + Orders.Category);
+		if (array.Length > perPage)
+		{
+			array = array.Skip(page * perPage).Take(perPage).ToArray();
+			r.height -= 26f;
+		}
 		int num2 = (array.Length + 2) / 3;
 		float num3 = (r.width - 18f) / 3f;
 		float num4 = Math.Min(136f, (r.height - 40f - (float)(6 * (num2 - 1))) / (float)Math.Max(1, num2));

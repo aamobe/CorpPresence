@@ -16,7 +16,7 @@ internal sealed partial class SpacerCo : Company
 
 	public const double RepToTrust = 0.5;
 
-	public static readonly CatalogEntry[] Entries = new CatalogEntry[27]
+	public static readonly CatalogEntry[] Entries = new CatalogEntry[]
 	{
 		new CatalogEntry
 		{
@@ -173,7 +173,29 @@ internal sealed partial class SpacerCo : Company
 			Page = "阵线",
 			MinTier = 2,
 			Label = "锚牌高能电池"
-		}
+		},
+		PureReagents.Bottle("码头", 1, "med_bottle_orange", "reducing_agent", "companies.retail.pureReducingAgent", "还原剂 · 100%", "Reducing agent · 100%"),
+		RetailStock.Item("glass_cullet", "码头", 1, 20),
+		RetailStock.Item("common_electronic_tray", "码头", 2, 800, RetailGate.Organizer, id => MaterialCompactorHelper.CreateCompactedFull(id)),
+		RetailStock.Item("compacted_junk", "码头", 2, 80, RetailGate.Compactor, id => MaterialCompactorHelper.CreateCompactedFull(id)),
+		RetailStock.Item("compacted_scrap_metal", "码头", 2, 240, RetailGate.Compactor, id => MaterialCompactorHelper.CreateCompactedFull(id)),
+		RetailStock.Item("filament_spool", "码头", 2, 300, RetailGate.Spooler, id => MaterialCompactorHelper.CreateCompactedFull(id)),
+		RetailStock.Item("screw_box", "码头", 2, 340, RetailGate.Organizer, id => MaterialCompactorHelper.CreateCompactedFull(id)),
+		RetailStock.Item("wire_spool", "码头", 2, 380, RetailGate.Spooler, id => MaterialCompactorHelper.CreateCompactedFull(id)),
+		RetailStock.Item("double_barrel_pistol_grip", "军械", 1, 35, RetailGate.Permit2),
+		RetailStock.Item("double_barrel_shotgun", "军械", 1, 150, RetailGate.Permit2),
+		RetailStock.Item("double_barrel_stock", "军械", 1, 35, RetailGate.Permit2),
+		RetailStock.Item("shotgun_ammo", "军械", 2, 50, RetailGate.Permit2),
+		RetailStock.Item("shotgun_ammo_nl", "军械", 2, 40, RetailGate.Permit2),
+		RetailStock.Item("stinger_smg", "军械", 2, 240, RetailGate.Permit2),
+		RetailStock.Item("stinger_smg_frame", "军械", 2, 140, RetailGate.Permit2),
+		RetailStock.Item("decker_smg", "军械", 3, 300, RetailGate.Permit3),
+		RetailStock.Item("decker_smg_frame", "军械", 3, 170, RetailGate.Permit3),
+		RetailStock.Item("grenade_ammo", "军械", 3, 110, RetailGate.Permit3),
+		RetailStock.Item("grenade_ammo_nl", "军械", 3, 80, RetailGate.Permit3),
+		RetailStock.Item("grenade_ammo_p", "军械", 3, 140, RetailGate.Permit3),
+		RetailStock.Item("grenade_ammo_s", "军械", 3, 180, RetailGate.Permit3),
+		RetailStock.Item("shotgun_ammo_p", "军械", 3, 60, RetailGate.Permit3),
 	};
 
 	public static readonly string[] MerchantExtras = new string[2] { "@anchor_cell", "@zhuoyue_battery" };
@@ -208,7 +230,7 @@ internal sealed partial class SpacerCo : Company
 			{
 				return L.K("companies.spacer.name.spacerAlliance", "星际客联盟", "Spacer Alliance");
 			}
-			return L.K("companies.spacer.name.merchantUnion", "商人联合", "Merchant Union");
+			return L.K("companies.spacer.name.merchantUnion", "商人联盟", "Merchant Union");
 		}
 	}
 
@@ -284,13 +306,12 @@ internal sealed partial class SpacerCo : Company
 		return list;
 	}
 
-	public static IEnumerable<CatalogEntry> PageEntries(string page)
+	public static IEnumerable<CatalogEntry> PageEntries(string page) => PageEntries(page, Settings.MaliceMode);
+
+	internal static IEnumerable<CatalogEntry> PageEntries(string page, bool malice)
 	{
-		if (!Settings.MaliceMode || !(page == "码头"))
-		{
-			return Entries.Where((CatalogEntry e) => e.Page == page);
-		}
-		return Entries.Where((CatalogEntry e) => e.Page == "码头" || MerchantExtras.Contains(e.Id));
+		if (!malice) return Entries.Where(e => e.Page == page);
+		return page == "码头" ? Entries.Where(e => e.Page == page || MerchantExtras.Contains(e.Id)) : Enumerable.Empty<CatalogEntry>();
 	}
 
 	private static GameItem MakeCatalogGun(string id) => Goods.Has(id.Substring(1))

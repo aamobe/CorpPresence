@@ -61,7 +61,7 @@ internal sealed class MeridianCo : Company
 		}
 	};
 
-	public static readonly CatalogEntry[] Parts = new CatalogEntry[16]
+	public static readonly CatalogEntry[] Parts = new CatalogEntry[]
 	{
 		new CatalogEntry
 		{
@@ -142,7 +142,10 @@ internal sealed class MeridianCo : Company
 		{
 			Id = "mag_10mm_smg_box",
 			Page = "配件"
-		}
+		},
+		RetailStock.Item("grip_express", "经销配件", 1, 50, RetailGate.Permit1),
+		RetailStock.Item("scope_compact", "经销配件", 2, 100, RetailGate.Permit2),
+		RetailStock.Item("scope_variable", "经销配件", 3, 140, RetailGate.Permit3),
 	};
 
 	private static readonly CatalogEntry[] AllEntries = Entries.Concat(Parts).ToArray();
@@ -191,7 +194,7 @@ internal sealed class MeridianCo : Company
 
 	public static double PartsRate => Settings.OrderMarkup;
 
-	protected override double OrderPriceRate(CatalogEntry entry, CompanyState state) => Array.IndexOf(Parts, entry) >= 0 ? PartsRate : base.OrderPriceRate(entry, state);
+	protected override double OrderPriceRate(CatalogEntry entry, CompanyState state) => entry.Page == "配件" ? PartsRate : base.OrderPriceRate(entry, state);
 
 	protected override string ContentOrderError(CatalogEntry entry) => Rosen.SaleBlocked(entry.Id);
 
