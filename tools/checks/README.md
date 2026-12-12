@@ -24,5 +24,6 @@
 
 - `SolanaGiftChecks`：索拉纳自动代领扣款、跨期、失败重试、手动互斥和存档往返检查。
 
-- `AutomationChecks`：保留的手动、改装夜班、涡轮、备料和重复读档行为。
-- `IndustrialRetirementChecks`：针对当前待发布 DLL 的工业节点移除、普通内容保留和锻台槽位迁移，不执行游戏实物解码。
+- `FactionPaymentChecks` 需要本机 Managed，在独立进程中核对原版钱包、巨企订阅和返券、商人联盟与反抗军收支、自动续订和内存读档。详见[阵营对账](../../docs/changes/verify-company-quality/evidence.md)。
+- `AutomationChecks` 覆盖手动、改装夜班、涡轮、备料、重复读档，以及金属锭多重拖放判定和电子元件回调移除。
+- `IndustrialRetirementChecks` 使用待测 DLL 检查工业节点移除、普通内容保留、锻台槽位迁移及回收格只取限制。离线调用原版寻槽和网格恢复方法，不执行游戏完整解码或界面绘制。

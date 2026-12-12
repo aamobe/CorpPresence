@@ -37,10 +37,12 @@ nodes = new() { outer, Node(11, "corp_presence_powder_box") };
 Migrate(nodes);
 Check(nodes.Count == 0, "Empty nested industrial containers retained");
 
-var anvil = Node(20, "corp_presence_forge_anvil", (21, 2), (22, 4), (23, 6));
-nodes = new() { anvil, Node(21, "energy_credit"), Node(22, "corp_presence_custom_saber"), Node(23, "metal_ingot") };
+var anvil = Node(20, "corp_presence_forge_anvil", (21, 2), (24, 3), (22, 4), (25, 5), (23, 6));
+nodes = new() { anvil, Node(21, "energy_credit"), Node(22, "corp_presence_custom_saber"), Node(23, "metal_ingot"),
+    Node(24, "metal_ingot"), Node(25, "common_electronic") };
 Migrate(nodes, true);
-Check(anvil.childItemInventoryNode.SequenceEqual(new[] { 2, 5, 7 }), "Preview anvil contents mapped incorrectly");
+Check(anvil.childItemInventoryNode.SequenceEqual(new[] { 2, 8, 5, 9, 7 })
+    && anvil.childItems.SequenceEqual(new long[] { 21, 24, 22, 25, 23 }), "Preview anvil contents mapped incorrectly");
 first = JsonConvert.SerializeObject(nodes);
 Migrate(nodes, true);
 Check(first == JsonConvert.SerializeObject(nodes), "Anvil slots remapped twice");
@@ -81,4 +83,5 @@ first = JsonConvert.SerializeObject(nodes);
 bool rejected = false;
 try { Migrate(nodes, true); } catch (TargetInvocationException) { rejected = true; }
 Check(rejected && first == JsonConvert.SerializeObject(nodes), "Invalid migration partially changed the graph");
-Console.WriteLine($"PASS {passed} retirement checks against the built mod and native save types (no game runtime test)");
+RecoverySlotChecks.Run(retirement, Check);
+Console.WriteLine($"PASS {passed} retirement checks against the built mod and native inventory and save types (no game runtime test)");

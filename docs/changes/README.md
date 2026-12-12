@@ -4,6 +4,8 @@
 
 ## 实施与验收进行中
 
+- [公司增强质量提升复审](verify-company-quality/proposal.md) · 1.4.3 电话交易与 1.4.4 阵营结算已完成离线对照，游戏内验收待确认。[首批任务](verify-company-quality/tasks.md) · [验证记录](verify-company-quality/evidence.md)
+
 - [移除整条工业线](remove-industrial-line.md) · 删除玩法与设置，旧档清理和锻台兼容；待游戏验收。
 
 - [自动化加工与设备订货页修复](automation-and-order-layout.md) · 保留按钮加工、接入涡轮及分页；待游戏验收。

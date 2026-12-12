@@ -141,7 +141,7 @@ internal static class MachineUpgrade
 		{
 			if (kind == Ingot && t.identifier == ProductionWorkBay.ItemId) ProductionWorkBay.Upgrade(s, t);
 			else WorkshopCycle.Run(t, () => { if (Ours(s, t)) Apply(s, t, kind); });
-		});
+		}, isIngot: kind == Ingot);
 		bool Ours(GameItem s, GameItem t)
 		{
 			try

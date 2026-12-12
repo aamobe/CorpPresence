@@ -29,8 +29,59 @@ class DialogUIManager {public void CurrentClientLeave(){}}
 class StoreUIManager {public static StoreUIManager Instance;public void Notify(string message){}}
 static partial class CompanyVisitors {private static int Day=>StoreStation.Day;public static Action Receipt(Company c,CompanyState s,List<Order> orders)=>CreateDeliveryReceipt(c,s,orders,false);}
 static partial class Services {private static int _closedDay=-1;private static bool _nightlyRunning;private static int Day=>StoreStation.Day;public static Func<string> PayHook;public static string Pay(Company c,int fee,string kind)=>PayHook?.Invoke();}
-static class CompanyMoney {public static void DeliverCash(PlayerStore store,Order o){o.Cash=0;}}
-static class OrderContents {public static void ExpandModBoxes(Order o,Func<string> roll){}}
+class PlayerStore
+{
+    public List<(string, int)> ActivePermits = new();
+    public int contrabandMarkupLow = 35, contrabandMarkupMid = 70, contrabandMarkupHigh = 100, contrabandMarkupCritial = 150;
+    public string runID = "run";
+    public Dictionary<string, string> modData = new();
+    public static PlayerStore Instance => SaveSlot.CurrentStore;
+    public void AddNightLog(string text, string color = null) { }
+    public Client currentClientInstance;
+
+    public static List<GameItem> Placed = new();
+    public readonly List<(GameItem Crate, string[] Packed)> PlacementAttempts = new();
+    public bool RefusePlacement;
+    public Action AfterPlacement;
+    public bool TryAddDirectSellingItemToTable(GameItem crate, bool isOwend)
+    {
+        // 名片等直接落柜的单件没有箱内库存。
+        PlacementAttempts.Add((crate, crate.Inner?.childItems.Select(i => i.identifier).ToArray() ?? []));
+        if (RefusePlacement) return false;
+        Placed.Add(crate);
+        crate.parentInventory = new GameInventory();
+        AfterPlacement?.Invoke();
+        return true;
+    }
+
+    public int Cash, CreditAttempts, Credits;
+    public Action BeforeCredit, AfterCredit;
+    public void PayMoney(int amount, bool playRegisterSound) => Cash -= amount;
+    public void ModCash(int amount, bool playSound)
+    {
+        CreditAttempts++;
+        if (playSound) throw new InvalidOperationException("Unexpected native audio");
+        BeforeCredit?.Invoke();
+        Cash += amount;
+        Credits++;
+        AfterCredit?.Invoke();
+    }
+}
+class EmporiumAudioPlayer
+{
+    public static EmporiumAudioPlayer Instance;
+    public void PlayRegister() { }
+}
+class NegociationUIManager
+{
+    public static NegociationUIManager Instance;
+    public RegisterAudio audioSourceCashRegister;
+}
+class RegisterAudio
+{
+    public Action OnPlay;
+    public void Play() => OnPlay?.Invoke();
+}
 class Character {public GameItem MakeItem(string id)=>Goods.Factory();}
 static class Engine {public static Character Find(string id)=>null;}
 }

@@ -298,7 +298,7 @@ internal static partial class Forge
 		((MachineryPanelRow)contentWindow.childElement).Add(oldCoilPanel);
 		MachineHelper.SetupManualSlot(gameSlotInventory);
 		GameItem machine = Empty().SetContentWindow(contentWindow);
-		machine.onLoaded += _ => oldCoilPanel.SetHidden(oldCoil.childItems.Count == 0);
+		IndustrialRetirement.BindRecoveryPanels(machine, (oldCoilPanel, oldCoil));
 		machine.EnableTag("CONTAINER_TAG");
 		machine.EnableTag("STANDARD_MACHINE_TAG");
 		MachineHelper.SetupBatterySlot(battery, machine);

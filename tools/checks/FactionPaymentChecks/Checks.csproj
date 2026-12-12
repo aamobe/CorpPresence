@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SourceRootPath>../../../src/CorpPresence</SourceRootPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(SourceRootPath)/Companies/Services.Payment.cs;$(SourceRootPath)/Companies/CompanyMoney.cs;$(SourceRootPath)/Companies/CompanyState.cs;$(SourceRootPath)/Companies/Order.cs;$(SourceRootPath)/Companies/Visitor.cs" />
+    <Compile Include="$(SourceRootPath)/Malice/Malice.cs;$(SourceRootPath)/Malice/Rebels.cs;$(SourceRootPath)/Malice/CorpTerms.cs;$(SourceRootPath)/Malice/MaliceState.cs;$(SourceRootPath)/Malice/EnvoyState.cs;$(SourceRootPath)/Malice/EnvoyVisit.cs;$(SourceRootPath)/Malice/RebelState.cs" />
+    <Compile Include="$(SourceRootPath)/Persistence/SaveSlot.cs;$(SourceRootPath)/Persistence/SaveBinding.cs;$(SourceRootPath)/Persistence/Json.cs" />
+    <Reference Include="$(GameManaged)/Assembly-CSharp.dll;$(GameManaged)/Newtonsoft.Json.dll;$(GameManaged)/UnityEngine*.dll;$(GameManaged)/0Harmony.dll" />
+  </ItemGroup>
+</Project>

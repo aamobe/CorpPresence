@@ -10,6 +10,7 @@
 
 | 工具 | 用途 | 是否启动游戏 |
 | --- | --- | --- |
+| [FactionPaymentChecks](checks/FactionPaymentChecks) | 链接巨企、反抗军、支付及存档代码，用隔离的原版钱包检查订阅、留租、抵券、返券、助力点与跨档读取。文案、剧情、合作度回调和公司定义用替身 | 否 |
 | [AquacultureFlowChecks](checks/AquacultureFlowChecks) | 银血水检列表隔离与延后死亡检查、逐件配送提交；直接编译流程辅助类 | 否 |
 | [SealerChecks](checks/SealerChecks) | 水产封装配方、模式标签恢复、满输出与普通电池失败回滚；库存、水和供电为替身 | 否 |
 | [GameResourcesChecks](checks/GameResourcesChecks) | 检查包括韩语在内的启动语言映射及切换等待；使用真实GameResources与游戏边界替代 | 否 |

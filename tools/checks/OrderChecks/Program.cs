@@ -171,3 +171,6 @@ foreach (double factor in new[] { 1.0, 1.5 }) {
 }
 Console.WriteLine("PASS five fixed supplies at Gold/Black Gold tiers and different corporate multipliers");
 CorpPresence.Malice.Envoy.Factor = 1;
+
+OrderQuoteChecks.Run();
+OrderSaveChecks.Run();

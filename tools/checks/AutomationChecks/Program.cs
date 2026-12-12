@@ -1,1 +1,2 @@
 AutomationChecks.Run();
+UpgradeTargetingChecks.Run();

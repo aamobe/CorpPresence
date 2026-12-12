@@ -6,6 +6,7 @@
 
 | 日期 | 决定 | 状态 | 覆盖范围 |
 | --- | --- | --- | --- |
+| 2026-12-12 | [先验证交易链，再决定是否替换内部实现](verify-before-replacing-framework.md) | 首批试行 | 电话订购、付款保存、余单配送及后续重构条件 |
 | 2026-11-10 | [以工坊订阅版为基准，并从反编译结果补回源码](restore-source-from-subscription-build.md) | 接受 | `src/CorpPresence/Production/RatWheel*.cs`、`UI/Theme.cs`、`UI/CompanyWindow.Pastel.cs`、发布流程 |
 | 2026-11-11 | [按总方案的布局整理文档，只归位、不重写](adopt-plan-layout-for-docs.md) | 接受 | `docs/` 目录结构、`AGENTS.md` |
 | 2026-11-11 | [先验证模块生命周期再抽取共性](pilot-internal-lifecycle-before-extraction.md) | 拟议 | Main、Malice 安装、原版事件接入 |

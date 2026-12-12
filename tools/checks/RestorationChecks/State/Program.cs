@@ -100,6 +100,104 @@ Check("value callback changing generation fails closed", () => { Goods.Factory=(
 Check("session invalidated by raw binding replacement", () => {var s=StoreSession.Capture(); Assert(s.IsCurrent); SaveSlot.CurrentStore.modData["CorpPresence"]="new"; Assert(!s.IsCurrent);});
 Check("reset releases sample once", () => { var sample=new GameItem(); Goods.Factory=()=>sample; Entry().BaseValue(); CatalogPricing.Reset(); CatalogPricing.Reset(); Assert(sample.DestroyCount==1); });
 Check("language is resolved from current sample", () => { var e=Entry(); L.En=false; Assert(e.Name()=="中文"); L.En=true; Assert(e.Name()=="English"); });
+Check("bundle quotes reuse a live sample, invalidate on day change and retry a failed factory", () =>
+{
+    StoreStation.Day = 20;
+    var original = new GameItem { identifier = "quality_sample", Value = 100 };
+    var replacement = new GameItem { identifier = "quality_sample", Value = 100 };
+    var samples = new Queue<GameItem>(new[] { original, null, replacement });
+    var entry = new CatalogEntry
+    {
+        Id = original.identifier,
+        Bundle = 2,
+        WindowDays = 7,
+        Factory = _ => samples.Dequeue()
+    };
+    try
+    {
+        Assert(entry.BaseValue() == 200 && entry.ListValue() == 200 && entry.Limit() == 5);
+        int initial = entry.Quote(1.10);
+        original.EventPercent = 20;
+        int changed = entry.Quote(1.10);
+        Assert(initial == 220 && changed == 264 && entry.ListValue() == 240);
+        Assert(entry.BaseValue() == 200 && samples.Count == 2 && original.DestroyCount == 0);
+        StoreStation.Day++;
+        Assert(entry.Quote(1.10) == 0 && original.DestroyCount == 1 && samples.Count == 1);
+        Assert(entry.Quote(1.10) == initial && samples.Count == 0);
+        Console.WriteLine($"catalog: {entry.Id} bundle={entry.Bundle} initial={initial} event={changed} retry={initial}");
+    }
+    finally { CatalogPricing.Release(entry); }
+    Assert(original.DestroyCount == 1 && replacement.DestroyCount == 1);
+});
+
+Check("catalog quote rounds the bundle once and refuses overflow without losing the sample", () =>
+{
+    var sample = new GameItem { Value = 5 };
+    var entry = new CatalogEntry { Id = "rounding", Bundle = 2, Factory = _ => sample };
+    try
+    {
+        Assert(entry.Quote(1.25) == 12);
+        sample.Value = 7;
+        Assert(entry.Quote(1.25) == 18);
+        sample.Value = 3;
+        Assert(entry.Quote(1.10) == 7);
+        Assert(entry.Quote(int.MaxValue) == 0);
+        Assert(entry.Quote(1) == 6 && sample.DestroyCount == 0);
+    }
+    finally { CatalogPricing.Release(entry); }
+});
+
+Check("catalog cleanup retries after a callback error and respects inventory ownership", () =>
+{
+    CatalogPricing.Reset();
+    var discarded = new GameItem { OnDestroy = () => throw new Exception("after destruction") };
+    var transferred = new GameItem();
+    var entry = new CatalogEntry { Id = "discard", Factory = _ => discarded };
+    var other = new CatalogEntry { Id = "transfer", Factory = _ => transferred };
+    Assert(entry.ListValue() > 0 && other.ListValue() > 0);
+    transferred.parentInventory = new GameInventory();
+    CatalogPricing.Reset();
+    var counters = new List<MaintenanceCounter>();
+    CatalogPricing.AppendDiagnostics(counters);
+    Assert(counters.Single(c => c.Name == "catalog.samples").Value == 1);
+    CatalogPricing.ReleaseExpiredSamples();
+    counters.Clear();
+    CatalogPricing.AppendDiagnostics(counters);
+    Assert(counters.Single(c => c.Name == "catalog.samples").Value == 0);
+    Assert(discarded.DestroyCount == 1 && transferred.DestroyCount == 0);
+});
+
+Check("a deferred save cannot follow a menu transition back into the same store", () =>
+{
+    var store = SaveSlot.CurrentStore;
+    var root = CorpState.Current;
+    int stale = 0, fresh = 0;
+    Assert(CompanyTransaction.TryEnter(store));
+    try
+    {
+        Assert(CompanyTransaction.DeferSave(store, () => stale++));
+        StoreSession.Invalidate();
+        SaveSlot.CurrentStore = new PlayerStore { runID = "B" };
+        CorpState.Current = new CorpState(SaveSlot.CurrentStore) { RunId = "B" };
+        Assert(!CompanyTransaction.DeferSave(SaveSlot.CurrentStore, () => stale++));
+        SaveSlot.CurrentStore = store;
+        CorpState.Current = root;
+        Assert(!CompanyTransaction.DeferSave(store, () => stale++));
+    }
+    finally { CompanyTransaction.Exit(); }
+    Assert(stale == 0);
+
+    Assert(CompanyTransaction.TryEnter(store));
+    try
+    {
+        Assert(CompanyTransaction.DeferSave(store, () => fresh++));
+        Assert(CompanyTransaction.DeferSave(store, () => fresh++));
+        Assert(fresh == 0);
+    }
+    finally { CompanyTransaction.Exit(); }
+    Assert(fresh == 1 && stale == 0);
+});
+
 Check("empty crate burst drains in FIFO slices, pauses during dragging and ignores refilled crates", () =>
 {
     Crates.Reset();
@@ -364,6 +462,7 @@ Check("receipt from save A cannot place goods or settle orders in save B", () =>
 {
     PlayerStore.Placed.Clear();
     var company = new Company();
+    var originalStore = SaveSlot.CurrentStore;
     var original = new CompanyState();
     var order = new Order { Items = new() { "a" }, Cash = 20 };
     original.Orders.Add(order);
@@ -377,6 +476,7 @@ Check("receipt from save A cannot place goods or settle orders in save B", () =>
         CorpState.Current.Companies[company.Id] = current;
         receipt();
         Assert(PlayerStore.Placed.Count == 0 && current.Orders.Count == 0);
+        Assert(originalStore.CreditAttempts == 0 && SaveSlot.CurrentStore.CreditAttempts == 0);
         Assert(original.Orders.Contains(order) && order.Items.Count == 1 && order.Cash == 20);
     });
 });
@@ -417,9 +517,10 @@ Check("diagnostics distinguish a missing local factory and identify its item", (
     Assert(counters.Single(counter => counter.Name == "items.resolvable").Value == ItemIdentity.All.Count - 1);
 }));
 
+DeliveryChecks.Run(Check);
+
 Console.WriteLine($"{passed} passed, {failed} failed"); return failed==0?0:1;
 namespace CorpPresence {
-class PlayerStore {public List<(string,int)> ActivePermits=new(); public int contrabandMarkupLow=35, contrabandMarkupMid=70, contrabandMarkupHigh=100, contrabandMarkupCritial=150;public string runID="run"; public Dictionary<string,string> modData=new();public static PlayerStore Instance=>SaveSlot.CurrentStore;public void AddNightLog(string text,string color=null){}public Client currentClientInstance; public static List<GameItem> Placed=new();public bool RefusePlacement; public bool TryAddDirectSellingItemToTable(GameItem crate,bool isOwend){if(RefusePlacement)return false;Placed.Add(crate);crate.parentInventory=new GameInventory();return true;}}
 static class SaveSlot {public static PlayerStore CurrentStore;public static bool CanWrite(string key)=>true;}
 static class GameResources {public static bool Ready=true;public static long Generation;}
 class CorpState {public bool LegacyIndustrialLayout => false;public static CorpState Current;public string RunId="run";public Dictionary<string,CompanyState> Companies=new();SaveBinding binding; public CorpState(PlayerStore s){binding=new SaveBinding(s,"CorpPresence");} public bool IsBoundTo(PlayerStore s)=>binding.Matches(s);public static CorpState Get()=>Current;}
@@ -435,7 +536,18 @@ static class PastelCo {public const int TrafficFee=10,RebatePeriod=7;public stat
 class CarmichaelCo:Company {public static GameItem MakeGenuine(string id)=>Goods.Factory();}
 static class MeridianCo {public static GameItem MakeNew(string id)=>Goods.Factory();public static GameItem MakeRefurbished(string id)=>Goods.Factory();}
 static class DavreCo {public static GameItem MakePrebuilt(string id)=>Goods.Factory();}
-class SpacerCo:Company {public const int MutualFee=10;public static GameItem MakeGun(string id)=>Goods.Factory();public static string RollModBox()=>"a";}
+class SpacerCo : Company
+{
+    public const int MutualFee = 10;
+    public static GameItem MakeGun(string id) => Goods.Factory();
+    public static int Rolls;
+    public static Func<List<string>> Roll;
+    public static List<string> RollModBox()
+    {
+        Rolls++;
+        return Roll?.Invoke();
+    }
+}
 static class Settings {public static bool OrderEvents=true,OrderLimits=true,MaliceMode;}
 static class L
 {

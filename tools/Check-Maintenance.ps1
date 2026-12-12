@@ -51,7 +51,7 @@ try {
  $definitionsRoot=Join-Path $runRoot 'ItemDefinitionChecks'
  Invoke-Check 'ItemDefinitionChecks-build' 'compile-test' $sdk @('build',(Join-Path $PSScriptRoot 'checks/ItemDefinitionChecks/Checks.csproj'),'--artifacts-path',$definitionsRoot)
  Invoke-Check 'ItemDefinitionChecks' 'compiled-content' $sdk @((Join-Path $definitionsRoot 'bin/Checks/debug/Checks.dll'),$regular,$managed)
- foreach($name in @('AutomationChecks','IndustrialRetirementChecks','SolanaGiftChecks','ItemAuthoringChecks','ItemTagChecks','MaintenanceChecks','ExtensionChecks','HostChecks','SpacerModValuesChecks','PaymentChecks','OrderChecks','RuntimeLifetimeChecks','SaveStateChecks','MangoGiftChecks','WasteBatteryChecks', 'UfoBackpackChecks', 'FufuDollChecks','FufuPatchChecks','ItemChecks','LoadLifecycleChecks')){
+ foreach($name in @('AutomationChecks','IndustrialRetirementChecks','SolanaGiftChecks','ItemAuthoringChecks','ItemTagChecks','MaintenanceChecks','ExtensionChecks','HostChecks','SpacerModValuesChecks','PaymentChecks','FactionPaymentChecks','OrderChecks','RuntimeLifetimeChecks','SaveStateChecks','MangoGiftChecks','WasteBatteryChecks', 'UfoBackpackChecks', 'FufuDollChecks','FufuPatchChecks','ItemChecks','LoadLifecycleChecks')){
   $checkRoot=Join-Path $runRoot $name
   Invoke-Check "$name-build" 'compile-test' $sdk @('build',(Join-Path $PSScriptRoot "checks/$name/Checks.csproj"),'--artifacts-path',$checkRoot,"-p:GameManaged=$managed","-p:CompiledAssembly=$regular",'-p:UseSharedCompilation=false')
   $checkArgs=@((Join-Path $checkRoot 'bin/Checks/debug/Checks.dll'))

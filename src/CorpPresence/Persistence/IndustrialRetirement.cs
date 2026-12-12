@@ -86,27 +86,43 @@ internal static partial class IndustrialRetirement
         }
     }
 
+    // 隐藏面板仍参与原版寻槽。只锁新放入，读档按原索引恢复，已有物品仍能取出。
+    internal static void BindRecoveryPanels(GameItem item, params (MachineryPanel Panel, GameInventory Slot)[] bays)
+    {
+        foreach (var (_, slot) in bays)
+        {
+            slot.overrideLockInsert = true;
+            slot.mayInventoryAddItemFunc = (_, _) => false;
+        }
+
+        void Refresh()
+        {
+            foreach (var (panel, slot) in bays)
+            {
+                bool empty = slot.childItems.Count == 0;
+                if (panel.isHidden != empty) panel.SetHidden(empty);
+            }
+        }
+
+        // 不在拖出回调中重排窗口，以免改变当前鼠标落点。
+        item.onLoaded += _ => Refresh();
+        item.contentWindow.openCallback += Refresh;
+        Refresh();
+    }
+
     internal static GameItem RecoveryShell()
     {
-        var panels = new MachineryPanel[32];
-        for (int i = 0; i < panels.Length; i++)
+        var bays = new (MachineryPanel Panel, GameInventory Slot)[32];
+        for (int i = 0; i < bays.Length; i++)
         {
             var storage = new GameGridScrollableInventory(32, 8, 64);
-            panels[i] = MachineHelper.Panel((i + 1).ToString(), storage, "recovery_" + i);
+            bays[i] = (MachineHelper.Panel((i + 1).ToString(), storage, "recovery_" + i).SetHidden(true), storage);
         }
-        var item = ItemDirectory.CreateEmptyItem().SetContentWindow(MachineHelper.CreateMachineryWindow(true, panels));
+        var item = ItemDirectory.CreateEmptyItem().SetContentWindow(
+            MachineHelper.CreateMachineryWindow(true, bays.Select(b => b.Panel).ToArray()));
         item.EnableTag("CONTAINER_TAG");
-        item.onLoaded += _ =>
-        {
-            item.SetName(Goods.NameOf(RecoveryKey));
-            var row = (MachineryPanelRow)item.contentWindow.childElement;
-            foreach (var panel in row.Panels)
-            {
-                var slots = new List<GraphNodeStorage>();
-                panel.CollectStorage(slots);
-                panel.SetHidden(slots.OfType<GameInventory>().All(s => s.childItems.Count == 0));
-            }
-        };
+        BindRecoveryPanels(item, bays);
+        item.onLoaded += _ => item.SetName(Goods.NameOf(RecoveryKey));
         return item;
     }
 
@@ -114,13 +130,15 @@ internal static partial class IndustrialRetirement
     {
         ProductionStaging.Attach(machine, "forge_anvil");
         var row = (MachineryPanelRow)machine.contentWindow.childElement;
-        for (int i = 0; i < 2; i++)
+        var bays = new (MachineryPanel Panel, GameInventory Slot)[2];
+        for (int i = 0; i < bays.Length; i++)
         {
             var slot = new GameGridInventory(ProductionTraySize.Width, ProductionTraySize.Height);
-            var panel = MachineHelper.Panel("回收物品", slot, "legacy_" + i);
+            var panel = MachineHelper.Panel("回收物品", slot, "legacy_" + i).SetHidden(true);
             row.Add(panel);
-            machine.onLoaded += _ => panel.SetHidden(slot.childItems.Count == 0);
+            bays[i] = (panel, slot);
         }
+        BindRecoveryPanels(machine, bays);
         // New anvils in old preview saves must never be remapped on their next load.
         machine.EnableTag(AnvilMarker);
     }

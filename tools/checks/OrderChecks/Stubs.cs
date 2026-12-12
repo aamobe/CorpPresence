@@ -9,7 +9,9 @@ readonly struct StoreSession
 }
 class TestCompany : Company {
  public string EntryError;
- public override string Id => "test";
+ public string TestId = "test";
+ public CompanyState SeparateState;
+ public override string Id => TestId;
  public override string Name => "Test";
  public override string CharacterId => "test";
  public override long PhoneNumber => 1;
@@ -46,13 +48,21 @@ class CatalogEntry {
  public string[] Contents;
  public string Id = "item";
  public int WindowDays = 7, Bundle = 1, MinTier = 1, Quota = 10;
- public int BaseValue() => 100; public int FixedValue = 100; public int Quote(double rate) => (int)Math.Round(FixedValue * rate);
+ public int BaseValue() => 100;
+ public int FixedValue = 100;
+ public Action<int> Quoted;
+ public int Quote(double rate)
+ {
+     int result = (int)Math.Round(FixedValue * rate);
+     Quoted?.Invoke(result);
+     return result;
+ }
  public int Limit() => Quota;
  public string Name() => Id;
 }
 static class Companies {
  public static CompanyState State = new();
- public static CompanyState StateOf(Company c) => State;
+ public static CompanyState StateOf(Company c) => (c as TestCompany)?.SeparateState ?? State;
 }
 static class Ext {
  public static T Ask<T>(string name,Func<T> action,T fallback) => action();
@@ -104,7 +114,10 @@ class PlayerStore {
 class EmporiumAudioPlayer {public static EmporiumAudioPlayer Instance=null;public void PlayRegister(){}}
 class NegociationUIManager {public static NegociationUIManager Instance=null;public Audio audioSourceCashRegister=null;}
 class Audio {public void Play(){}}
-static class MaintenanceDiagnostics {public static void Record(string source,string stage,string code,Exception error){}}
+static class MaintenanceDiagnostics {
+ public static string LastFault;
+ public static void Record(string source,string stage,string code,Exception error) => LastFault = $"{source}/{stage}:{code}";
+}
 
 class GameItem { public string identifier;
  public int Capacity; public Dictionary<string,int> Parts = new();
