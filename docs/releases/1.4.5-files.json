@@ -1,0 +1,35 @@
+{
+  "version": "1.4.5",
+  "sourceRevision": "d1f2f90f17b4c5d6855dcec2c0a771bb173cb6bc",
+  "tag": "v1.4.5",
+  "workshopItem": "3828913695",
+  "files": [
+    {
+      "path": "CorpPresence.dll",
+      "bytes": 8733184,
+      "sha256": "8305455B3219289C0B2E7CE118756A490E838901391888D1D33FD77EEE94069C"
+    },
+    {
+      "path": "Localization/en.csv",
+      "bytes": 181086,
+      "sha256": "6DB33E2E699FC333FBF6EBD53A60F59476AECDF1BC9B1725F4A5CE78610AD4A9"
+    },
+    {
+      "path": "Localization/fr.csv",
+      "bytes": 207519,
+      "sha256": "679000207B6CFD3384DEEF3B58531CA53DF0F11E12E7C66DE85B73D48D6D5C08"
+    },
+    {
+      "path": "Localization/ru.csv",
+      "bytes": 265544,
+      "sha256": "9C4290B06264652E130CECEB6261A484C9D55C6352119B81A8D96F2AB412AC66"
+    },
+    {
+      "path": "manifest.xml",
+      "bytes": 709,
+      "sha256": "B1CB390BCDF399949CA8BE5E7489C94CCEC47EF37B1019F3044B71EB107243A4"
+    }
+  ],
+  "recoveredSourceRevision": "238ff9f9714e4c6da13ef4f1c14543b695583387",
+  "evidence": "Installed Steam Workshop subscription. The tag points to recovered source, not the original build commit."
+}
