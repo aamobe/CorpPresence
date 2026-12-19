@@ -162,6 +162,9 @@ internal static class ItemRegistry
 	public static bool IsAvailable(string id) => id != null
 		&& ResolveFailure(id, ItemIdentity.Find(id, null) != null, out _) == null;
 
+	internal static bool IsFactoryReplacement(string reason) =>
+		reason is "local_factory_replaced" or "global_factory_replaced";
+
 	private static string ResolveFailure(string id, bool companyItem, out Exception error)
 	{
 		error = null;
@@ -313,7 +316,8 @@ internal static class ItemRegistry
 			string reason = ResolveFailure(id, companyItem: true, out var error);
 			if (reason == null) continue;
 			Report("decode", reason, error, id);
-			Warn("decode:" + id + ":" + reason, "读档时公司物品工厂不可用：" + id + " (" + reason + ")");
+			if (!IsFactoryReplacement(reason))
+				Warn("decode:" + id + ":" + reason, "[维护信息] 读档时公司物品工厂不可用：" + id + " (" + reason + ")");
 			try { CompanyDecodeWarning?.Invoke(id, reason, error); } catch { }
 		}
 		foreach (SaveItemNode item in __0)

@@ -302,7 +302,7 @@ Check("stable translations match legacy copy or current feature translations", (
         string expected = HasNewAidCopy(entry.Key)
             || entry.Key.StartsWith("companies.retail.", StringComparison.Ordinal)
             || entry.Key.StartsWith("diagnostics.report.", StringComparison.Ordinal)
-            || entry.Key == "integration.hooks.load.inventoryDecodeFailed"
+            || entry.Key is "integration.hooks.load.inventoryDecodeFailed" or "integration.hooks.load.factoryChanged"
             || entry.Key.StartsWith("mango.", StringComparison.Ordinal)
             || entry.Key.StartsWith("wasteBattery.", StringComparison.Ordinal)
             || entry.Key.StartsWith("ufoBackpack.", StringComparison.Ordinal) || entry.Key.StartsWith("fufuDoll.", StringComparison.Ordinal)

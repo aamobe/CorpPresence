@@ -91,6 +91,92 @@ DirectoryMaster.Native["corp_presence_other"] = () => throw new Exception("Confl
 store.LoadGame();
 Check(store.Decoded?.identifier == "corp_presence_test", "unrelated company factory conflict leaves company load working");
 
+var ui = StoreUIManager.Instance;
+int beforeChange = ui.Notices;
+int beforeInfo = ModLog.Information.Count, beforeWarn = ModLog.Warnings.Count;
+var owned = directory.factoryDictionary["corp_presence_test"];
+directory.factoryDictionary["corp_presence_test"] = () => owned();
+store.ExtraInventory = new GameInventory();
+Array.Clear(Probe.RepairCalls);
+store.LoadGame();
+Hooks.ShowInventoryLoadNotice();
+Check(!StoreSession.CompanyProgressPaused && Probe.RepairCalls.All(n => n == 1)
+    && ui.Notices == beforeChange + 1 && ui.LastNotice.Contains("not paused")
+    && StoreSession.InventoryLoadReport.Contains("local_factory_replaced")
+    && StoreSession.InventoryLoadReport.Contains("未知库存") && !StoreSession.InventoryLoadReport.Contains("恢复不完整"),
+    "wrapped local factory keeps visits active and gives one advisory across two inventories");
+var notifier = ReputationUIManager.Instance;
+Check(notifier.notifierTimer == 10f && ui.LastNotice.Contains("inventory") && ui.LastNotice.Contains("before saving"),
+    "advisory lasts ten seconds and recommends checking inventory before saving");
+Check(ModLog.Information.Skip(beforeInfo).Count(line => line.StartsWith("[读档提醒]") &&
+        line.Contains("仅记录读档现象") && line.Contains("暂停=False") && line.Contains("已核验")) == 1
+    && !ModLog.Warnings.Skip(beforeWarn).Any(line => line.Contains("工厂不可用") || line.Contains("读档恢复失败")),
+    "verified factory change writes one neutral report with no failure warning");
+store.AfterPlacement = () => ((GameItem)store.ExtraInventory.children.Single()).unitCount--;
+store.LoadGame();
+Check(StoreSession.CompanyProgressPaused && ui.Notices == beforeChange + 2
+    && ui.LastNotice.Contains("Do not overwrite") && StoreSession.InventoryLoadReport.Contains("未在目标库存找到足量"),
+    "late quantity loss in an unnamed inventory takes priority over the factory advisory");
+Check(notifier.notifierTimer == 15f && ui.LastNotice.Contains("mods") && ui.LastNotice.Contains("reload"),
+    "pause warning lasts fifteen seconds and explains how to retry with the original mods");
+ui.Notify("ordinary notification");
+Hooks.ShowInventoryLoadNotice();
+Check(notifier.notifierTimer == 3f && ui.LastNotice == "ordinary notification",
+    "other notifications retain native duration and are never overwritten by a repeated warning");
+store.AfterPlacement = () => ((GameItem)store.ExtraInventory.children.Single()).uniqueId++;
+store.LoadGame();
+Check(StoreSession.CompanyProgressPaused, "same company type with a different unique ID cannot cover a missing item");
+store.AfterPlacement = () => store.ExtraInventory.Unreadable = true;
+store.LoadGame();
+Check(StoreSession.CompanyProgressPaused && StoreSession.InventoryLoadReport.Contains("无法核验"),
+    "unverifiable inventory cannot clear an existing confirmed pause");
+store.ExtraInventory.Unreadable = false;
+store.AfterPlacement = null;
+store.LoadGame();
+Check(!StoreSession.CompanyProgressPaused, "verified complete reload resumes company service");
+store.AfterPlacement = () => store.ExtraInventory.Unreadable = true;
+store.LoadGame();
+Check(!StoreSession.CompanyProgressPaused && ui.LastNotice.Contains("not paused")
+    && StoreSession.InventoryLoadReport.Contains("无法核验"), "an unavailable inventory alone warns without a new pause");
+store.ExtraInventory.Unreadable = false;
+Probe.ChangeSavedCount = true;
+store.AfterPlacement = () => ((GameItem)store.ExtraInventory.children.Single()).unitCount--;
+store.LoadGame();
+Check(StoreSession.CompanyProgressPaused, "post-decode edits to save nodes cannot hide a missing unit");
+Probe.ChangeSavedCount = false;
+store.AfterPlacement = null;
+store.HasCompanyItem = false;
+directory.factoryDictionary["corp_presence_test"] = () => null;
+store.LoadGame();
+Check(((GameItem)store.ExtraInventory.children.Single()).spritePath == "corp_test" && StoreSession.CompanyProgressPaused
+    && StoreSession.InventoryLoadReport.Contains("未在目标库存找到足量"),
+    "native dummy wearing the saved sprite is not a recovered item");
+directory.factoryDictionary["corp_presence_test"] = owned;
+DirectoryMaster.Native["corp_presence_test"] = () => owned();
+store.ExtraInventory = null;
+store.IncludeNestedItem = store.CompanyNestedItem = true;
+StoreUIManager.Instance = null;
+store.LoadGame();
+Check(!StoreSession.CompanyProgressPaused && StoreSession.InventoryLoadReport.Contains("global_factory_replaced"),
+    "verified nested item behind a global wrapper clears an earlier pause");
+StoreUIManager.Instance = ui;
+int waiting = ui.Notices;
+ReputationUIManager.Instance = null;
+Hooks.ShowInventoryLoadNotice();
+Check(ui.Notices == waiting, "notice waits for the native notifier even when the store UI exists");
+ReputationUIManager.Instance = notifier;
+Hooks.ShowInventoryLoadNotice();
+Hooks.ShowInventoryLoadNotice();
+Check(ui.Notices == waiting + 1 && ui.LastNotice.Contains("not paused"), "delayed advisory is shown once when UI is ready");
+StoreUIManager.Instance = null;
+store.LoadGame();
+store.IncludeNestedItem = store.CompanyNestedItem = false;
+store.LoadGame();
+StoreUIManager.Instance = ui;
+Hooks.ShowInventoryLoadNotice();
+Check(ui.Notices == waiting + 1, "clean reload discards any stale advisory");
+store.HasCompanyItem = true;
+
 var fallback = new GameItem { identifier = "corp_presence_test" };
 DirectoryMaster.Native["corp_presence_test"] = () => fallback;
 Check(ReferenceEquals(PlayerStore.DecodeCompanyItem(), fallback), "standalone company decode leaves a conflicting factory to native handling");
@@ -227,20 +313,28 @@ store.LoadGame();
 Check(!StoreSession.CompanyProgressPaused && Probe.RepairCalls.All(n => n == 1),
     "company work resumes when company data is readable");
 Probe.Alternate = true;
+directory.factoryDictionary["corp_presence_test"] = () => owned();
 store.LoadGame();
-Check(!StoreSession.CompanyProgressPaused && StoreSession.InventoryLoadReport.Contains("替代解码"),
+Check(!StoreSession.CompanyProgressPaused && StoreSession.InventoryLoadReport.Contains("替代解码")
+    && StoreSession.InventoryLoadReport.Contains("local_factory_replaced") && ui.LastNotice.Contains("not paused"),
     "late live inventory confirms company restoration despite stale native links");
 Probe.DropCompany = true;
 store.LoadGame();
 Check(StoreSession.CompanyProgressPaused && StoreSession.InventoryLoadReport.Contains("corp_presence_test"),
     "missing company item after replacement decoding pauses company work");
 Probe.DropCompany = false;
+directory.factoryDictionary["corp_presence_test"] = owned;
 store.LoadGame();
 Check(!StoreSession.CompanyProgressPaused, "verified replacement load clears the previous pause");
 Probe.BypassNodes = true;
 store.LoadGame();
 Check(!StoreSession.CompanyProgressPaused && StoreSession.InventoryLoadReport.Contains("替代解码后已核验"),
     "replacement can bypass native node decoding entirely");
+Probe.AlternateDummy = Probe.DropCompany = true;
+store.LoadGame();
+Check(StoreSession.CompanyProgressPaused, "replacement bypassing native nodes cannot restore a reskinned dummy");
+Probe.AlternateDummy = Probe.DropCompany = false;
+store.LoadGame();
 Probe.UnknownInput = Probe.DropCompany = true;
 store.LoadGame();
 Check(!StoreSession.CompanyProgressPaused && StoreSession.InventoryLoadReport.Contains("无法核验公司物品"),

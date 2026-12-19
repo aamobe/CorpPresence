@@ -4680,9 +4680,13 @@
     "Рабочий вид машины отображается, пока на выходе есть продукция.",
     "La machine garde son apparence active jusqu’à ce que le bac de sortie soit vidé."
   ],
+  "integration.hooks.load.factoryChanged": [
+    "Изменился способ загрузки предметов компаний. Доставки и визиты продолжаются. Перед сохранением проверьте инвентарь и контейнеры. Если что-то пропало, не перезаписывайте исходное сохранение. См. Player.log.",
+    "Le chargement de certains objets a changé. Les livraisons et visites continuent. Vérifiez votre inventaire et vos conteneurs avant de sauvegarder. Si un objet manque, gardez la sauvegarde d’origine. Voir Player.log."
+  ],
   "integration.hooks.load.inventoryDecodeFailed": [
-    "Не удалось восстановить часть предметов или данных компаний. Доставки и визиты компаний приостановлены. Не перезаписывайте исходное сохранение. Устраните проблему и загрузите его снова. Подробности в Player.log.",
-    "Certains objets ou certaines données des entreprises n’ont pas pu être restaurés. Les livraisons et les visites des entreprises sont en pause. N’écrasez pas la sauvegarde d’origine. Rechargez-la après avoir résolu le problème. Détails dans Player.log."
+    "Предметы или данные компаний загружены не полностью. Доставки и визиты приостановлены. Не перезаписывайте сохранение. Включите исходные моды, перезапустите игру и загрузите сохранение заново. Если это не поможет, пришлите Player.log.",
+    "Des objets ou données d’entreprise manquent. Livraisons et visites en pause. N’écrasez pas la sauvegarde. Vérifiez les mods actifs lors de la sauvegarde, redémarrez le jeu et rechargez-la. Si le problème persiste, joignez Player.log."
   ],
   "runtime.rollbackNotice.update.corpPresenceFailedInitializeAttemptedRoll": [
     "Не удалось запустить CorpPresence. Мод попытался отменить изменения этого запуска. Временно отключите CorpPresence и отправьте журнал игры за этот сеанс. Сохраните исходный файл сохранения.",

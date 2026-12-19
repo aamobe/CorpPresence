@@ -5,7 +5,9 @@ namespace CorpPresence
 {
     internal sealed class GameInventory : GraphNodeStorage
     {
-        public List<GraphNodeStorage> children { get; } = new();
+        private readonly List<GraphNodeStorage> _children = new();
+        internal bool Unreadable;
+        public List<GraphNodeStorage> children => Unreadable ? throw new InvalidOperationException("inventory unavailable") : _children;
         internal void Accept(GameItem item) { children.Add(item); item.parentInventory = this; }
     }
 
@@ -30,6 +32,9 @@ namespace CorpPresence
             foreach (var node in nodes)
             {
                 node.tempLink = DirectoryMaster.Item(node.identifier, isOwned: true);
+                node.tempLink.uniqueId = node.uniqueId;
+                node.tempLink.unitCount = node.unitCount;
+                if (node.spritePath != null) node.tempLink.spritePath = node.spritePath;
                 node.tempLink.state = node.itemState.Clone();
                 node.tempLink.modifiedState = node.itemState.Clone();
             }
@@ -51,6 +56,8 @@ namespace CorpPresence
         internal GameItem Decoded, NextDecoded;
         internal bool RefusePlacement, RefuseFirstPlacement, IncludeNestedItem, MissingChildSlot;
         internal bool SavedMachineTags, CompanyNestedItem, CompanyGrandchild;
+        internal GameInventory ExtraInventory;
+        internal Action AfterPlacement;
 
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal void LoadGame()
@@ -58,10 +65,17 @@ namespace CorpPresence
             if (!HasSave) return;
             Loads++;
             var e = EmporiumEntry.Instance;
+            e.invElement.children.Clear();
             DecodeSavedInventory("main inventory", "main", e.invElement);
             DecodeSavedInventory("back room", "back", e.backInvinvElement);
             foreach (var inventory in e.OtherInventories)
                 DecodeSavedInventory("other", "other", inventory);
+            if (ExtraInventory != null)
+            {
+                ExtraInventory.children.Clear();
+                DecodeSavedInventory("unmapped", "extra", ExtraInventory);
+            }
+            AfterPlacement?.Invoke();
             if (Probe.Alternate && !Probe.DropCompany)
                 e.invElement.Accept(new GameItem { identifier = "corp_presence_test", spritePath = "corp_test", uniqueId = 42 });
             ModHook.FireLate();
@@ -82,6 +96,13 @@ namespace CorpPresence
             if (FailInventory && (json == "main" || json == "back"))
                 throw new InvalidOperationException(json == "main" && !CorpPresence.Probe.UnknownInput ? "打印机结构不兼容" : "FutureTech stopped an unsafe store decode");
             if (json == "main") DecodeInventory(inventory);
+            if (json == "extra")
+            {
+                var saved = new SaveItemNode { identifier = "corp_presence_test", uniqueId = 72, unitCount = 2, spritePath = "corp_test" };
+                SaveManager.DecodeNodes(new() { saved });
+                inventory.Accept(saved.tempLink);
+                if (Probe.ChangeSavedCount) saved.unitCount = 1;
+            }
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
@@ -153,11 +174,18 @@ namespace CorpPresence
     {
         internal static readonly int[] RepairCalls = new int[4];
         internal static int Repairs => RepairCalls.Sum();
-        internal static bool SkipNativeLoad, Alternate, DropCompany, BypassNodes, UnknownInput;
+        internal static bool SkipNativeLoad, Alternate, DropCompany, BypassNodes, UnknownInput, ChangeSavedCount, AlternateDummy;
         internal static bool AlternateDecode(string json, GameInventory inventory)
         {
             if (!Alternate || json != "main") return true;
             inventory.children.Clear();
+            if (AlternateDummy)
+            {
+                var dummy = ItemDirectory.CreateEmptyItem("corp_presence_test");
+                dummy.spritePath = "corp_test";
+                dummy.uniqueId = 42;
+                inventory.Accept(dummy);
+            }
             if (BypassNodes) return false;
             var saved = new SaveItemNode { identifier = "corp_presence_test", uniqueId = 42 };
             SaveManager.DecodeNodes(new() { saved });
@@ -222,12 +250,25 @@ namespace CorpPresence
     internal static class Services { internal static void ResetNightly() { } }
     internal static class Engine { internal static bool BuyActive; }
     internal static class Main { internal const string DisplayName = "CorpPresence"; }
+    internal sealed class ReputationUIManager
+    {
+        internal static ReputationUIManager Instance = new();
+        internal readonly Label reputationNotifierTMP = new();
+        internal sealed class Label { internal string text; }
+        internal float notifierTimer;
+    }
     internal sealed class StoreUIManager
     {
-        internal static readonly StoreUIManager Instance = new();
+        internal static StoreUIManager Instance = new();
         internal int Notices;
         internal string LastNotice;
-        internal void Notify(string message) { Notices++; LastNotice = message; }
+        internal void Notify(string message)
+        {
+            Notices++;
+            LastNotice = message;
+            ReputationUIManager.Instance.reputationNotifierTMP.text = message;
+            ReputationUIManager.Instance.notifierTimer = 3f;
+        }
     }
     internal static class L { internal static string K(string key, string zh, string en) => en; }
     internal static partial class Hooks

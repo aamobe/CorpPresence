@@ -21,6 +21,9 @@ internal static partial class Hooks
         internal string CompanyDataFailure;
         internal int OmittedInventoryFailures;
         internal int VerifiedReplacementCount;
+        internal bool VerificationIncomplete;
+        internal readonly List<string> FactoryNotices = new();
+        internal readonly List<InventoryDecode> FactoryChecks = new();
         internal readonly bool PreviouslyPaused;
         internal readonly HashSet<int> RestoredInventories = new();
         internal readonly List<string> InventoryFailures = new();
@@ -93,6 +96,7 @@ internal static partial class Hooks
             RecordInventoryFailure(__state, replaced ? "替代解码中间阶段：" + finding.Reason : finding.Reason,
                 finding.ItemId, finding.CompanyAffected, observationOnly: replaced);
         __state.PendingFailures.Clear();
+        if (!replaced && __state.ChangedFactories != null) attempt.FactoryChecks.Add(__state);
         if (__exception == null && __runOriginal)
         {
             if (__state.Index >= 0) attempt.RestoredInventories.Add(__state.Index);
@@ -143,6 +147,7 @@ internal static partial class Hooks
 
     private static bool HasCompleteInventoryDecode(LoadAttempt attempt)
     {
+        if (attempt.VerificationIncomplete) return false;
         int expected = RequiredInventoryCount + (string.IsNullOrEmpty(attempt.Store.cassettePlayerInvJSON) ? 0 : 1);
         for (int i = 0; i < expected; i++)
             if (!attempt.RestoredInventories.Contains(i)) return false;
@@ -159,7 +164,12 @@ internal static partial class Hooks
                     ? "公司物品已核验" : attempt.ReplacedInventories.Count == 0 ? "恢复不完整" : "恢复未确认";
         else if (attempt.Completed && completion == null)
             result = HasCompleteInventoryDecode(attempt) ? "完整解码" : "未验证";
+        string factoryStatus = attempt.FactoryNotices.Count == 0 ? ""
+            : "\n[维护] " + string.Join("\n[维护] ", attempt.FactoryNotices)
+                + "\n[维护] 创建方式变化的公司物品=" + (completion != null || attempt.VerificationIncomplete
+                    ? "无法核验" : attempt.CompanyItemsAffected ? "请检查恢复记录" : "已核验");
         return "Late=" + (attempt.Completed ? "已到达" : "未到达") + " 库存恢复=" + result
+            + factoryStatus
             + (attempt.CompanyDataFailure == null ? "" : "\n[维护] " + attempt.CompanyDataFailure)
             + (attempt.InventoryFailures.Count == 0 ? "" : "\n[维护] " + string.Join("\n[维护] ", attempt.InventoryFailures))
             + (attempt.OmittedInventoryFailures == 0 ? "" : $"\n[维护] 另有 {attempt.OmittedInventoryFailures} 条库存问题未展开");
@@ -167,13 +177,26 @@ internal static partial class Hooks
 
     internal static void ShowInventoryLoadNotice()
     {
-        if (_inventoryNoticeRevision != StoreSession.Revision || !StoreSession.CompanyProgressPaused
-            || StoreUIManager.Instance == null) return;
+        if (_inventoryNoticeRevision != StoreSession.Revision) return;
+        var ui = StoreUIManager.Instance;
+        var notifier = ReputationUIManager.Instance;
+        if (ui == null || notifier == null || notifier.reputationNotifierTMP == null) return;
         _inventoryNoticeRevision = null;
-        Guard("提示库存解码失败", () => StoreUIManager.Instance.Notify(L.K(
-            "integration.hooks.load.inventoryDecodeFailed",
-            "本次读档有公司物品或公司存档数据未能恢复。公司送货和来访已暂停。请勿覆盖原档，排除问题后重读。详情已写入 Player.log。",
-            "Some company items or company save data could not be restored. Company deliveries and visits are paused. Do not overwrite the original save. Reload after resolving the issue. Details are in Player.log.")));
+        Guard("提示公司物品恢复情况", () =>
+        {
+            bool paused = StoreSession.CompanyProgressPaused;
+            string message = paused
+                ? L.K("integration.hooks.load.inventoryDecodeFailed",
+                    "公司物品或数据未完整恢复，送货和来访已暂停。请勿覆盖原档。请检查存档所用的模组是否已启用，重启游戏后重读原档。若仍异常，请附上 Player.log 反馈。",
+                    "Company items or data failed to load. Deliveries and visits are paused. Do not overwrite the original save. Check that the original mods are enabled, restart and reload. If it persists, send Player.log.")
+                : L.K("integration.hooks.load.factoryChanged",
+                    "部分公司物品的加载方式有变化，送货和来访未暂停。保存前请核对库存和箱内物品，若有缺失，请勿覆盖原档。详情见 Player.log。",
+                    "Some company items loaded differently. Deliveries and visits are not paused. Check your inventory and containers before saving. If anything is missing, keep the original save. See Player.log.");
+            ui.Notify(message);
+            // The native bubble is shared. A later notification owns its own timer.
+            if (notifier.reputationNotifierTMP.text == message)
+                notifier.notifierTimer = Math.Max(notifier.notifierTimer, paused ? 15f : 10f);
+        });
     }
 
     [HarmonyPriority(Priority.Last)]
@@ -185,7 +208,7 @@ internal static partial class Hooks
             _activeLoad = null;
             if (__state.IsCurrent)
             {
-                CheckReplacedInventories(__state, loadCompleted: false);
+                CheckDeferredInventories(__state, loadCompleted: false);
                 RecordLoadOutcome(__state, "读档未完成", __state.CompanyItemsAffected || __state.PreviouslyPaused);
             }
             MaintenanceDiagnostics.RecordRuntime("load", "completion",
@@ -193,7 +216,7 @@ internal static partial class Hooks
             return;
         }
 
-        CheckReplacedInventories(__state, loadCompleted: true);
+        CheckDeferredInventories(__state, loadCompleted: true);
         ResetState();
         if (!ReferenceEquals(_activeLoad, __state) || !ReferenceEquals(__state.Store, SaveSlot.CurrentStore)) return;
         _activeLoad = null;
@@ -236,7 +259,8 @@ internal static partial class Hooks
     {
         string report = FormatInventoryLoad(attempt, completion);
         StoreSession.RecordInventoryLoad(report, paused);
-        if (attempt.InventoryFailures.Count == 0 && attempt.CompanyDataFailure == null) return;
+        bool factoryNotice = attempt.FactoryNotices.Count != 0;
+        if (attempt.InventoryFailures.Count == 0 && attempt.CompanyDataFailure == null && !factoryNotice) return;
 
         bool companyAffected = attempt.CompanyItemsAffected || attempt.CompanyDataFailure != null;
         Guard("写入读档恢复日志", () =>
@@ -251,11 +275,11 @@ internal static partial class Hooks
                 bool verified = attempt.ReplacedInventories.Count != 0
                     && attempt.VerifiedReplacementCount == attempt.ReplacedInventories.Count
                     && !attempt.HasHardDecodeFailure && !paused;
-                string label = verified ? "[读档核验]" : "[读档恢复失败]";
+                string label = factoryNotice ? "[读档提醒]" : verified ? "[读档核验]" : "[读档恢复失败]";
                 ModLog.Info(label + " [维护信息] 未发现公司物品或存档数据受影响。" + attribution + " " + status + " " + report);
             }
         });
-        if (!companyAffected) return;
+        if (!companyAffected && (!factoryNotice || completion != null || paused)) return;
         _inventoryNoticeRevision = StoreSession.Revision;
         ShowInventoryLoadNotice();
     }
@@ -267,7 +291,7 @@ internal static partial class Hooks
             _activeLoad = null;
             if (__state.IsCurrent)
             {
-                CheckReplacedInventories(__state, loadCompleted: false);
+                CheckDeferredInventories(__state, loadCompleted: false);
                 RecordLoadOutcome(__state, "读档异常", __state.CompanyItemsAffected || __state.PreviouslyPaused);
             }
             MaintenanceDiagnostics.RecordRuntime("load", "completion", "load_exception", __exception);

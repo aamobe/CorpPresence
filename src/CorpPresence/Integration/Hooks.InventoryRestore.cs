@@ -24,6 +24,9 @@ internal static partial class Hooks
         internal List<SaveItemNode> Nodes;
         internal HashSet<string> SavedIds;
         internal HashSet<long> CompanySubtrees;
+        internal Dictionary<string, string> ChangedFactories;
+        internal Dictionary<(string Id, int UniqueId), long> ExpectedUnits;
+        internal HashSet<GameItem> DummyItems;
         internal List<(GameItem Item, string Id, TagSystem State, TagSystem ModifiedState)> Placeholders;
 
         internal InventoryDecode(LoadAttempt attempt, int index, InventoryDecode previous)
@@ -78,8 +81,15 @@ internal static partial class Hooks
     private static void OnCompanyDecodeWarning(string id, string reason, Exception error)
     {
         var decode = _inventoryDecode;
-        if (IsCurrentInventory(decode) && !decode.NodesSeen)
-            RecordInventoryFailure(decode, "公司物品工厂不可用：" + reason, id);
+        if (!IsCurrentInventory(decode) || decode.NodesSeen) return;
+        if (ItemRegistry.IsFactoryReplacement(reason))
+        {
+            // A wrapper can still return the original item. Do not replay this as a placement failure.
+            decode.ChangedFactories ??= new(StringComparer.Ordinal);
+            decode.ChangedFactories[id] = reason;
+            return;
+        }
+        RecordInventoryFailure(decode, "公司物品工厂不可用：" + reason, id);
     }
 
     private static bool TryAllowLoadPlaceholder(string id, string reason, Exception error)
@@ -107,6 +117,9 @@ internal static partial class Hooks
             foreach (var node in __0)
                 if (node?.identifier != null) ids.Add(node.identifier);
             decode.SavedIds = ids;
+            // Save values before other decoders can edit the node list or detach its live links.
+            if (decode.ChangedFactories != null)
+                decode.ExpectedUnits = ExpectedCompanyUnits(__0, decode.ChangedFactories);
         }
         catch (Exception error)
         {
@@ -133,10 +146,12 @@ internal static partial class Hooks
     private static void AfterCreateSavedPlaceholder(string __0, GameItem __result)
     {
         var decode = _inventoryDecode;
-        if (__result == null || !IsCurrentInventory(decode) || decode.SavedIds?.Contains(__0) != true
-            || ItemIdentity.Find(__0, null) == null) return;
+        if (__result == null || !IsCurrentInventory(decode) || ItemIdentity.Find(__0, null) == null) return;
         try
         {
+            // Native decoding can copy a saved sprite onto the dummy after this callback.
+            (decode.DummyItems ??= new()).Add(__result);
+            if (decode.SavedIds?.Contains(__0) != true) return;
             decode.Placeholders ??= new();
             decode.Placeholders.Add((__result, __0, __result.state.Clone(), __result.modifiedState.Clone()));
         }
@@ -226,72 +241,112 @@ internal static partial class Hooks
         return companySubtrees;
     }
 
-    private static void CheckReplacedInventories(LoadAttempt attempt, bool loadCompleted)
+    private static void CheckDeferredInventories(LoadAttempt attempt, bool loadCompleted)
     {
         foreach (var decode in attempt.ReplacedInventories)
         {
             const string skipped = "原版解码被跳过";
+            RecordFactoryChanges(decode);
             if (!loadCompleted)
             {
                 RecordInventoryFailure(decode, skipped + "，读档未完成，未核验公司物品");
                 continue;
             }
-            List<SaveItemNode> saved;
-            Dictionary<(string Id, int UniqueId), long> actual = new();
+            bool? verified;
             try
             {
                 // Use the original input: a replacement may bypass DecodeNodes or leave its links detached.
-                saved = UnityEngine.JsonUtility.FromJson<SaveState>(decode.SavedJson)?.saveItems;
+                var saved = UnityEngine.JsonUtility.FromJson<SaveState>(decode.SavedJson)?.saveItems;
                 IndustrialRetirement.MigrateNodes(saved, CorpState.Get()?.LegacyIndustrialLayout == true);
-                if (saved == null || decode.Target == null || decode.Index < 0)
-                {
-                    RecordInventoryFailure(decode, skipped + "，无法核验公司物品");
-                    continue;
-                }
-                var pending = new Stack<GraphNodeStorage>();
-                var seen = new HashSet<GraphNodeStorage>();
-                pending.Push(decode.Target);
-                while (pending.Count != 0)
-                {
-                    var node = pending.Pop();
-                    if (node == null || !seen.Add(node)) continue;
-                    if (node is GameItem item)
-                    {
-                        if (StorePlacement.Destroyed(item) || item.parentInventory == null) continue;
-                        string id = ItemIdentity.ResolveId(item.identifier, item.spritePath);
-                        if (id != null && item.spritePath != "unknown" && item.unitCount > 0)
-                        {
-                            var key = (id, item.uniqueId);
-                            actual.TryGetValue(key, out long units);
-                            actual[key] = units + item.unitCount;
-                        }
-                    }
-                    foreach (var child in node.children) pending.Push(child);
-                }
+                verified = VerifyLiveInventory(decode, ExpectedCompanyUnits(saved, null), replaced: true);
             }
-            catch (Exception)
+            catch (Exception) { verified = null; }
+            if (verified == null)
             {
+                attempt.VerificationIncomplete = true;
                 RecordInventoryFailure(decode, skipped + "，无法核验公司物品");
                 continue;
             }
-
-            bool missing = false;
-            foreach (var node in saved)
-            {
-                if (!IsSavedCompanyItem(node) || node.unitCount <= 0) continue;
-                var key = (ItemIdentity.ResolveId(node.identifier, node.spritePath), node.uniqueId);
-                actual.TryGetValue(key, out long units);
-                actual[key] = units - node.unitCount;
-                if (units >= node.unitCount) continue;
-                missing = true;
-                RecordInventoryFailure(decode, skipped + "，替代解码后未在目标库存找到足量公司物品", key.Item1,
-                    companyAffected: true);
-            }
-            if (missing) continue;
-            attempt.RestoredInventories.Add(decode.Index);
+            if (verified != true) continue;
+            if (decode.Index >= 0) attempt.RestoredInventories.Add(decode.Index);
             attempt.VerifiedReplacementCount++;
             RecordInventoryFailure(decode, skipped + "，替代解码后已核验公司物品");
         }
+
+        foreach (var decode in attempt.FactoryChecks)
+        {
+            RecordFactoryChanges(decode);
+            bool? verified = null;
+            if (loadCompleted)
+            {
+                try { verified = VerifyLiveInventory(decode, decode.ExpectedUnits, replaced: false); }
+                catch (Exception) { verified = null; }
+            }
+            if (verified == null) attempt.VerificationIncomplete = true;
+        }
+    }
+
+    private static void RecordFactoryChanges(InventoryDecode decode)
+    {
+        if (decode.ChangedFactories == null) return;
+        string name = decode.Index < 0 ? "未知库存" : InventoryNames[decode.Index];
+        foreach (var change in decode.ChangedFactories)
+        {
+            if (decode.Attempt.FactoryNotices.Count >= InventoryFailureDetailLimit) break;
+            decode.Attempt.FactoryNotices.Add(name + " · 物品=" + SafeSavedId(change.Key) + " · 创建方式变化=" + change.Value);
+        }
+    }
+
+    private static Dictionary<(string Id, int UniqueId), long> ExpectedCompanyUnits(
+        List<SaveItemNode> saved, Dictionary<string, string> changedFactories)
+    {
+        if (saved == null) return null;
+        var expected = new Dictionary<(string Id, int UniqueId), long>();
+        foreach (var node in saved)
+        {
+            if (node == null || node.unitCount <= 0) continue;
+            string id = ItemIdentity.ResolveId(node.identifier, node.spritePath);
+            if (id == null || (changedFactories != null && !changedFactories.ContainsKey(id))) continue;
+            var key = (id, node.uniqueId);
+            expected.TryGetValue(key, out long units);
+            expected[key] = units + node.unitCount;
+        }
+        return expected;
+    }
+
+    // null means that evidence is insufficient. Only a measured shortage creates a new pause.
+    private static bool? VerifyLiveInventory(InventoryDecode decode,
+        Dictionary<(string Id, int UniqueId), long> expected, bool replaced)
+    {
+        if (expected == null || decode.Target == null) return null;
+        if (expected.Count == 0) return decode.ChangedFactories == null ? true : null;
+        var pending = new Stack<GraphNodeStorage>();
+        var seen = new HashSet<GraphNodeStorage>();
+        pending.Push(decode.Target);
+        while (pending.Count != 0)
+        {
+            var node = pending.Pop();
+            if (node == null || !seen.Add(node)) continue;
+            if (node is GameItem item)
+            {
+                if (StorePlacement.Destroyed(item) || item.parentInventory == null || decode.DummyItems?.Contains(item) == true)
+                    continue;
+                var key = (ItemIdentity.ResolveId(item.identifier, item.spritePath), item.uniqueId);
+                if (item.spritePath != "unknown" && item.unitCount > 0 && expected.TryGetValue(key, out long units))
+                    expected[key] = units - item.unitCount;
+            }
+            foreach (var child in node.children) pending.Push(child);
+        }
+        bool complete = true;
+        foreach (var pair in expected)
+        {
+            if (pair.Value <= 0) continue;
+            complete = false;
+            string context = replaced ? "原版解码被跳过，替代解码后" : "物品创建方式变化，读档后";
+            RecordInventoryFailure(decode, context + "未在目标库存找到足量公司物品 · 缺少=" + pair.Value,
+                pair.Key.Id, companyAffected: true);
+        }
+        return complete;
     }
 
     private static bool HasUnrestoredCompanyItems(InventoryDecode decode)
