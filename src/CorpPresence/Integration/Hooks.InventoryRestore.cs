@@ -16,6 +16,7 @@ internal static partial class Hooks
         internal readonly int Index;
         internal readonly InventoryDecode Previous;
         internal bool NodesSeen;
+        internal bool NodesFailed;
         internal GameInventory Target;
         internal string SavedJson;
         internal bool DecoderFinished;
@@ -113,13 +114,10 @@ internal static partial class Hooks
         __state = decode;
         try
         {
-            var ids = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var node in __0)
-                if (node?.identifier != null) ids.Add(node.identifier);
-            decode.SavedIds = ids;
-            // Save values before other decoders can edit the node list or detach its live links.
-            if (decode.ChangedFactories != null)
-                decode.ExpectedUnits = ExpectedCompanyUnits(__0, decode.ChangedFactories);
+            decode.SavedIds = new HashSet<string>(StringComparer.Ordinal);
+            // Snapshot after migration, before a decoder can change quantities or lose the carrier.
+            decode.ExpectedUnits = ExpectedCompanyUnits(__0, decode.SavedIds);
+            decode.NodesFailed = __0.Count == 0;
         }
         catch (Exception error)
         {
@@ -133,6 +131,7 @@ internal static partial class Hooks
         if (__state == null) return;
         __state.SavedIds = null;
         if (!IsCurrentInventory(__state)) return;
+        if (__exception != null) __state.NodesFailed = true;
         if (__exception != null || !__runOriginal) return;
         if (__state.Placeholders != null)
             foreach (var placeholder in __state.Placeholders) PrepareSavedPlaceholder(__state, placeholder);
@@ -273,7 +272,7 @@ internal static partial class Hooks
             RecordInventoryFailure(decode, skipped + "，替代解码后已核验公司物品");
         }
 
-        foreach (var decode in attempt.FactoryChecks)
+        foreach (var decode in attempt.NativeChecks)
         {
             RecordFactoryChanges(decode);
             bool? verified = null;
@@ -298,15 +297,17 @@ internal static partial class Hooks
     }
 
     private static Dictionary<(string Id, int UniqueId), long> ExpectedCompanyUnits(
-        List<SaveItemNode> saved, Dictionary<string, string> changedFactories)
+        List<SaveItemNode> saved, HashSet<string> savedIds)
     {
         if (saved == null) return null;
         var expected = new Dictionary<(string Id, int UniqueId), long>();
         foreach (var node in saved)
         {
-            if (node == null || node.unitCount <= 0) continue;
+            if (node == null) continue;
+            if (node.identifier != null) savedIds?.Add(node.identifier);
+            if (node.unitCount <= 0) continue;
             string id = ItemIdentity.ResolveId(node.identifier, node.spritePath);
-            if (id == null || (changedFactories != null && !changedFactories.ContainsKey(id))) continue;
+            if (id == null) continue;
             var key = (id, node.uniqueId);
             expected.TryGetValue(key, out long units);
             expected[key] = units + node.unitCount;
@@ -342,7 +343,8 @@ internal static partial class Hooks
         {
             if (pair.Value <= 0) continue;
             complete = false;
-            string context = replaced ? "原版解码被跳过，替代解码后" : "物品创建方式变化，读档后";
+            string context = replaced ? "原版解码被跳过，替代解码后"
+                : decode.ChangedFactories?.ContainsKey(pair.Key.Id) == true ? "物品创建方式变化，读档后" : "读档后";
             RecordInventoryFailure(decode, context + "未在目标库存找到足量公司物品 · 缺少=" + pair.Value,
                 pair.Key.Id, companyAffected: true);
         }

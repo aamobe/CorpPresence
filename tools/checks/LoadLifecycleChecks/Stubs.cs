@@ -57,6 +57,8 @@ namespace CorpPresence
         internal bool RefusePlacement, RefuseFirstPlacement, IncludeNestedItem, MissingChildSlot;
         internal bool SavedMachineTags, CompanyNestedItem, CompanyGrandchild;
         internal GameInventory ExtraInventory;
+        internal string dumpingGroundStashInvJSON, storePosterItemInvJSON, frontInvJSON;
+        internal bool SkipFront;
         internal Action AfterPlacement;
 
         [MethodImpl(MethodImplOptions.NoInlining)]
@@ -70,6 +72,12 @@ namespace CorpPresence
             DecodeSavedInventory("back room", "back", e.backInvinvElement);
             foreach (var inventory in e.OtherInventories)
                 DecodeSavedInventory("other", "other", inventory);
+            e.stashHolderElement.children.Clear();
+            e.posterHolderElement.children.Clear();
+            e.frontInvinvElement.children.Clear();
+            DecodeSavedInventory("hidden stash", dumpingGroundStashInvJSON, e.stashHolderElement);
+            DecodeSavedInventory("store poster item", storePosterItemInvJSON, e.posterHolderElement);
+            if (!SkipFront) DecodeSavedInventory("front counter", frontInvJSON, e.frontInvinvElement);
             if (ExtraInventory != null)
             {
                 ExtraInventory.children.Clear();
@@ -96,10 +104,20 @@ namespace CorpPresence
             if (FailInventory && (json == "main" || json == "back"))
                 throw new InvalidOperationException(json == "main" && !CorpPresence.Probe.UnknownInput ? "打印机结构不兼容" : "FutureTech stopped an unsafe store decode");
             if (json == "main") DecodeInventory(inventory);
-            if (json == "extra")
+            if (json is "back" or "other")
+                SaveManager.DecodeNodes(new() { new() { identifier = "vanilla_test" } });
+            if (json is "extra" or "no-carrier" or "broken-nodes")
             {
                 var saved = new SaveItemNode { identifier = "corp_presence_test", uniqueId = 72, unitCount = 2, spritePath = "corp_test" };
-                SaveManager.DecodeNodes(new() { saved });
+                // The game logs native node failures and missing carriers, then returns normally.
+                try
+                {
+                    var nodes = new List<SaveItemNode> { saved };
+                    if (json == "broken-nodes") nodes.Add(new() { identifier = "broken_native" });
+                    SaveManager.DecodeNodes(nodes);
+                }
+                catch (InvalidOperationException) { return; }
+                if (json == "no-carrier") return;
                 inventory.Accept(saved.tempLink);
                 if (Probe.ChangeSavedCount) saved.unitCount = 1;
             }
@@ -148,7 +166,21 @@ namespace CorpPresence
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
-        internal void SaveGame() => Saves++;
+        internal void SaveGame()
+        {
+            Saves++;
+            SavedByAutosave = IsAutosaving;
+        }
+
+        // Both the timer and the pause-menu action enter the same native scope.
+        public bool IsAutosaving { get; private set; }
+        internal bool SavedByAutosave;
+        public void AutoSave()
+        {
+            IsAutosaving = true;
+            try { SaveGame(); }
+            finally { IsAutosaving = false; }
+        }
     }
 
     internal static class SaveSlot
@@ -211,6 +243,9 @@ namespace CorpPresence
             showcaseElement = new(), soldElement = new(), hirelingInv = new(), vendingMachineElement = new(),
             vendingFountainElement = new(), cassettePlayerElement = new();
         internal readonly Container trashcan = new(), dossier = new();
+        internal readonly GameInventory frontInvinvElement = new();
+        internal GameInventory stashHolderElement { get; } = new();
+        internal GameInventory posterHolderElement { get; } = new();
         internal GameInventory[] OtherInventories => new[] { hiddenElement, showcaseElement, soldElement, hirelingInv,
             vendingMachineElement, vendingFountainElement, trashcan.contentWindow.child, dossier.contentWindow.child };
         internal sealed class Container { internal readonly Window contentWindow = new(); }
@@ -226,14 +261,18 @@ namespace CorpPresence
         }
     }
 
-    internal static class SavePreparation
-    {
-        internal static bool TryEnter() => true;
-        internal static void Exit() { }
-    }
     internal static class Ext
     {
-        internal sealed class Event { internal void Publish() { } }
+        internal sealed class Event
+        {
+            internal Action Once;
+            internal void Publish()
+            {
+                var action = Once;
+                Once = null;
+                action?.Invoke();
+            }
+        }
         internal static readonly Event BeforeSave = new(), StateReset = new();
     }
     internal static class Cleanup { internal static void BeforeSave() { } }

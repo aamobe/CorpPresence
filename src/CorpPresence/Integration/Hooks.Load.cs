@@ -23,7 +23,7 @@ internal static partial class Hooks
         internal int VerifiedReplacementCount;
         internal bool VerificationIncomplete;
         internal readonly List<string> FactoryNotices = new();
-        internal readonly List<InventoryDecode> FactoryChecks = new();
+        internal readonly List<InventoryDecode> NativeChecks = new();
         internal readonly bool PreviouslyPaused;
         internal readonly HashSet<int> RestoredInventories = new();
         internal readonly List<string> InventoryFailures = new();
@@ -96,10 +96,10 @@ internal static partial class Hooks
             RecordInventoryFailure(__state, replaced ? "替代解码中间阶段：" + finding.Reason : finding.Reason,
                 finding.ItemId, finding.CompanyAffected, observationOnly: replaced);
         __state.PendingFailures.Clear();
-        if (!replaced && __state.ChangedFactories != null) attempt.FactoryChecks.Add(__state);
-        if (__exception == null && __runOriginal)
+        // Old saves and saves made outside the shop legitimately omit some inventories.
+        if (__exception == null && !__state.NodesSeen && string.IsNullOrEmpty(__state.SavedJson))
         {
-            if (__state.Index >= 0) attempt.RestoredInventories.Add(__state.Index);
+            if (__state.Index >= 0 && __state.Index < RequiredInventoryCount) attempt.RestoredInventories.Add(__state.Index);
             return;
         }
         if (replaced)
@@ -107,14 +107,45 @@ internal static partial class Hooks
             attempt.ReplacedInventories.Add(__state);
             return;
         }
-        attempt.HasHardDecodeFailure = true;
-        RecordInventoryFailure(__state, DescribeInventoryFailure(__exception),
-            companyAffected: HasUnrestoredCompanyItems(__state));
+        if (__exception != null)
+        {
+            attempt.HasHardDecodeFailure = true;
+            RecordInventoryFailure(__state, DescribeInventoryFailure(__exception),
+                companyAffected: HasUnrestoredCompanyItems(__state));
+        }
+        else if (__state.Index >= 0 && (__state.ExpectedUnits == null || __state.NodesFailed))
+        {
+            // DecodeSaveItem catches JSON and node errors internally and still returns normally.
+            attempt.VerificationIncomplete = true;
+            RecordInventoryFailure(__state, "原版库存节点解码未完成，无法确认完整恢复");
+        }
+        else if (__state.Index >= 0) attempt.RestoredInventories.Add(__state.Index);
+
+        if (__state.ExpectedUnits?.Count > 0 || __state.ChangedFactories != null)
+        {
+            // Keep only counts and the target until native placement and late callbacks finish.
+            __state.Nodes = null;
+            __state.SavedJson = null;
+            __state.Placeholders = null;
+            __state.CompanySubtrees = null;
+            attempt.NativeChecks.Add(__state);
+        }
     }
 
     private static readonly string[] InventoryNames = {
-        "主库存", "后仓", "隐藏库存", "展示柜", "已售物品", "雇员", "自动售货机", "饮料机", "垃圾桶", "档案", "磁带播放器"
+        "主库存", "后仓", "隐藏库存", "展示柜", "已售物品", "雇员", "自动售货机", "饮料机", "垃圾桶", "档案", "磁带播放器",
+        "废弃场藏匿处", "店铺海报", "前柜台"
     };
+
+    // 1.0.1 added the stash. 1.0.2 added the poster and front counter save data.
+    private static class OptionalInventories
+    {
+        internal static readonly System.Reflection.PropertyInfo Stash = AccessTools.Property(typeof(EmporiumEntry), "stashHolderElement");
+        internal static readonly System.Reflection.FieldInfo StashJson = AccessTools.Field(typeof(PlayerStore), "dumpingGroundStashInvJSON");
+        internal static readonly System.Reflection.PropertyInfo Poster = AccessTools.Property(typeof(EmporiumEntry), "posterHolderElement");
+        internal static readonly System.Reflection.FieldInfo PosterJson = AccessTools.Field(typeof(PlayerStore), "storePosterItemInvJSON");
+        internal static readonly System.Reflection.FieldInfo FrontJson = AccessTools.Field(typeof(PlayerStore), "frontInvJSON");
+    }
 
     private static int InventoryIndex(GameInventory inventory)
     {
@@ -130,7 +161,10 @@ internal static partial class Hooks
         if (ReferenceEquals(inventory, shop.vendingFountainElement)) return 7;
         if (ReferenceEquals(inventory, shop.trashcan?.contentWindow?.child)) return 8;
         if (ReferenceEquals(inventory, shop.dossier?.contentWindow?.child)) return 9;
-        return ReferenceEquals(inventory, shop.cassettePlayerElement) ? 10 : -1;
+        if (ReferenceEquals(inventory, shop.cassettePlayerElement)) return 10;
+        if (ReferenceEquals(inventory, OptionalInventories.Stash?.GetValue(shop))) return 11;
+        if (ReferenceEquals(inventory, shop.frontInvinvElement)) return 13;
+        return ReferenceEquals(inventory, OptionalInventories.Poster?.GetValue(shop)) ? 12 : -1;
     }
 
     private static string DescribeInventoryFailure(Exception error)
@@ -147,11 +181,15 @@ internal static partial class Hooks
 
     private static bool HasCompleteInventoryDecode(LoadAttempt attempt)
     {
-        if (attempt.VerificationIncomplete) return false;
-        int expected = RequiredInventoryCount + (string.IsNullOrEmpty(attempt.Store.cassettePlayerInvJSON) ? 0 : 1);
-        for (int i = 0; i < expected; i++)
+        if (attempt.VerificationIncomplete || attempt.HasHardDecodeFailure) return false;
+        for (int i = 0; i < RequiredInventoryCount; i++)
             if (!attempt.RestoredInventories.Contains(i)) return false;
-        return true;
+        bool Complete(int index, string json) => string.IsNullOrEmpty(json) || attempt.RestoredInventories.Contains(index);
+        var store = attempt.Store;
+        return Complete(10, store.cassettePlayerInvJSON)
+            && Complete(11, OptionalInventories.StashJson?.GetValue(store) as string)
+            && Complete(12, OptionalInventories.PosterJson?.GetValue(store) as string)
+            && Complete(13, OptionalInventories.FrontJson?.GetValue(store) as string);
     }
 
     private static string FormatInventoryLoad(LoadAttempt attempt, string completion)

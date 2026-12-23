@@ -302,6 +302,7 @@ store.LoadGame();
 Check(!StoreSession.CompanyProgressPaused,
     "successful company item restoration clears the pause even if an unrelated item still fails");
 store.CompanyGrandchild = store.RefusePlacement = false;
+InventoryChecks.Run(store, entry, Check);
 
 store.modData["CorpPresence"] = "unreadable";
 Array.Clear(Probe.RepairCalls);
@@ -366,6 +367,49 @@ CompanyTransaction.Exit();
 Check(store.Saves == beforeWorkshop + 2, "an expired workshop session cannot save into the replacement session");
 store.SaveGame();
 Check(store.Saves == beforeWorkshop + 3, "subsequent native saves pass after invalidation");
+
+Settings.MaliceMode = false;
+store.modData = new();
+store.LoadGame();
+store.AutoSave();
+Check(store.SavedByAutosave && !store.IsAutosaving, "daytime save normally retains the native flag");
+CheckDeferred(() => { store.AutoSave(); store.AutoSave(); }, true, "timer and manual requests coalesce as one daytime save");
+CheckDeferred(() => { store.AutoSave(); store.SaveGame(); }, false, "end of day takes priority over an earlier daytime request");
+CheckDeferred(() => { store.SaveGame(); store.AutoSave(); }, false, "daytime request cannot demote an end-of-day save");
+
+int beforeNested = store.Saves;
+Ext.BeforeSave.Once = store.SaveGame;
+store.AutoSave();
+Check(store.Saves == beforeNested + 1 && store.SavedByAutosave,
+    "recursive save during company preparation leaves one complete native write");
+
+int beforeHistory = store.Saves;
+Check(CompanyTransaction.TryEnter(store), "transaction started before loading an earlier day");
+try
+{
+    store.AutoSave();
+    store.modData = new(); // same PlayerStore, slot and run, different snapshot
+    store.LoadGame();
+}
+finally { CompanyTransaction.Exit(); }
+Check(store.Saves == beforeHistory, "loading an earlier day cancels the pending save from the same run");
+store.AutoSave();
+Check(store.Saves == beforeHistory + 1 && store.SavedByAutosave, "the loaded snapshot can save normally");
+
+void CheckDeferred(Action request, bool daytime, string name)
+{
+    int before = store.Saves;
+    Check(CompanyTransaction.TryEnter(store), "enter transaction for " + name);
+    try
+    {
+        request();
+        Check(store.Saves == before && !store.IsAutosaving, "native write stays deferred until settlement");
+    }
+    finally { CompanyTransaction.Exit(); }
+    Check(store.Saves == before + 1 && store.SavedByAutosave == daytime && !store.IsAutosaving, name);
+}
+
+InventorySaveGuardChecks.Run(Check, store);
 
 static HarmonyMethod Hook(string name) => new(typeof(Hooks), name);
 static bool Throws(Action run)

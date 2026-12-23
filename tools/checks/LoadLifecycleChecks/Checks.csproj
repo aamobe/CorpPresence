@@ -14,6 +14,8 @@
     <Compile Include="../../../src/CorpPresence/Integration/Hooks.InventoryRestore.cs" />
     <Compile Include="../../../src/CorpPresence/Integration/Hooks.Save.cs" />
     <Compile Include="../../../src/CorpPresence/Persistence/StoreSession.cs" />
+    <Compile Include="../../../src/CorpPresence/Integration/InventorySaveGuard.cs" />
+    <Compile Include="../../../src/CorpPresence/Persistence/SavePreparation.cs" />
     <Compile Include="../../../src/CorpPresence/Runtime/LoadedItemRepair.cs" />
     <Compile Include="../../../src/CorpPresence/Maintenance/MaintenanceSnapshot.cs" />
     <Reference Include="0Harmony"><HintPath>$(GameManaged)/0Harmony.dll</HintPath></Reference>

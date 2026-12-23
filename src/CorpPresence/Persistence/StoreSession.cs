@@ -3,6 +3,7 @@ namespace CorpPresence;
 internal readonly struct StoreSession
 {
     internal static long Revision { get; private set; }
+    internal static event System.Action<bool> InventoryPauseChanged;
     private static System.WeakReference<PlayerStore> _inventoryLoadStore;
     private static bool _companyProgressPaused;
     private static string _inventoryLoadReport;
@@ -17,6 +18,7 @@ internal readonly struct StoreSession
         _inventoryLoadStore = store == null ? null : new System.WeakReference<PlayerStore>(store);
         _inventoryLoadReport = report;
         _companyProgressPaused = paused;
+        InventoryPauseChanged?.Invoke(CompanyProgressPaused);
     }
 
     internal static void Invalidate()
@@ -25,6 +27,7 @@ internal readonly struct StoreSession
         _inventoryLoadStore = null;
         _companyProgressPaused = false;
         _inventoryLoadReport = null;
+        InventoryPauseChanged?.Invoke(false);
     }
 
     private readonly PlayerStore _store;

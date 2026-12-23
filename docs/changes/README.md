@@ -4,6 +4,8 @@
 
 ## 实施与验收进行中
 
+- [1.4.7 日内保存与物品恢复](retail-intraday-saves.md) · 正式版 1.0.2.2 的手动、自动与历史存档，待游戏验收。
+
 - [公司增强质量提升复审](verify-company-quality/proposal.md) · 1.4.3 电话交易与 1.4.4 阵营结算已完成离线对照，游戏内验收待确认。[首批任务](verify-company-quality/tasks.md) · [验证记录](verify-company-quality/evidence.md)
 
 - [移除整条工业线](remove-industrial-line.md) · 删除玩法与设置，旧档清理和锻台兼容；待游戏验收。
