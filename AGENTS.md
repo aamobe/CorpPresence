@@ -22,7 +22,7 @@ project:
   release: Steam 创意工坊，appid 4348910，项目 ID 3828913695
   stage: released
   ingame_verify: user-manual     # 本仓库不自行启动游戏；游戏内验证由用户做，按 待用户验证清单 交接
-  baseline: 1.4.7；工坊 DLL SHA256 CFB2E6137C74C0457588CE61F25636E97E6723A236048B134A2A5BC536376820；构建源码 e6ae60b，回下载 5 个文件一致（见 docs/releases/1.4.7.md）
+  baseline: 1.4.8；工坊 DLL SHA256 20244FDD3583725342CCA506B6D0D8BCD2E651D95C744AB2C45D8DD0FE37E1DE；构建源码 e7428ad，回下载 5 个文件一致（见 docs/releases/1.4.8.md）
   repo: https://github.com/aamobe/CorpPresence  主分支 main
   machines: 两台机器轮流开发。游戏路径各不相同，用 -p:GameManaged 传入；不要把本机路径写进任何提交的文件
 
