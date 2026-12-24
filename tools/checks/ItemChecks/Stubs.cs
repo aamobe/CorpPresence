@@ -1,11 +1,16 @@
 namespace CorpPresence;
 
-internal interface GraphNodeStorage { List<GraphNodeStorage> children { get; } }
+internal interface GraphNodeStorage
+{
+    List<GraphNodeStorage> children { get; }
+    List<GraphNodeStorage> parents { get; }
+}
 internal sealed class GameItem : GraphNodeStorage
 {
     internal string identifier, spritePath;
     internal int uniqueId { get; set; }
     internal object parentInventory;
+    public List<GraphNodeStorage> parents => parentInventory is GraphNodeStorage parent ? new() { parent } : new();
     public List<GraphNodeStorage> children { get; } = new();
     internal int unitCount = 1;
     internal TagSystem state = new(), modifiedState = new();

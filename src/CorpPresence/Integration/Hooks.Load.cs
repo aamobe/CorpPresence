@@ -23,6 +23,7 @@ internal static partial class Hooks
         internal int VerifiedReplacementCount;
         internal bool VerificationIncomplete;
         internal readonly List<string> FactoryNotices = new();
+        internal readonly RestoredLocations Locations = new();
         internal readonly List<InventoryDecode> NativeChecks = new();
         internal readonly bool PreviouslyPaused;
         internal readonly HashSet<int> RestoredInventories = new();
@@ -80,6 +81,7 @@ internal static partial class Hooks
         var attempt = _activeLoad;
         if (attempt == null || !attempt.IsCurrent || !ReferenceEquals(attempt.Store, __instance)) return;
         _inventoryDecode = __state = new InventoryDecode(attempt, InventoryIndex(__1), _inventoryDecode) { Target = __1, SavedJson = __0 };
+        if (__1 != null) attempt.Locations.Targets.Add(__1);
     }
 
     [HarmonyPriority(Priority.First)]
@@ -104,6 +106,9 @@ internal static partial class Hooks
         }
         if (replaced)
         {
+            // A replacement may bypass DecodeNodes entirely. Remember actual placements before late callbacks.
+            try { attempt.Locations.CaptureReplacement(__state); }
+            catch (Exception) { __state.CaptureIncomplete = true; }
             attempt.ReplacedInventories.Add(__state);
             return;
         }
@@ -123,7 +128,7 @@ internal static partial class Hooks
 
         if (__state.ExpectedUnits?.Count > 0 || __state.ChangedFactories != null)
         {
-            // Keep only counts and the target until native placement and late callbacks finish.
+            // Release the saved graph. Only the identities and live references are needed at the late check.
             __state.Nodes = null;
             __state.SavedJson = null;
             __state.Placeholders = null;
@@ -208,6 +213,8 @@ internal static partial class Hooks
                     ? "无法核验" : attempt.CompanyItemsAffected ? "请检查恢复记录" : "已核验");
         return "Late=" + (attempt.Completed ? "已到达" : "未到达") + " 库存恢复=" + result
             + factoryStatus
+            + (attempt.Locations.Relocated == 0 ? "" : "\n[维护] 已核验跨库存转移的公司物品数量=" + attempt.Locations.Relocated)
+            + (attempt.Locations.Uncertain == 0 ? "" : "\n[维护] 转移去向无法核验的公司物品数量=" + attempt.Locations.Uncertain)
             + (attempt.CompanyDataFailure == null ? "" : "\n[维护] " + attempt.CompanyDataFailure)
             + (attempt.InventoryFailures.Count == 0 ? "" : "\n[维护] " + string.Join("\n[维护] ", attempt.InventoryFailures))
             + (attempt.OmittedInventoryFailures == 0 ? "" : $"\n[维护] 另有 {attempt.OmittedInventoryFailures} 条库存问题未展开");
@@ -298,7 +305,8 @@ internal static partial class Hooks
         string report = FormatInventoryLoad(attempt, completion);
         StoreSession.RecordInventoryLoad(report, paused);
         bool factoryNotice = attempt.FactoryNotices.Count != 0;
-        if (attempt.InventoryFailures.Count == 0 && attempt.CompanyDataFailure == null && !factoryNotice) return;
+        bool locationNotice = attempt.Locations.Relocated != 0 || attempt.Locations.Uncertain != 0;
+        if (attempt.InventoryFailures.Count == 0 && attempt.CompanyDataFailure == null && !factoryNotice && !locationNotice) return;
 
         bool companyAffected = attempt.CompanyItemsAffected || attempt.CompanyDataFailure != null;
         Guard("写入读档恢复日志", () =>
@@ -313,7 +321,8 @@ internal static partial class Hooks
                 bool verified = attempt.ReplacedInventories.Count != 0
                     && attempt.VerifiedReplacementCount == attempt.ReplacedInventories.Count
                     && !attempt.HasHardDecodeFailure && !paused;
-                string label = factoryNotice ? "[读档提醒]" : verified ? "[读档核验]" : "[读档恢复失败]";
+                string label = factoryNotice ? "[读档提醒]" : verified || (locationNotice && attempt.InventoryFailures.Count == 0)
+                    ? "[读档核验]" : "[读档恢复失败]";
                 ModLog.Info(label + " [维护信息] 未发现公司物品或存档数据受影响。" + attribution + " " + status + " " + report);
             }
         });

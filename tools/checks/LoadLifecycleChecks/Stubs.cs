@@ -7,8 +7,10 @@ namespace CorpPresence
     {
         private readonly List<GraphNodeStorage> _children = new();
         internal bool Unreadable;
+        public List<GraphNodeStorage> parents { get; } = new();
         public List<GraphNodeStorage> children => Unreadable ? throw new InvalidOperationException("inventory unavailable") : _children;
         internal void Accept(GameItem item) { children.Add(item); item.parentInventory = this; }
+        internal void Expel(GameItem item) { children.Remove(item); item.parentInventory = null; }
     }
 
     internal static class GraphUtils
@@ -26,6 +28,7 @@ namespace CorpPresence
 
     internal static class SaveManager
     {
+        internal static Action<GameInventory, GameItem> AfterChildPlacement;
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static void DecodeNodes(List<SaveItemNode> nodes)
         {
@@ -41,9 +44,11 @@ namespace CorpPresence
             foreach (var node in nodes)
             {
                 if (node.childItems.Count == 0 || node.childItemInventoryNode[0] != 0) continue;
-                var slot = new GameInventory();
+                var slot = new GameInventory { parents = { node.tempLink } };
                 node.tempLink.children.Add(slot);
-                slot.Accept(nodes.Single(child => child.uuid == node.childItems[0]).tempLink);
+                var item = nodes.Single(child => child.uuid == node.childItems[0]).tempLink;
+                slot.Accept(item);
+                AfterChildPlacement?.Invoke(slot, item);
             }
         }
     }
@@ -57,6 +62,7 @@ namespace CorpPresence
         internal bool RefusePlacement, RefuseFirstPlacement, IncludeNestedItem, MissingChildSlot;
         internal bool SavedMachineTags, CompanyNestedItem, CompanyGrandchild;
         internal GameInventory ExtraInventory;
+        internal SaveItemNode BackItem;
         internal string dumpingGroundStashInvJSON, storePosterItemInvJSON, frontInvJSON;
         internal bool SkipFront;
         internal Action AfterPlacement;
@@ -68,6 +74,7 @@ namespace CorpPresence
             Loads++;
             var e = EmporiumEntry.Instance;
             e.invElement.children.Clear();
+            e.backInvinvElement.children.Clear();
             DecodeSavedInventory("main inventory", "main", e.invElement);
             DecodeSavedInventory("back room", "back", e.backInvinvElement);
             foreach (var inventory in e.OtherInventories)
@@ -104,6 +111,12 @@ namespace CorpPresence
             if (FailInventory && (json == "main" || json == "back"))
                 throw new InvalidOperationException(json == "main" && !CorpPresence.Probe.UnknownInput ? "打印机结构不兼容" : "FutureTech stopped an unsafe store decode");
             if (json == "main") DecodeInventory(inventory);
+            if (json == "back" && BackItem != null)
+            {
+                SaveManager.DecodeNodes(new() { BackItem });
+                inventory.Accept(BackItem.tempLink);
+                return;
+            }
             if (json is "back" or "other")
                 SaveManager.DecodeNodes(new() { new() { identifier = "vanilla_test" } });
             if (json is "extra" or "no-carrier" or "broken-nodes")
@@ -207,10 +220,18 @@ namespace CorpPresence
         internal static readonly int[] RepairCalls = new int[4];
         internal static int Repairs => RepairCalls.Sum();
         internal static bool SkipNativeLoad, Alternate, DropCompany, BypassNodes, UnknownInput, ChangeSavedCount, AlternateDummy;
+        internal static bool PlaceBeforeLate;
+        internal static GameInventory BrokenBranch;
         internal static bool AlternateDecode(string json, GameInventory inventory)
         {
             if (!Alternate || json != "main") return true;
             inventory.children.Clear();
+            if (PlaceBeforeLate)
+            {
+                if (BrokenBranch != null) inventory.children.Add(BrokenBranch);
+                inventory.Accept(new GameItem { identifier = "corp_presence_test", spritePath = "corp_test", uniqueId = 42 });
+                return false;
+            }
             if (AlternateDummy)
             {
                 var dummy = ItemDirectory.CreateEmptyItem("corp_presence_test");
@@ -239,6 +260,20 @@ namespace CorpPresence
     internal sealed class EmporiumEntry
     {
         internal static EmporiumEntry Instance;
+        internal readonly List<GameItem> Published = new(), OwnedOnly = new();
+        internal int ItemScans, OwnedScans;
+        internal bool FailItemScan;
+        internal List<GameItem> GetAllItems()
+        {
+            ItemScans++;
+            if (FailItemScan) throw new InvalidOperationException("external inventory not ready");
+            return new(Published);
+        }
+        internal List<GameItem> GetAllOwnedItems(bool isBurglary = false, bool includeAfterhour = true)
+        {
+            OwnedScans++;
+            return new(OwnedOnly);
+        }
         internal readonly GameInventory invElement = new(), backInvinvElement = new(), hiddenElement = new(),
             showcaseElement = new(), soldElement = new(), hirelingInv = new(), vendingMachineElement = new(),
             vendingFountainElement = new(), cassettePlayerElement = new();

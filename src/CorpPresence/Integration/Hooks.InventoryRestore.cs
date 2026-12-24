@@ -27,6 +27,10 @@ internal static partial class Hooks
         internal HashSet<long> CompanySubtrees;
         internal Dictionary<string, string> ChangedFactories;
         internal Dictionary<(string Id, int UniqueId), long> ExpectedUnits;
+        internal bool CaptureIncomplete;
+        internal Dictionary<GameItem, (string Id, int UniqueId)> Originals;
+        internal HashSet<(string Id, int UniqueId)> PlacedKeys;
+        internal List<(string Reason, string ItemId)> DisplacedChildren;
         internal HashSet<GameItem> DummyItems;
         internal List<(GameItem Item, string Id, TagSystem State, TagSystem ModifiedState)> Placeholders;
 
@@ -132,6 +136,8 @@ internal static partial class Hooks
         __state.SavedIds = null;
         if (!IsCurrentInventory(__state)) return;
         if (__exception != null) __state.NodesFailed = true;
+        try { __state.Attempt.Locations.CaptureNodes(__state, __0); }
+        catch (Exception) { __state.CaptureIncomplete = true; }
         if (__exception != null || !__runOriginal) return;
         if (__state.Placeholders != null)
             foreach (var placeholder in __state.Placeholders) PrepareSavedPlaceholder(__state, placeholder);
@@ -193,12 +199,19 @@ internal static partial class Hooks
                 int slot = parent.childItemInventoryNode != null && i < parent.childItemInventoryNode.Count
                     ? parent.childItemInventoryNode[i] : -1;
                 string location = " · 容器=" + SafeSavedId(parent.identifier) + " · 槽位=" + slot;
-                if (slot < 0 || slot >= slots.Count || slots[slot] is not GameInventory target)
-                    RecordInventoryFailure(decode, "容器子槽缺失" + location, child?.identifier ?? "未知",
-                        IsSavedCompanyItem(parent) || CompanySubtreeContains(decode, child));
-                else if (child?.tempLink == null || !ReferenceEquals(child.tempLink.parentInventory, target))
-                    RecordInventoryFailure(decode, "容器子槽未接收物品" + location, child?.identifier ?? "未知",
-                        CompanySubtreeContains(decode, child));
+                var target = slot >= 0 && slot < slots.Count ? slots[slot] as GameInventory : null;
+                if (target != null && ReferenceEquals(child?.tempLink?.parentInventory, target)) continue;
+                // A mod can move a decoded child before this check. Verify its live location at load end.
+                string reason = target == null ? "容器子槽缺失" : "容器子槽未接收物品";
+                bool companyChild = CompanySubtreeContains(decode, child);
+                if (companyChild && decode.ExpectedUnits?.Count > 0)
+                {
+                    decode.DisplacedChildren ??= new();
+                    if (decode.DisplacedChildren.Count < InventoryFailureDetailLimit)
+                        decode.DisplacedChildren.Add((reason + location, child.identifier));
+                }
+                else RecordInventoryFailure(decode, reason + location, child?.identifier ?? "未知",
+                    companyChild || (target == null && IsSavedCompanyItem(parent)));
             }
         }
     }
@@ -321,34 +334,36 @@ internal static partial class Hooks
     {
         if (expected == null || decode.Target == null) return null;
         if (expected.Count == 0) return decode.ChangedFactories == null ? true : null;
-        var pending = new Stack<GraphNodeStorage>();
-        var seen = new HashSet<GraphNodeStorage>();
-        pending.Push(decode.Target);
-        while (pending.Count != 0)
+        var locations = decode.Attempt.Locations;
+        var seen = new HashSet<GameItem>();
+        foreach (var item in RestoredLocations.ItemsIn(decode))
         {
-            var node = pending.Pop();
-            if (node == null || !seen.Add(node)) continue;
-            if (node is GameItem item)
-            {
-                if (StorePlacement.Destroyed(item) || item.parentInventory == null || decode.DummyItems?.Contains(item) == true)
-                    continue;
-                var key = (ItemIdentity.ResolveId(item.identifier, item.spritePath), item.uniqueId);
-                if (item.spritePath != "unknown" && item.unitCount > 0 && expected.TryGetValue(key, out long units))
-                    expected[key] = units - item.unitCount;
-            }
-            foreach (var child in node.children) pending.Push(child);
+            var key = (ItemIdentity.ResolveId(item.identifier, item.spritePath), item.uniqueId);
+            if (!expected.TryGetValue(key, out long units) || !locations.CanCredit(decode, item, key, replaced)) continue;
+            expected[key] = units - item.unitCount;
+            seen.Add(item);
         }
+        bool verified = locations.CheckTransfers(decode, expected, seen);
+        if (!verified) decode.Attempt.VerificationIncomplete = true;
         bool complete = true;
         foreach (var pair in expected)
         {
             if (pair.Value <= 0) continue;
+            if (decode.CaptureIncomplete && decode.PlacedKeys?.Contains(pair.Key) != true)
+            {
+                locations.Uncertain += pair.Value;
+                continue;
+            }
             complete = false;
             string context = replaced ? "原版解码被跳过，替代解码后"
                 : decode.ChangedFactories?.ContainsKey(pair.Key.Id) == true ? "物品创建方式变化，读档后" : "读档后";
-            RecordInventoryFailure(decode, context + "未在目标库存找到足量公司物品 · 缺少=" + pair.Value,
+            RecordInventoryFailure(decode, context + "未在目标库存找到足量公司物品，已复核转移去向 · 缺少=" + pair.Value,
                 pair.Key.Id, companyAffected: true);
         }
-        return complete;
+        if (!complete && decode.DisplacedChildren != null)
+            foreach (var child in decode.DisplacedChildren)
+                RecordInventoryFailure(decode, child.Reason, child.ItemId, observationOnly: true);
+        return !verified && complete ? null : complete;
     }
 
     private static bool HasUnrestoredCompanyItems(InventoryDecode decode)
@@ -396,8 +411,10 @@ internal static partial class Hooks
         var decode = __state.Decode;
         if (!__runOriginal || __result || !IsCurrentInventory(decode)) return;
         bool companyAffected = __state.CompanyItem;
-        if (!companyAffected && decode.Nodes != null)
+        if (!companyAffected && decode.ExpectedUnits?.Count is not > 0 && decode.Nodes != null)
         {
+            // If a saved company child is tracked, its final location decides the outcome.
+            // Refusing the outer container alone doesn't establish that the child was lost.
             var node = decode.Nodes.Find(saved => saved != null && ReferenceEquals(saved.tempLink, __state.Item));
             companyAffected = CompanySubtreeContains(decode, node);
         }

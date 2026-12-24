@@ -410,6 +410,7 @@ void CheckDeferred(Action request, bool daytime, string name)
 }
 
 InventorySaveGuardChecks.Run(Check, store);
+MovedItemChecks.Run(Check, store, entry);
 
 static HarmonyMethod Hook(string name) => new(typeof(Hooks), name);
 static bool Throws(Action run)
